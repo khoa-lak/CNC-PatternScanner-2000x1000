@@ -1,0 +1,101 @@
+[
+  {
+    "file": "01_Support_Foot_2040_Riser25mm_x6.stl",
+    "qty": 6,
+    "size_mm": [
+      52.0,
+      64.0,
+      65.0
+    ],
+    "volume_cm3": 73.44,
+    "description": "In 6 cái - Chân đế nâng ray Y 2040 cao 25mm"
+  },
+  {
+    "file": "02_Y_Gantry_Carriage_Left_x1.stl",
+    "qty": 1,
+    "size_mm": [
+      110.0,
+      128.0,
+      38.0
+    ],
+    "volume_cm3": 165.16,
+    "description": "In 1 cái - Má trượt trục Y bên Trái (có gân tăng cứng)"
+  },
+  {
+    "file": "03_Y_Gantry_Carriage_Right_x1.stl",
+    "qty": 1,
+    "size_mm": [
+      110.0,
+      128.0,
+      38.0
+    ],
+    "volume_cm3": 165.16,
+    "description": "In 1 cái - Má trượt trục Y bên Phải (đối xứng)"
+  },
+  {
+    "file": "04A_X_Wheel_Carriage_Plate_x1.stl",
+    "qty": 1,
+    "size_mm": [
+      98.0,
+      92.0,
+      20.5
+    ],
+    "volume_cm3": 83.03,
+    "description": "In 1 cái - Xe trượt 4 bánh xe trục X + kẹp đai GT2"
+  },
+  {
+    "file": "04B_Pi_Cam5MP_And_RingLED_Bracket_x1.stl",
+    "qty": 1,
+    "size_mm": [
+      92.0,
+      82.0,
+      24.0
+    ],
+    "volume_cm3": 58.18,
+    "description": "In 1 cái - Giá đỡ Raspberry Pi + Cam 5MP + Vòng LED"
+  },
+  {
+    "file": "05_Step42_NEMA17_Motor_Mount_2040_x3.stl",
+    "qty": 3,
+    "size_mm": [
+      58.0,
+      82.0,
+      32.0
+    ],
+    "volume_cm3": 52.68,
+    "description": "In 3 cái - Bát gá động cơ Step 42 (Y1, Y2, X)"
+  },
+  {
+    "file": "06_GT2_Idler_Tensioner_2040_x3.stl",
+    "qty": 3,
+    "size_mm": [
+      46.0,
+      68.0,
+      28.0
+    ],
+    "volume_cm3": 36.73,
+    "description": "In 3 cái - Bát căng đai puly không răng GT2"
+  },
+  {
+    "file": "07_EX68xx_USensor_Slotted_Mount_x5.stl",
+    "qty": 5,
+    "size_mm": [
+      38.0,
+      34.0,
+      30.0
+    ],
+    "volume_cm3": 11.6,
+    "description": "In 5 cái - Pát gá cảm biến chữ U EX68xx có rãnh chỉnh"
+  },
+  {
+    "file": "08_EX68xx_Optical_Flag_PRINT_BLACK_x4.stl",
+    "qty": 4,
+    "size_mm": [
+      20.0,
+      42.0,
+      4.5
+    ],
+    "volume_cm3": 2.6,
+    "description": "In 4 cái (NHỰA ĐEN) - Lá chắn tia hồng ngoại EX68xx"
+  }
+]
