@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-FreeCAD GUI Macro: Apply realistic engineering colors to XY_Pattern_Scanner_2000x1000.FCStd
-Usage inside FreeCAD GUI: Macro -> Execute Macro -> apply_colors.FCMacro
+FreeCAD GUI Macro: Re-apply engineering colors & lid transparency to XY_Pattern_Scanner_2000x1000.FCStd
+Note: Colors are already baked natively into `GuiDocument.xml` inside `xy_pattern_scanner_2000x1000.FCStd`.
 """
 import json
 import os
@@ -19,7 +19,10 @@ if doc is not None:
             if obj and hasattr(obj, "ViewObject") and obj.ViewObject:
                 c = item["color"]
                 obj.ViewObject.ShapeColor = (float(c[0]), float(c[1]), float(c[2]))
-                if item["category"] == "table":
-                    obj.ViewObject.Transparency = 20
-        Gui.SendMsgToActiveView("ViewFit")
-        Gui.activeDocument().activeView().viewIsometric()
+                obj.ViewObject.Visibility = True
+                tr = int(item.get("transparency", 0))
+                if tr > 0:
+                    obj.ViewObject.Transparency = tr
+        view = Gui.activeDocument().activeView()
+        view.viewIsometric()
+        view.fitAll()

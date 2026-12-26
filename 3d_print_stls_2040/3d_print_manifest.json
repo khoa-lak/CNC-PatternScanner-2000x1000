@@ -1,101 +1,184 @@
 [
   {
-    "file": "01_Support_Foot_2040_Riser25mm_x6.stl",
-    "qty": 6,
+    "file": "01_Support_Foot_2040_SolidBlock_x8.stl",
+    "qty": 8,
+    "is_valid_solid": true,
+    "num_faces": 24,
+    "bed_contact_area_mm2": 2834.2,
     "size_mm": [
-      52.0,
-      64.0,
+      36.0,
+      80.0,
       65.0
     ],
-    "volume_cm3": 73.44,
-    "description": "In 6 cái - Chân đế nâng ray Y 2040 cao 25mm"
+    "volume_cm3": 168.14,
+    "description": "In 8 cái - Chân đế KHỐI ĐẶC nâng ray Y 2040 cao 25mm"
   },
   {
     "file": "02_Y_Gantry_Carriage_Left_x1.stl",
     "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 151,
+    "bed_contact_area_mm2": 9394.5,
     "size_mm": [
-      110.0,
-      128.0,
-      38.0
+      132.0,
+      116.0,
+      68.2
     ],
-    "volume_cm3": 165.16,
-    "description": "In 1 cái - Má trượt trục Y bên Trái (có gân tăng cứng)"
+    "volume_cm3": 117.95,
+    "description": "In 1 cái - Má trượt Y Trái (tích hợp rãnh đai rút dây rút & mũi chạm KW11)"
   },
   {
     "file": "03_Y_Gantry_Carriage_Right_x1.stl",
     "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 145,
+    "bed_contact_area_mm2": 9394.5,
     "size_mm": [
-      110.0,
-      128.0,
-      38.0
+      132.0,
+      116.0,
+      32.2
     ],
-    "volume_cm3": 165.16,
-    "description": "In 1 cái - Má trượt trục Y bên Phải (đối xứng)"
+    "volume_cm3": 113.82,
+    "description": "In 1 cái - Má trượt Y Phải (tích hợp rãnh đai rút dây rút & mũi chạm KW11)"
   },
   {
     "file": "04A_X_Wheel_Carriage_Plate_x1.stl",
     "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 96,
+    "bed_contact_area_mm2": 2968.9,
     "size_mm": [
-      98.0,
-      92.0,
-      20.5
+      105.0,
+      89.0,
+      93.0
     ],
-    "volume_cm3": 83.03,
-    "description": "In 1 cái - Xe trượt 4 bánh xe trục X + kẹp đai GT2"
+    "volume_cm3": 119.06,
+    "description": "In 1 cái - Xe trượt X (rãnh đai rút dây rút + mũi chạm trực diện KW11)"
   },
   {
-    "file": "04B_Pi_Cam5MP_And_RingLED_Bracket_x1.stl",
+    "file": "04B_Pi_Cam5MP_Enclosure_Pad_x1.stl",
     "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 120,
+    "bed_contact_area_mm2": 8366.2,
     "size_mm": [
-      92.0,
-      82.0,
-      24.0
+      108.0,
+      128.0,
+      52.0
     ],
-    "volume_cm3": 58.18,
-    "description": "In 1 cái - Giá đỡ Raspberry Pi + Cam 5MP + Vòng LED"
+    "volume_cm3": 220.92,
+    "description": "In 1 cái - Pad hộp gá Pi + Cam 5MP + Mini 5V + Relay bật tắt LED Ø66"
   },
   {
-    "file": "05_Step42_NEMA17_Motor_Mount_2040_x3.stl",
+    "file": "04C_Pi_Cam_Cover_With_4010_Fan_Mount_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 93,
+    "bed_contact_area_mm2": 9980.5,
+    "size_mm": [
+      108.0,
+      102.0,
+      13.5
+    ],
+    "volume_cm3": 76.82,
+    "description": "In 1 cái - Nắp Cover phẳng đậy Pi/Relay + Hốc & lưới Quạt 4010"
+  },
+  {
+    "file": "05_Step42_Motor_Mount_SolidBlock_x3.stl",
     "qty": 3,
+    "is_valid_solid": true,
+    "num_faces": 44,
+    "bed_contact_area_mm2": 4619.0,
+    "size_mm": [
+      68.0,
+      80.0,
+      54.0
+    ],
+    "volume_cm3": 126.03,
+    "description": "In 3 cái - Gá động cơ Step 42 KHỐI ĐẶC (5 ốc M5 + 4 ốc M3)"
+  },
+  {
+    "file": "06_GT2_Idler_Roller_SolidBlock_x3.stl",
+    "qty": 3,
+    "is_valid_solid": true,
+    "num_faces": 27,
+    "bed_contact_area_mm2": 3263.6,
     "size_mm": [
       58.0,
-      82.0,
-      32.0
+      64.0,
+      52.0
     ],
-    "volume_cm3": 52.68,
-    "description": "In 3 cái - Bát gá động cơ Step 42 (Y1, Y2, X)"
+    "volume_cm3": 115.92,
+    "description": "In 3 cái - Gá con lăn tì đai GT2 KHỐI ĐẶC (đặt lưng C phẳng Z=0)"
   },
   {
-    "file": "06_GT2_Idler_Tensioner_2040_x3.stl",
-    "qty": 3,
-    "size_mm": [
-      46.0,
-      68.0,
-      28.0
-    ],
-    "volume_cm3": 36.73,
-    "description": "In 3 cái - Bát căng đai puly không răng GT2"
-  },
-  {
-    "file": "07_EX68xx_USensor_Slotted_Mount_x5.stl",
+    "file": "07_KW11_3Z2_Inline_Switch_Mount_SolidBlock_x5.stl",
     "qty": 5,
+    "is_valid_solid": true,
+    "num_faces": 19,
+    "bed_contact_area_mm2": 524.4,
     "size_mm": [
-      38.0,
-      34.0,
-      30.0
+      20.8,
+      42.5,
+      26.0
     ],
-    "volume_cm3": 11.6,
-    "description": "In 5 cái - Pát gá cảm biến chữ U EX68xx có rãnh chỉnh"
+    "volume_cm3": 10.83,
+    "description": "In 5 cái - Gá công tắc [KW11-3Z-2] đặt trực diện thẳng hàng mũi xe trượt"
   },
   {
-    "file": "08_EX68xx_Optical_Flag_PRINT_BLACK_x4.stl",
-    "qty": 4,
+    "file": "08_Drag_Chain_Trough_Support_Block_x6.stl",
+    "qty": 6,
+    "is_valid_solid": true,
+    "num_faces": 13,
+    "bed_contact_area_mm2": 989.8,
     "size_mm": [
-      20.0,
-      42.0,
-      4.5
+      36.0,
+      28.0,
+      24.0
     ],
-    "volume_cm3": 2.6,
-    "description": "In 4 cái (NHỰA ĐEN) - Lá chắn tia hồng ngoại EX68xx"
+    "volume_cm3": 17.17,
+    "description": "In 6 cái - Tay đỡ khối đặc cho máng xích điện toàn hành trình"
+  },
+  {
+    "file": "09_2040_Wire_Duct_Clip_x10.stl",
+    "qty": 10,
+    "is_valid_solid": true,
+    "num_faces": 15,
+    "bed_contact_area_mm2": 552.0,
+    "size_mm": [
+      23.0,
+      24.0,
+      22.0
+    ],
+    "volume_cm3": 7.35,
+    "description": "In 10 cái - Kẹp giữ máng dẫn điện dọc khung nhôm 2040"
+  },
+  {
+    "file": "10A_Driver_Box_And_12V_PSU_Tray_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 115,
+    "bed_contact_area_mm2": 27776.0,
+    "size_mm": [
+      124.0,
+      224.0,
+      65.0
+    ],
+    "volume_cm3": 309.49,
+    "description": "In 1 cái - Đế Hộp 3 mạch A4988 + ULN + LM2576 & Khay Nguồn tổ ong 12V"
+  },
+  {
+    "file": "10B_Driver_Compartment_Vent_Lid_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 30,
+    "bed_contact_area_mm2": 10424.7,
+    "size_mm": [
+      104.0,
+      114.0,
+      4.0
+    ],
+    "volume_cm3": 41.7,
+    "description": "In 1 cái - Nắp che khoang 3 mạch A4988 + ULN + LM2576 có khe tản nhiệt"
   }
 ]
