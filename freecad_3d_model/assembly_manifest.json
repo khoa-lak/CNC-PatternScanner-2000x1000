@@ -1,9 +1,9 @@
 {
-  "fcstd_path": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model\\xy_pattern_scanner_2000x1000.FCStd",
-  "step_path": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model\\xy_pattern_scanner_2000x1000.step",
+  "fcstd_path": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model\\xy_pattern_scanner_2000x1000.FCStd",
+  "step_path": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model\\xy_pattern_scanner_2000x1000.step",
   "freecad_version": "1.1.3",
   "gui_colors_baked": true,
-  "total_feature_objects": 149,
+  "total_feature_objects": 165,
   "pairwise_clash_count": 0,
   "pairwise_clashes": [],
   "kinematic_swept_audit": {
@@ -58,9 +58,9 @@
     "frame_length_y": 2000.0,
     "frame_width_x": 1000.0,
     "prof_w": 20.0,
-    "prof_h": 40.0,
-    "y_rail_z0": 25.0,
-    "x_beam_z0": 97.0,
+    "prof_h": 20.0,
+    "y_rail_z0": 30.0,
+    "x_beam_z0": 117.0,
     "gantry_pos_y": 600.0,
     "x_carriage_pos_x": 310.0,
     "y_travel_home": 145.8,
@@ -79,7 +79,7 @@
         0.19
       ],
       "transparency": 12,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Workbench_Contrast_Table.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Workbench_Contrast_Table.stl",
       "bbox": [
         -130.0,
         -110.0,
@@ -99,7 +99,7 @@
         0.31
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Phoi_Dap_Go_2D_12mm.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Phoi_Dap_Go_2D_12mm.stl",
       "bbox": [
         115.0,
         220.0,
@@ -119,7 +119,7 @@
         0.98
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Phoi_Dap_Nhua_2D_5mm.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Phoi_Dap_Nhua_2D_5mm.stl",
       "bbox": [
         550.0,
         280.0,
@@ -130,8 +130,8 @@
       ]
     },
     {
-      "name": "Alu2040_1m_Y_Left_Bar1",
-      "label": "Alu2040_1m_Y_Left_Bar1",
+      "name": "Alu2020_1m_Y_Left_Bar1",
+      "label": "Alu2020_1m_Y_Left_Bar1",
       "category": "alu",
       "color": [
         0.77,
@@ -139,19 +139,19 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Y_Left_Bar1.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Y_Left_Bar1.stl",
       "bbox": [
         0.0,
         0.0,
-        25.0,
+        30.0,
         20.0,
         1000.0,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_Y_Left_Bar2",
-      "label": "Alu2040_1m_Y_Left_Bar2",
+      "name": "Alu2020_1m_Y_Left_Bar2",
+      "label": "Alu2020_1m_Y_Left_Bar2",
       "category": "alu",
       "color": [
         0.72,
@@ -159,19 +159,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Y_Left_Bar2.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Y_Left_Bar2.stl",
       "bbox": [
         0.0,
         1000.0,
-        25.0,
+        30.0,
         20.0,
         2000.0,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_Y_Right_Bar1",
-      "label": "Alu2040_1m_Y_Right_Bar1",
+      "name": "Alu2020_1m_Y_Right_Bar1",
+      "label": "Alu2020_1m_Y_Right_Bar1",
       "category": "alu",
       "color": [
         0.77,
@@ -179,19 +179,19 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Y_Right_Bar1.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Y_Right_Bar1.stl",
       "bbox": [
         980.0,
         0.0,
-        25.0,
+        30.0,
         1000.0,
         1000.0,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_Y_Right_Bar2",
-      "label": "Alu2040_1m_Y_Right_Bar2",
+      "name": "Alu2020_1m_Y_Right_Bar2",
+      "label": "Alu2020_1m_Y_Right_Bar2",
       "category": "alu",
       "color": [
         0.72,
@@ -199,19 +199,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Y_Right_Bar2.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Y_Right_Bar2.stl",
       "bbox": [
         980.0,
         1000.0,
-        25.0,
+        30.0,
         1000.0,
         2000.0,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_Front_Crossbar",
-      "label": "Alu2040_1m_Front_Crossbar",
+      "name": "Alu2020_1m_Front_Crossbar",
+      "label": "Alu2020_1m_Front_Crossbar",
       "category": "alu",
       "color": [
         0.75,
@@ -219,19 +219,19 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Front_Crossbar.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Front_Crossbar.stl",
       "bbox": [
         0.0,
         -20.1,
-        25.0,
+        30.0,
         1000.0,
         -0.1,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_Rear_Crossbar",
-      "label": "Alu2040_1m_Rear_Crossbar",
+      "name": "Alu2020_1m_Rear_Crossbar",
+      "label": "Alu2020_1m_Rear_Crossbar",
       "category": "alu",
       "color": [
         0.75,
@@ -239,19 +239,19 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_Rear_Crossbar.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_Rear_Crossbar.stl",
       "bbox": [
         0.0,
         2000.1,
-        25.0,
+        30.0,
         1000.0,
         2020.1,
-        65.0
+        50.0
       ]
     },
     {
-      "name": "Alu2040_1m_X_Gantry_Beam",
-      "label": "Alu2040_1m_X_Gantry_Beam",
+      "name": "Alu2020_1m_X_Gantry_Beam",
+      "label": "Alu2020_1m_X_Gantry_Beam",
       "category": "alu",
       "color": [
         0.8,
@@ -259,19 +259,19 @@
         0.88
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2040_1m_X_Gantry_Beam.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Alu2020_1m_X_Gantry_Beam.stl",
       "bbox": [
         0.0,
         590.0,
-        97.0,
+        117.0,
         1000.0,
         610.0,
         137.0
       ]
     },
     {
-      "name": "COTS_LinkPad_2040_8Bolts_Left",
-      "label": "COTS_LinkPad_2040_8Bolts_Left",
+      "name": "COTS_LinkPad_2020_4Bolts_Left",
+      "label": "COTS_LinkPad_2020_4Bolts_Left",
       "category": "cots_pad",
       "color": [
         0.22,
@@ -279,19 +279,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_LinkPad_2040_8Bolts_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_LinkPad_2020_4Bolts_Left.stl",
       "bbox": [
         -4.1,
         940.0,
-        26.0,
+        31.0,
         -0.1,
         1060.0,
-        64.0
+        49.0
       ]
     },
     {
-      "name": "COTS_LinkPad_2040_8Bolts_Right",
-      "label": "COTS_LinkPad_2040_8Bolts_Right",
+      "name": "COTS_LinkPad_2020_4Bolts_Right",
+      "label": "COTS_LinkPad_2020_4Bolts_Right",
       "category": "cots_pad",
       "color": [
         0.22,
@@ -299,19 +299,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_LinkPad_2040_8Bolts_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_LinkPad_2020_4Bolts_Right.stl",
       "bbox": [
         1000.1,
         940.0,
-        26.0,
+        31.0,
         1004.1,
         1060.0,
-        64.0
+        49.0
       ]
     },
     {
-      "name": "COTS_Cast_Gusset_2040_Front_Left",
-      "label": "COTS_Cast_Gusset_2040_Front_Left",
+      "name": "COTS_Cast_Gusset_2020_Front_Left",
+      "label": "COTS_Cast_Gusset_2020_Front_Left",
       "category": "cots_pad",
       "color": [
         0.8,
@@ -319,14 +319,14 @@
         0.87
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2040_Front_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2020_Front_Left.stl",
       "bbox": [
         20.15,
         0.15,
-        26.5,
-        58.15,
-        38.15,
-        63.0
+        31.5,
+        48.15,
+        28.15,
+        48.5
       ]
     },
     {
@@ -339,19 +339,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Front_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Front_Left.stl",
       "bbox": [
         1.0,
         -19.0,
-        20.9,
+        25.9,
         61.0,
         41.0,
-        24.9
+        29.9
       ]
     },
     {
-      "name": "COTS_Cast_Gusset_2040_Front_Right",
-      "label": "COTS_Cast_Gusset_2040_Front_Right",
+      "name": "COTS_Cast_Gusset_2020_Front_Right",
+      "label": "COTS_Cast_Gusset_2020_Front_Right",
       "category": "cots_pad",
       "color": [
         0.8,
@@ -359,14 +359,14 @@
         0.87
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2040_Front_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2020_Front_Right.stl",
       "bbox": [
-        941.85,
+        951.85,
         0.15,
-        26.5,
+        31.5,
         979.85,
-        38.15,
-        63.0
+        28.15,
+        48.5
       ]
     },
     {
@@ -379,19 +379,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Front_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Front_Right.stl",
       "bbox": [
         939.0,
         -19.0,
-        20.9,
+        25.9,
         999.0,
         41.0,
-        24.9
+        29.9
       ]
     },
     {
-      "name": "COTS_Cast_Gusset_2040_Rear_Left",
-      "label": "COTS_Cast_Gusset_2040_Rear_Left",
+      "name": "COTS_Cast_Gusset_2020_Rear_Left",
+      "label": "COTS_Cast_Gusset_2020_Rear_Left",
       "category": "cots_pad",
       "color": [
         0.8,
@@ -399,14 +399,14 @@
         0.87
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2040_Rear_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2020_Rear_Left.stl",
       "bbox": [
         20.15,
-        1961.85,
-        26.5,
-        58.15,
+        1971.85,
+        31.5,
+        48.15,
         1999.85,
-        63.0
+        48.5
       ]
     },
     {
@@ -419,19 +419,19 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Rear_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Rear_Left.stl",
       "bbox": [
         1.0,
         1959.0,
-        20.9,
+        25.9,
         61.0,
         2019.0,
-        24.9
+        29.9
       ]
     },
     {
-      "name": "COTS_Cast_Gusset_2040_Rear_Right",
-      "label": "COTS_Cast_Gusset_2040_Rear_Right",
+      "name": "COTS_Cast_Gusset_2020_Rear_Right",
+      "label": "COTS_Cast_Gusset_2020_Rear_Right",
       "category": "cots_pad",
       "color": [
         0.8,
@@ -439,14 +439,14 @@
         0.87
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2040_Rear_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Cast_Gusset_2020_Rear_Right.stl",
       "bbox": [
-        941.85,
-        1961.85,
-        26.5,
+        951.85,
+        1971.85,
+        31.5,
         979.85,
         1999.85,
-        63.0
+        48.5
       ]
     },
     {
@@ -459,14 +459,14 @@
         0.82
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Rear_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\COTS_Bottom_L_Plate_Rear_Right.stl",
       "bbox": [
         939.0,
         1959.0,
-        20.9,
+        25.9,
         999.0,
         2019.0,
-        24.9
+        29.9
       ]
     },
     {
@@ -479,14 +479,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_1_Front.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_1_Front.stl",
       "bbox": [
         -36.1,
         75.0,
         0.05,
         -0.1,
         155.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -499,14 +499,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_2_MidFront.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_2_MidFront.stl",
       "bbox": [
         -36.1,
         845.0,
         0.05,
         -0.1,
         925.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -519,14 +519,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_3_MidRear.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_3_MidRear.stl",
       "bbox": [
         -36.1,
         1075.0,
         0.05,
         -0.1,
         1155.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -539,14 +539,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_4_Rear.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Left_4_Rear.stl",
       "bbox": [
         -36.1,
         1675.0,
         0.05,
         -0.1,
         1755.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -559,14 +559,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_1_Front.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_1_Front.stl",
       "bbox": [
         1000.1,
         75.0,
         0.05,
         1036.1,
         155.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -579,14 +579,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_2_MidFront.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_2_MidFront.stl",
       "bbox": [
         1000.1,
         845.0,
         0.05,
         1036.1,
         925.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -599,14 +599,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_3_MidRear.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_3_MidRear.stl",
       "bbox": [
         1000.1,
         1075.0,
         0.05,
         1036.1,
         1155.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -619,14 +619,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_4_Rear.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\SupportFoot_Solid_Right_4_Rear.stl",
       "bbox": [
         1000.1,
         1845.0,
         0.05,
         1036.1,
         1925.0,
-        65.05
+        50.05
       ]
     },
     {
@@ -639,14 +639,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_Y1_Left.stl",
       "bbox": [
         0.0,
         2000.1,
-        25.0,
+        30.0,
         68.0,
         2080.1,
-        79.0
+        64.0
       ]
     },
     {
@@ -659,14 +659,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_Y2_Right.stl",
       "bbox": [
         932.0,
         2000.1,
-        25.0,
+        30.0,
         1000.0,
         2080.1,
-        79.0
+        64.0
       ]
     },
     {
@@ -679,11 +679,11 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MotorMount_Solid_X_Axis.stl",
       "bbox": [
         -0.0,
         530.0,
-        97.0,
+        117.0,
         68.0,
         610.0,
         151.0
@@ -699,14 +699,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_Y1_Left.stl",
       "bbox": [
         5.67,
         2029.27,
-        34.35,
+        19.35,
         47.33,
         2070.93,
-        55.85
+        40.85
       ]
     },
     {
@@ -719,14 +719,14 @@
         0.88
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_Y1_Left.stl",
       "bbox": [
         5.35,
         2028.95,
-        25.85,
+        10.85,
         47.65,
         2071.25,
-        94.85
+        79.85
       ]
     },
     {
@@ -739,14 +739,14 @@
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_Y1_Left.stl",
       "bbox": [
         19.5,
         2071.35,
-        29.85,
+        14.85,
         33.5,
         2076.55,
-        37.85
+        22.85
       ]
     },
     {
@@ -759,14 +759,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_Y1_Left.stl",
       "bbox": [
         17.9,
         2041.5,
-        79.3,
+        64.3,
         35.1,
         2058.7,
-        87.7
+        72.7
       ]
     },
     {
@@ -779,14 +779,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_Y2_Right.stl",
       "bbox": [
         952.67,
         2029.27,
-        34.35,
+        19.35,
         994.33,
         2070.93,
-        55.85
+        40.85
       ]
     },
     {
@@ -799,14 +799,14 @@
         0.88
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_Y2_Right.stl",
       "bbox": [
         952.35,
         2028.95,
-        25.85,
+        10.85,
         994.65,
         2071.25,
-        94.85
+        79.85
       ]
     },
     {
@@ -819,14 +819,14 @@
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_Y2_Right.stl",
       "bbox": [
         966.5,
         2071.35,
-        29.85,
+        14.85,
         980.5,
         2076.55,
-        37.85
+        22.85
       ]
     },
     {
@@ -839,14 +839,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_Y2_Right.stl",
       "bbox": [
         964.9,
         2041.5,
-        79.3,
+        64.3,
         982.1,
         2058.7,
-        87.7
+        72.7
       ]
     },
     {
@@ -859,7 +859,7 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Stator_X_Axis.stl",
       "bbox": [
         20.67,
         539.17,
@@ -879,7 +879,7 @@
         0.88
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_EndCaps_Shaft_X_Axis.stl",
       "bbox": [
         20.35,
         538.85,
@@ -899,7 +899,7 @@
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Step42_Connector_X_Axis.stl",
       "bbox": [
         34.5,
         533.55,
@@ -919,7 +919,7 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_20T_Pulley_X_Axis.stl",
       "bbox": [
         32.9,
         551.4,
@@ -939,14 +939,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_Y1_Left.stl",
       "bbox": [
         16.0,
         -64.1,
-        43.0,
+        30.0,
         68.0,
         -0.1,
-        101.0
+        86.0
       ]
     },
     {
@@ -959,14 +959,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_Y2_Right.stl",
       "bbox": [
         932.0,
         -64.1,
-        43.0,
+        30.0,
         984.0,
         -0.1,
-        101.0
+        86.0
       ]
     },
     {
@@ -979,11 +979,11 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IdlerBlock_Solid_X_Axis.stl",
       "bbox": [
         932.0,
         546.0,
-        115.0,
+        117.0,
         984.0,
         610.0,
         173.0
@@ -999,14 +999,14 @@
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Idler_Rollers_Y_x2.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Idler_Rollers_Y_x2.stl",
       "bbox": [
         17.7,
         -58.9,
-        80.1,
+        65.1,
         982.3,
         -41.3,
-        87.7
+        72.7
       ]
     },
     {
@@ -1019,14 +1019,14 @@
         0.86
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Bearings_F625ZZ_Flanged_Y_x4.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Bearings_F625ZZ_Flanged_Y_x4.stl",
       "bbox": [
         20.7,
         -55.9,
-        79.08,
+        64.08,
         979.3,
         -44.3,
-        92.38
+        77.38
       ]
     },
     {
@@ -1039,7 +1039,7 @@
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Idler_Roller_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Idler_Roller_X_Axis.stl",
       "bbox": [
         933.7,
         551.2,
@@ -1059,7 +1059,7 @@
         0.86
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Bearings_F625ZZ_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Bearings_F625ZZ_X_Axis.stl",
       "bbox": [
         936.7,
         554.2,
@@ -1079,14 +1079,14 @@
         0.15
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_Y1_Left.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_Y1_Left.stl",
       "bbox": [
         18.05,
         -57.15,
-        81.0,
+        66.0,
         33.55,
         2057.15,
-        86.6
+        71.6
       ]
     },
     {
@@ -1099,14 +1099,14 @@
         0.15
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_Y2_Right.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_Y2_Right.stl",
       "bbox": [
         966.45,
         -57.15,
-        81.0,
+        66.0,
         981.95,
         2057.15,
-        86.6
+        71.6
       ]
     },
     {
@@ -1119,7 +1119,7 @@
         0.15
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_X_Axis.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GT2_Belt_X_Axis.stl",
       "bbox": [
         34.45,
         552.95,
@@ -1139,11 +1139,11 @@
         0.64
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Y_Gantry_Carriage_Left_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Y_Gantry_Carriage_Left_In3D.stl",
       "bbox": [
-        -36.0,
+        0.0,
         542.0,
-        5.0,
+        8.0,
         32.2,
         658.0,
         137.0
@@ -1159,14 +1159,34 @@
         0.64
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Y_Gantry_Carriage_Right_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Y_Gantry_Carriage_Right_In3D.stl",
       "bbox": [
         967.8,
         542.0,
-        5.0,
+        8.0,
         1000.0,
         658.0,
         137.0
+      ]
+    },
+    {
+      "name": "GaXichDien_Dong_TrucY_In3D",
+      "label": "GaXichDien_Dong_TrucY_In3D",
+      "category": "printed_cyan",
+      "color": [
+        0.18,
+        0.72,
+        0.68
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaXichDien_Dong_TrucY_In3D.stl",
+      "bbox": [
+        -35.0,
+        610.15,
+        117.0,
+        30.0,
+        632.25,
+        135.0
       ]
     },
     {
@@ -1179,14 +1199,14 @@
         0.22
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayRutNhua_KhoaDai_GT2_TrucY_x8.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayRutNhua_KhoaDai_GT2_TrucY_x8.stl",
       "bbox": [
         13.1,
-        551.4,
-        77.3,
+        551.2,
+        62.5,
         986.9,
-        648.6,
-        95.95
+        648.8,
+        74.9
       ]
     },
     {
@@ -1199,14 +1219,14 @@
         0.64
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\X_Wheel_Carriage_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\X_Wheel_Carriage_In3D.stl",
       "bbox": [
         257.5,
-        555.0,
-        75.0,
+        562.0,
+        95.0,
         362.5,
         644.0,
-        168.0
+        172.0
       ]
     },
     {
@@ -1219,14 +1239,14 @@
         0.22
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayRutNhua_KhoaDai_GT2_TrucX_x4.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayRutNhua_KhoaDai_GT2_TrucX_x4.stl",
       "bbox": [
-        266.4,
-        559.9,
-        150.2,
-        353.6,
-        571.05,
-        172.45
+        266.5,
+        559.8,
+        150.0,
+        353.5,
+        571.5,
+        162.1
       ]
     },
     {
@@ -1239,14 +1259,14 @@
         0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ConLan_VWheel_TrucY_x8.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ConLan_VWheel_TrucY_x8.stl",
       "bbox": [
         4.9,
         554.6,
-        4.1,
+        9.1,
         995.1,
         645.4,
-        85.9
+        70.9
       ]
     },
     {
@@ -1259,14 +1279,14 @@
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BacDan_625ZZ_TrucY_x16.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BacDan_625ZZ_TrucY_x16.stl",
       "bbox": [
         4.95,
         558.02,
-        7.52,
+        12.52,
         995.05,
         641.98,
-        82.48
+        67.48
       ]
     },
     {
@@ -1279,14 +1299,14 @@
         0.34
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TruCan_OcLechTam_TrucY_x8.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TruCan_OcLechTam_TrucY_x8.stl",
       "bbox": [
         15.12,
         561.44,
-        11.55,
+        16.55,
         984.88,
         638.56,
-        78.7
+        63.7
       ]
     },
     {
@@ -1299,14 +1319,14 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BuLong_TrucConLan_TrucY_x8.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BuLong_TrucConLan_TrucY_x8.stl",
       "bbox": [
         2.82,
         561.25,
-        10.75,
+        15.75,
         997.18,
         638.75,
-        79.25
+        64.25
       ]
     },
     {
@@ -1319,11 +1339,11 @@
         0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ConLan_VWheel_TrucX_x4.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ConLan_VWheel_TrucX_x4.stl",
       "bbox": [
         266.6,
         594.9,
-        76.1,
+        96.1,
         353.4,
         605.1,
         157.9
@@ -1339,11 +1359,11 @@
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BacDan_625ZZ_TrucX_x8.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BacDan_625ZZ_TrucX_x8.stl",
       "bbox": [
         270.02,
         594.95,
-        79.52,
+        99.52,
         349.98,
         605.05,
         154.48
@@ -1359,11 +1379,11 @@
         0.34
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TruCan_OcLechTam_TrucX_x4.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TruCan_OcLechTam_TrucX_x4.stl",
       "bbox": [
         273.44,
         585.38,
-        83.55,
+        103.55,
         346.56,
         594.88,
         150.7
@@ -1379,14 +1399,34 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BuLong_TrucConLan_TrucX_x4.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BuLong_TrucConLan_TrucX_x4.stl",
       "bbox": [
         273.25,
         572.58,
-        82.75,
+        102.75,
         346.75,
         607.18,
         151.25
+      ]
+    },
+    {
+      "name": "GaChinhGoc_2Truc_Roll_Pitch_In3D",
+      "label": "GaChinhGoc_2Truc_Roll_Pitch_In3D",
+      "category": "printed_gold",
+      "color": [
+        0.95,
+        0.64,
+        0.16
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaChinhGoc_2Truc_Roll_Pitch_In3D.stl",
+      "bbox": [
+        285.5,
+        550.8,
+        114.0,
+        334.5,
+        570.8,
+        151.5
       ]
     },
     {
@@ -1399,34 +1439,74 @@
         0.64
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pad_Ga_Pi_Va_Cam_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pad_Ga_Pi_Va_Cam_In3D.stl",
       "bbox": [
         256.0,
         448.0,
         114.0,
         364.0,
-        576.0,
+        563.5,
         166.0
       ]
     },
     {
-      "name": "Pi_Camera_5MP_OV5647",
-      "label": "Pi_Camera_5MP_OV5647",
+      "name": "Pi_Camera_5MP_OV5647_PCB",
+      "label": "Pi_Camera_5MP_OV5647_PCB",
       "category": "pcb_green",
       "color": [
-        0.1,
-        0.56,
-        0.25
+        0.08,
+        0.54,
+        0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pi_Camera_5MP_OV5647.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pi_Camera_5MP_OV5647_PCB.stl",
       "bbox": [
         297.5,
-        499.0,
-        121.45,
+        501.5,
+        131.3,
         322.5,
-        523.0,
-        131.75
+        525.5,
+        132.5
+      ]
+    },
+    {
+      "name": "Pi_Camera_5MP_OngKinh_M12_LayNet",
+      "label": "Pi_Camera_5MP_OngKinh_M12_LayNet",
+      "category": "dc_black",
+      "color": [
+        0.14,
+        0.15,
+        0.18
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pi_Camera_5MP_OngKinh_M12_LayNet.stl",
+      "bbox": [
+        305.7,
+        506.7,
+        121.45,
+        314.3,
+        515.3,
+        131.25
+      ]
+    },
+    {
+      "name": "Pi_Camera_5MP_ThauKinh_QuangHoc",
+      "label": "Pi_Camera_5MP_ThauKinh_QuangHoc",
+      "category": "heatsink_blue",
+      "color": [
+        0.14,
+        0.48,
+        0.88
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Pi_Camera_5MP_ThauKinh_QuangHoc.stl",
+      "bbox": [
+        307.65,
+        508.65,
+        121.8,
+        312.35,
+        513.35,
+        122.6
       ]
     },
     {
@@ -1435,15 +1515,15 @@
       "category": "led_warm",
       "color": [
         0.99,
-        0.92,
-        0.62
+        0.9,
+        0.45
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Coaxial_Ring_LED_66mm.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Coaxial_Ring_LED_66mm.stl",
       "bbox": [
         277.09,
         478.02,
-        118.8,
+        118.4,
         343.0,
         543.98,
         121.8
@@ -1459,54 +1539,94 @@
         1.0
       ],
       "transparency": 38,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TamTanSang_ChongLoa_LED_Diffuser.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TamTanSang_ChongLoa_LED_Diffuser.stl",
       "bbox": [
         276.2,
         477.2,
         116.2,
         343.8,
         544.8,
-        118.4
+        118.2
       ]
     },
     {
-      "name": "Raspberry_Pi_Controller_PCB",
-      "label": "Raspberry_Pi_Controller_PCB",
+      "name": "Raspberry_Pi_4B_PCB",
+      "label": "Raspberry_Pi_4B_PCB",
       "category": "pcb_green",
       "color": [
-        0.12,
-        0.6,
-        0.28
+        0.09,
+        0.56,
+        0.27
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_Controller_PCB.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_4B_PCB.stl",
       "bbox": [
-        266.0,
+        267.5,
         483.0,
         144.15,
-        351.0,
+        352.5,
         539.0,
         145.75
       ]
     },
     {
-      "name": "Raspberry_Pi_Ports_GPIO",
-      "label": "Raspberry_Pi_Ports_GPIO",
+      "name": "Raspberry_Pi_4B_Cong_LAN_USB_HDMI",
+      "label": "Raspberry_Pi_4B_Cong_LAN_USB_HDMI",
       "category": "alu_bright",
       "color": [
-        0.8,
-        0.83,
-        0.86
+        0.81,
+        0.84,
+        0.88
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_Ports_GPIO.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_4B_Cong_LAN_USB_HDMI.stl",
       "bbox": [
-        285.5,
-        491.0,
+        272.0,
+        481.0,
+        145.75,
+        354.5,
+        537.0,
+        161.2
+      ]
+    },
+    {
+      "name": "Raspberry_Pi_4B_USB3_Xanh_Va_ZIF",
+      "label": "Raspberry_Pi_4B_USB3_Xanh_Va_ZIF",
+      "category": "heatsink_blue",
+      "color": [
+        0.14,
+        0.52,
+        0.94
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_4B_USB3_Xanh_Va_ZIF.stl",
+      "bbox": [
+        268.8,
+        489.0,
         145.8,
-        352.5,
-        535.0,
-        160.0
+        354.0,
+        521.5,
+        158.35
+      ]
+    },
+    {
+      "name": "Raspberry_Pi_4B_40Chan_GPIO_MaVang",
+      "label": "Raspberry_Pi_4B_40Chan_GPIO_MaVang",
+      "category": "brass",
+      "color": [
+        0.92,
+        0.76,
+        0.22
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Raspberry_Pi_4B_40Chan_GPIO_MaVang.stl",
+      "bbox": [
+        274.5,
+        532.5,
+        145.8,
+        325.3,
+        537.5,
+        154.5
       ]
     },
     {
@@ -1519,34 +1639,54 @@
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TanNhiet_CPU_RAM_RaspberryPi.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TanNhiet_CPU_RAM_RaspberryPi.stl",
       "bbox": [
-        294.5,
-        503.5,
+        289.0,
+        504.5,
         145.8,
-        325.0,
-        518.5,
+        320.5,
+        521.5,
         153.3
       ]
     },
     {
-      "name": "MachHaAp_Mini_5V_CapPi_Cam",
-      "label": "MachHaAp_Mini_5V_CapPi_Cam",
+      "name": "MachHaAp_Mini_5V_MP1584_PCB",
+      "label": "MachHaAp_Mini_5V_MP1584_PCB",
       "category": "pcb_green",
       "color": [
-        0.1,
-        0.64,
-        0.34
+        0.09,
+        0.62,
+        0.31
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachHaAp_Mini_5V_CapPi_Cam.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachHaAp_Mini_5V_MP1584_PCB.stl",
       "bbox": [
         269.5,
         456.5,
-        133.65,
+        132.65,
         291.5,
         473.5,
-        138.55
+        134.05
+      ]
+    },
+    {
+      "name": "Mini_5V_CuonCam_4R7_IC_BienTro",
+      "label": "Mini_5V_CuonCam_4R7_IC_BienTro",
+      "category": "pcb_dark",
+      "color": [
+        0.28,
+        0.31,
+        0.36
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Mini_5V_CuonCam_4R7_IC_BienTro.stl",
+      "bbox": [
+        271.1,
+        458.5,
+        134.1,
+        289.4,
+        471.3,
+        137.3
       ]
     },
     {
@@ -1554,39 +1694,79 @@
       "label": "Mach_Relay_5V_BatTat_LED_PCB",
       "category": "kw11_red",
       "color": [
-        0.82,
-        0.18,
-        0.2
+        0.8,
+        0.14,
+        0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Mach_Relay_5V_BatTat_LED_PCB.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Mach_Relay_5V_BatTat_LED_PCB.stl",
       "bbox": [
-        298.0,
-        456.0,
+        297.5,
+        456.25,
         134.15,
         341.0,
-        474.0,
+        473.75,
         135.75
       ]
     },
     {
-      "name": "Relay_5V_SRD_Va_Domino_BatTat_LED",
-      "label": "Relay_5V_SRD_Va_Domino_BatTat_LED",
+      "name": "Relay_5V_SRD_Songle_XanhDuong",
+      "label": "Relay_5V_SRD_Songle_XanhDuong",
       "category": "heatsink_blue",
       "color": [
-        0.12,
-        0.46,
+        0.08,
+        0.44,
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Relay_5V_SRD_Va_Domino_BatTat_LED.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Relay_5V_SRD_Songle_XanhDuong.stl",
       "bbox": [
-        298.2,
+        307.8,
+        457.4,
+        135.8,
+        326.8,
+        472.6,
+        150.8
+      ]
+    },
+    {
+      "name": "Relay_5V_Domino_KF301_3P_XanhLa",
+      "label": "Relay_5V_Domino_KF301_3P_XanhLa",
+      "category": "pcb_green",
+      "color": [
+        0.12,
+        0.72,
+        0.34
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Relay_5V_Domino_KF301_3P_XanhLa.stl",
+      "bbox": [
+        327.8,
         457.5,
         135.8,
-        333.8,
+        335.0,
         472.5,
-        150.6
+        145.8
+      ]
+    },
+    {
+      "name": "Relay_5V_OcDomino_PC817_HeaderMaVang",
+      "label": "Relay_5V_OcDomino_PC817_HeaderMaVang",
+      "category": "chrome",
+      "color": [
+        0.85,
+        0.86,
+        0.88
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Relay_5V_OcDomino_PC817_HeaderMaVang.stl",
+      "bbox": [
+        297.9,
+        458.65,
+        135.8,
+        332.35,
+        471.35,
+        145.25
       ]
     },
     {
@@ -1599,11 +1779,11 @@
         0.99
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CSI_Flat_Ribbon_Cable_15cm_KinBui.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CSI_Flat_Ribbon_Cable_15cm_KinBui.stl",
       "bbox": [
-        285.91,
+        285.86,
         503.0,
-        131.8,
+        132.6,
         306.42,
         519.0,
         144.2
@@ -1619,11 +1799,11 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CongCam_ZIF_CapDet_CSI_x2.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CongCam_ZIF_CapDet_CSI_x2.stl",
       "bbox": [
         303.9,
         501.0,
-        130.4,
+        131.2,
         308.1,
         521.0,
         145.25
@@ -1639,7 +1819,7 @@
         0.96
       ],
       "transparency": 52,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Cover_BaoVe_Pi_Cam_Quat_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Cover_BaoVe_Pi_Cam_Quat_In3D.stl",
       "bbox": [
         256.0,
         448.0,
@@ -1647,6 +1827,26 @@
         364.0,
         550.0,
         179.6
+      ]
+    },
+    {
+      "name": "ThuocThuyTron_CanVuongGoc_90Do",
+      "label": "ThuocThuyTron_CanVuongGoc_90Do",
+      "category": "ziptie_lime",
+      "color": [
+        0.45,
+        0.96,
+        0.28
+      ],
+      "transparency": 25,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ThuocThuyTron_CanVuongGoc_90Do.stl",
+      "bbox": [
+        333.5,
+        503.5,
+        177.25,
+        348.5,
+        518.5,
+        181.45
       ]
     },
     {
@@ -1659,7 +1859,7 @@
         0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Quat_TanNhiet_Pi_4010_5V.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Quat_TanNhiet_Pi_4010_5V.stl",
       "bbox": [
         282.0,
         491.0,
@@ -1679,14 +1879,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y1_Left_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y1_Left_Home.stl",
       "bbox": [
         20.1,
         38.5,
-        25.0,
+        30.0,
         40.9,
         81.0,
-        51.0
+        56.0
       ]
     },
     {
@@ -1699,14 +1899,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y1_Left_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y1_Left_Home.stl",
       "bbox": [
         26.42,
         69.5,
-        30.0,
+        35.0,
         32.82,
         81.4,
-        50.0
+        55.0
       ]
     },
     {
@@ -1719,14 +1919,14 @@
         0.93
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y1_Left_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y1_Left_Home.stl",
       "bbox": [
         27.0,
         65.1,
-        32.08,
+        37.08,
         32.2,
         87.42,
-        49.4
+        54.4
       ]
     },
     {
@@ -1739,14 +1939,14 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y1_Left_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y1_Left_Home.stl",
       "bbox": [
         27.4,
         84.25,
-        30.35,
+        35.35,
         31.8,
         89.15,
-        35.25
+        40.25
       ]
     },
     {
@@ -1759,14 +1959,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y2_Right_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y2_Right_Home.stl",
       "bbox": [
         959.1,
         38.5,
-        25.0,
+        30.0,
         979.9,
         81.0,
-        51.0
+        56.0
       ]
     },
     {
@@ -1779,14 +1979,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y2_Right_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y2_Right_Home.stl",
       "bbox": [
         967.18,
         69.5,
-        30.0,
+        35.0,
         973.58,
         81.4,
-        50.0
+        55.0
       ]
     },
     {
@@ -1799,14 +1999,14 @@
         0.93
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y2_Right_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y2_Right_Home.stl",
       "bbox": [
         967.8,
         65.1,
-        32.08,
+        37.08,
         973.0,
         87.42,
-        49.4
+        54.4
       ]
     },
     {
@@ -1819,14 +2019,14 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y2_Right_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y2_Right_Home.stl",
       "bbox": [
         968.2,
         84.25,
-        30.35,
+        35.35,
         972.6,
         89.15,
-        35.25
+        40.25
       ]
     },
     {
@@ -1839,14 +2039,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y_Left_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_Y_Left_Max.stl",
       "bbox": [
         20.1,
         1919.0,
-        25.0,
+        30.0,
         40.9,
         1961.5,
-        51.0
+        56.0
       ]
     },
     {
@@ -1859,14 +2059,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y_Left_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_Y_Left_Max.stl",
       "bbox": [
         26.42,
         1918.6,
-        30.0,
+        35.0,
         32.82,
         1930.5,
-        50.0
+        55.0
       ]
     },
     {
@@ -1879,14 +2079,14 @@
         0.93
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y_Left_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_Y_Left_Max.stl",
       "bbox": [
         27.0,
         1912.58,
-        32.08,
+        37.08,
         32.2,
         1934.9,
-        49.4
+        54.4
       ]
     },
     {
@@ -1899,14 +2099,14 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y_Left_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_Y_Left_Max.stl",
       "bbox": [
         27.4,
         1910.85,
-        30.35,
+        35.35,
         31.8,
         1915.75,
-        35.25
+        40.25
       ]
     },
     {
@@ -1919,14 +2119,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_X_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_X_Home.stl",
       "bbox": [
         68.5,
         569.1,
-        97.0,
+        117.0,
         111.0,
         589.9,
-        123.0
+        143.0
       ]
     },
     {
@@ -1939,14 +2139,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_X_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_X_Home.stl",
       "bbox": [
         99.5,
         577.18,
-        102.0,
+        122.0,
         111.4,
         583.58,
-        122.0
+        142.0
       ]
     },
     {
@@ -1959,14 +2159,14 @@
         0.93
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_X_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_X_Home.stl",
       "bbox": [
         95.1,
         577.8,
-        104.08,
+        124.08,
         117.42,
         583.0,
-        121.4
+        141.4
       ]
     },
     {
@@ -1979,14 +2179,14 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_X_Home.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_X_Home.stl",
       "bbox": [
         114.25,
         578.2,
-        102.35,
+        122.35,
         119.15,
         582.6,
-        107.25
+        127.25
       ]
     },
     {
@@ -1999,14 +2199,14 @@
         0.24
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_X_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GaCongTac_TrucDien_X_Max.stl",
       "bbox": [
         889.0,
         569.1,
-        97.0,
+        117.0,
         931.5,
         589.9,
-        123.0
+        143.0
       ]
     },
     {
@@ -2019,14 +2219,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_X_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Body_X_Max.stl",
       "bbox": [
         888.6,
         577.18,
-        102.0,
+        122.0,
         900.5,
         583.58,
-        122.0
+        142.0
       ]
     },
     {
@@ -2039,14 +2239,14 @@
         0.93
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_X_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Lever_X_Max.stl",
       "bbox": [
         882.58,
         577.8,
-        104.08,
+        124.08,
         904.9,
         583.0,
-        121.4
+        141.4
       ]
     },
     {
@@ -2059,19 +2259,19 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_X_Max.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KW11_3Z2_Roller_X_Max.stl",
       "bbox": [
         880.85,
         578.2,
-        102.35,
+        122.35,
         885.75,
         582.6,
-        107.25
+        127.25
       ]
     },
     {
-      "name": "HopDien_Driver_Va_KhayNguonToOng_In3D",
-      "label": "HopDien_Driver_Va_KhayNguonToOng_In3D",
+      "name": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
+      "label": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
       "category": "printed_box",
       "color": [
         0.24,
@@ -2079,33 +2279,33 @@
         0.38
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\HopDien_Driver_Va_KhayNguonToOng_In3D.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\HopDien_KinBui_Driver_Va_NguonToOng_In3D.stl",
       "bbox": [
-        -124.1,
-        1762.0,
+        -148.1,
+        1760.0,
         0.05,
         -0.1,
-        1986.0,
-        65.05
+        1988.0,
+        56.05
       ]
     },
     {
-      "name": "NapChe_KhoangDriver_TrongSuot_In3D",
-      "label": "NapChe_KhoangDriver_TrongSuot_In3D",
+      "name": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
+      "label": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
       "category": "printed_lid_clear",
       "color": [
         0.76,
         0.86,
         0.96
       ],
-      "transparency": 74,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NapChe_KhoangDriver_TrongSuot_In3D.stl",
+      "transparency": 72,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NapCheKin_HopDriver_Va_NguonToOng_In3D.stl",
       "bbox": [
-        -124.1,
-        1762.0,
+        -148.1,
+        1760.0,
         56.15,
         -20.1,
-        1876.0,
+        1988.0,
         60.15
       ]
     },
@@ -2119,14 +2319,14 @@
         0.9
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NguonToOng_12V_10A_VoNhomLoToOng.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NguonToOng_12V_10A_VoNhomLoToOng.stl",
       "bbox": [
-        -117.1,
-        1879.0,
+        -135.1,
+        1883.0,
         4.75,
-        -23.1,
-        1973.0,
-        34.75
+        -33.1,
+        1977.0,
+        35.75
       ]
     },
     {
@@ -2139,14 +2339,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BienApXung_TuNguon_TrongNguonToOng.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\BienApXung_TuNguon_TrongNguonToOng.stl",
       "bbox": [
-        -108.1,
-        1909.5,
+        -125.6,
+        1913.0,
         18.35,
-        -35.6,
-        1956.0,
-        30.85
+        -47.1,
+        1960.5,
+        31.85
       ]
     },
     {
@@ -2159,14 +2359,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CauDau_7Chan_NguonToOng_12V_LN_Vplus_Vminus.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CauDau_7Chan_NguonToOng_12V_LN_Vplus_Vminus.stl",
       "bbox": [
-        -113.1,
-        1881.5,
+        -130.1,
+        1885.5,
         18.35,
-        -47.1,
-        1893.0,
-        26.85
+        -58.1,
+        1897.0,
+        27.15
       ]
     },
     {
@@ -2174,19 +2374,39 @@
       "label": "OcVit_CauDau_NguonToOng_7Cuc",
       "category": "chrome",
       "color": [
-        0.84,
-        0.87,
-        0.91
+        0.85,
+        0.88,
+        0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CauDau_NguonToOng_7Cuc.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CauDau_NguonToOng_7Cuc.stl",
       "bbox": [
-        -110.1,
-        1883.7,
+        -126.6,
+        1887.6,
         18.35,
-        -30.1,
-        1890.0,
+        -42.1,
+        1894.0,
         23.75
+      ]
+    },
+    {
+      "name": "NapNhuaTrong_CheCauDau_NguonToOng",
+      "label": "NapNhuaTrong_CheCauDau_NguonToOng",
+      "category": "printed_lid_clear",
+      "color": [
+        0.86,
+        0.93,
+        0.99
+      ],
+      "transparency": 65,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NapNhuaTrong_CheCauDau_NguonToOng.stl",
+      "bbox": [
+        -130.1,
+        1885.5,
+        27.55,
+        -58.1,
+        1897.0,
+        29.05
       ]
     },
     {
@@ -2199,13 +2419,13 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DauCapNguon_AC_220V_ChongDut.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DauCapNguon_AC_220V_ChongDut.stl",
       "bbox": [
-        -106.9,
-        1977.5,
+        -128.9,
+        1979.5,
         17.25,
-        -93.3,
-        2001.5,
+        -115.3,
+        2003.5,
         30.85
       ]
     },
@@ -2219,13 +2439,13 @@
         0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CongTacNguon_AC_ON_OFF.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CongTacNguon_AC_ON_OFF.stl",
       "bbox": [
-        -77.0,
-        1976.0,
+        -97.0,
+        1978.0,
         17.1,
-        -55.8,
-        1988.85,
+        -75.8,
+        1990.85,
         32.1
       ]
     },
@@ -2239,94 +2459,154 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NutBat_CongTacNguon_Do.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NutBat_CongTacNguon_Do.stl",
       "bbox": [
-        -74.2,
-        1988.9,
+        -94.2,
+        1990.9,
         19.6,
-        -58.6,
-        1993.1,
+        -78.6,
+        1995.1,
         29.6
       ]
     },
     {
-      "name": "MachGiamAp_LM2576_12V_Xuong_5V_CapDriver",
-      "label": "MachGiamAp_LM2576_12V_Xuong_5V_CapDriver",
+      "name": "MachGiamAp_LM2576_12V_Xuong_5V_PCB",
+      "label": "MachGiamAp_LM2576_12V_Xuong_5V_PCB",
       "category": "heatsink_blue",
       "color": [
-        0.14,
-        0.42,
+        0.11,
+        0.4,
         0.8
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachGiamAp_LM2576_12V_Xuong_5V_CapDriver.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachGiamAp_LM2576_12V_Xuong_5V_PCB.stl",
       "bbox": [
-        -111.1,
-        1777.0,
-        5.0,
-        -69.1,
-        1805.0,
-        18.1
+        -134.1,
+        1774.0,
+        7.65,
+        -90.1,
+        1804.0,
+        9.25
       ]
     },
     {
-      "name": "CuonCam_TuLoc_LM2576_5V",
-      "label": "CuonCam_TuLoc_LM2576_5V",
-      "category": "brass",
+      "name": "LM2576_TanNhietDen_Va_2TuHoa",
+      "label": "LM2576_TanNhietDen_Va_2TuHoa",
+      "category": "dc_black",
       "color": [
-        0.84,
-        0.68,
-        0.26
+        0.15,
+        0.16,
+        0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CuonCam_TuLoc_LM2576_5V.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\LM2576_TanNhietDen_Va_2TuHoa.stl",
       "bbox": [
-        -109.1,
-        1786.8,
-        6.65,
-        -71.1,
-        1804.0,
-        16.85
+        -127.8,
+        1777.2,
+        9.3,
+        -96.4,
+        1793.7,
+        20.8
+      ]
+    },
+    {
+      "name": "LM2576_CuonCamXuyen_DayDong",
+      "label": "LM2576_CuonCamXuyen_DayDong",
+      "category": "brass",
+      "color": [
+        0.86,
+        0.54,
+        0.2
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\LM2576_CuonCamXuyen_DayDong.stl",
+      "bbox": [
+        -114.3,
+        1789.1,
+        7.05,
+        -109.9,
+        1803.9,
+        21.85
+      ]
+    },
+    {
+      "name": "LM2576_Domino_KF301_IN12V_OUT5V",
+      "label": "LM2576_Domino_KF301_IN12V_OUT5V",
+      "category": "pcb_green",
+      "color": [
+        0.12,
+        0.7,
+        0.34
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\LM2576_Domino_KF301_IN12V_OUT5V.stl",
+      "bbox": [
+        -132.9,
+        1792.0,
+        9.3,
+        -91.3,
+        1802.0,
+        18.8
       ]
     },
     {
       "name": "MachChuyenMuc_DemXung_ULN2803_PCB",
       "label": "MachChuyenMuc_DemXung_ULN2803_PCB",
-      "category": "pcb_green",
+      "category": "pcb_dark",
       "color": [
-        0.12,
-        0.56,
-        0.36
+        0.34,
+        0.14,
+        0.48
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachChuyenMuc_DemXung_ULN2803_PCB.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachChuyenMuc_DemXung_ULN2803_PCB.stl",
       "bbox": [
-        -64.1,
-        1777.0,
-        5.0,
-        -30.1,
-        1805.0,
-        6.6
+        -82.1,
+        1774.0,
+        7.65,
+        -44.1,
+        1804.0,
+        9.25
       ]
     },
     {
-      "name": "IC_ULN2803A_DIP18_Va_Header_In_Out",
-      "label": "IC_ULN2803A_DIP18_Va_Header_In_Out",
+      "name": "IC_ULN2803A_DIP18_Den",
+      "label": "IC_ULN2803A_DIP18_Den",
       "category": "dc_black",
       "color": [
+        0.14,
         0.15,
-        0.16,
-        0.18
+        0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IC_ULN2803A_DIP18_Va_Header_In_Out.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\IC_ULN2803A_DIP18_Den.stl",
       "bbox": [
-        -58.6,
-        1779.0,
-        6.65,
-        -35.6,
-        1803.0,
-        12.65
+        -75.8,
+        1777.0,
+        9.3,
+        -50.4,
+        1801.0,
+        13.65
+      ]
+    },
+    {
+      "name": "ULN2803_18ChanIC_Va_HeaderMaVang",
+      "label": "ULN2803_18ChanIC_Va_HeaderMaVang",
+      "category": "brass",
+      "color": [
+        0.9,
+        0.78,
+        0.28
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\ULN2803_18ChanIC_Va_HeaderMaVang.stl",
+      "bbox": [
+        -74.85,
+        1777.93,
+        9.3,
+        -51.35,
+        1800.07,
+        17.8
       ]
     },
     {
@@ -2339,14 +2619,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangTroKich_PullUp_5V_Cho_ULN2803.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangTroKich_PullUp_5V_Cho_ULN2803.stl",
       "bbox": [
-        -58.1,
-        1796.2,
-        6.65,
-        -36.1,
-        1798.6,
-        11.65
+        -74.5,
+        1794.4,
+        9.3,
+        -51.7,
+        1796.6,
+        14.1
       ]
     },
     {
@@ -2354,99 +2634,139 @@
       "label": "MachDe_RaChan_Driver_A4988_x3",
       "category": "dc_black",
       "color": [
-        0.15,
-        0.17,
-        0.21
+        0.13,
+        0.14,
+        0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachDe_RaChan_Driver_A4988_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MachDe_RaChan_Driver_A4988_x3.stl",
       "bbox": [
-        -114.1,
-        1818.0,
-        5.0,
-        -24.1,
-        1860.0,
-        6.6
+        -138.1,
+        1820.0,
+        7.65,
+        -28.1,
+        1862.0,
+        9.25
       ]
     },
     {
-      "name": "Header_TuLoc_CongXuatMotor_DeA4988_x3",
-      "label": "Header_TuLoc_CongXuatMotor_DeA4988_x3",
+      "name": "DeCam_8Chan_TuLoc_DeA4988_x3",
+      "label": "DeCam_8Chan_TuLoc_DeA4988_x3",
       "category": "pcb_dark",
       "color": [
-        0.24,
-        0.28,
-        0.32
+        0.2,
+        0.22,
+        0.26
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Header_TuLoc_CongXuatMotor_DeA4988_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DeCam_8Chan_TuLoc_DeA4988_x3.stl",
       "bbox": [
-        -112.8,
-        1820.5,
-        6.6,
-        -24.8,
-        1859.0,
-        15.0
+        -136.05,
+        1822.8,
+        9.3,
+        -33.9,
+        1852.15,
+        17.8
       ]
     },
     {
-      "name": "GatViBuoc_DIP_3Switch_DeA4988_x3",
-      "label": "GatViBuoc_DIP_3Switch_DeA4988_x3",
+      "name": "GatViBuoc_DIP_3Switch_Do_x3",
+      "label": "GatViBuoc_DIP_3Switch_Do_x3",
       "category": "kw11_red",
       "color": [
         0.88,
-        0.2,
+        0.18,
+        0.16
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GatViBuoc_DIP_3Switch_Do_x3.stl",
+      "bbox": [
+        -136.7,
+        1830.5,
+        9.3,
+        -53.5,
+        1839.3,
+        13.1
+      ]
+    },
+    {
+      "name": "NutGatTrang_Va_GiacMotor_XH254_4P_x3",
+      "label": "NutGatTrang_Va_GiacMotor_XH254_4P_x3",
+      "category": "white_jst",
+      "color": [
+        0.95,
+        0.96,
+        0.98
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\NutGatTrang_Va_GiacMotor_XH254_4P_x3.stl",
+      "bbox": [
+        -133.3,
+        1831.7,
+        9.3,
+        -34.3,
+        1860.2,
+        16.3
+      ]
+    },
+    {
+      "name": "Domino_Nguon12V_KF301_DeA4988_x3",
+      "label": "Domino_Nguon12V_KF301_DeA4988_x3",
+      "category": "pcb_green",
+      "color": [
+        0.12,
+        0.7,
+        0.34
+      ],
+      "transparency": 0,
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Domino_Nguon12V_KF301_DeA4988_x3.stl",
+      "bbox": [
+        -133.3,
+        1853.4,
+        9.3,
+        -47.7,
+        1860.8,
+        18.5
+      ]
+    },
+    {
+      "name": "Driver_Step42_A4988_DoTham_x3",
+      "label": "Driver_Step42_A4988_DoTham_x3",
+      "category": "kw11_red",
+      "color": [
+        0.68,
+        0.14,
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\GatViBuoc_DIP_3Switch_DeA4988_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Driver_Step42_A4988_DoTham_x3.stl",
       "bbox": [
-        -112.3,
-        1819.8,
-        6.6,
-        -44.1,
-        1827.6,
-        10.4
+        -128.7,
+        1830.8,
+        17.9,
+        -37.5,
+        1851.2,
+        19.4
       ]
     },
     {
-      "name": "Driver_Step42_A4988_x3",
-      "label": "Driver_Step42_A4988_x3",
-      "category": "pcb_green",
-      "color": [
-        0.14,
-        0.62,
-        0.3
-      ],
-      "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\Driver_Step42_A4988_x3.stl",
-      "bbox": [
-        -107.9,
-        1828.5,
-        15.15,
-        -30.3,
-        1849.0,
-        16.65
-      ]
-    },
-    {
-      "name": "TanNhiet_Nhom_A4988_x3",
-      "label": "TanNhiet_Nhom_A4988_x3",
+      "name": "TanNhiet_5Canh_BienTro_Vref_A4988_x3",
+      "label": "TanNhiet_5Canh_BienTro_Vref_A4988_x3",
       "category": "alu_bright",
       "color": [
-        0.82,
-        0.86,
+        0.84,
+        0.87,
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TanNhiet_Nhom_A4988_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TanNhiet_5Canh_BienTro_Vref_A4988_x3.stl",
       "bbox": [
-        -104.9,
-        1833.8,
-        16.8,
-        -33.3,
-        1843.4,
-        22.4
+        -136.02,
+        1823.73,
+        10.85,
+        -34.85,
+        1858.2,
+        25.25
       ]
     },
     {
@@ -2459,14 +2779,14 @@
         0.34
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CauDauDay_Domino_5CongTac_KW11.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\CauDauDay_Domino_5CongTac_KW11.stl",
       "bbox": [
-        -21.1,
-        1794.0,
-        5.0,
-        -9.1,
-        1842.0,
-        16.0
+        -22.1,
+        1806.0,
+        4.75,
+        -10.1,
+        1858.0,
+        15.75
       ]
     },
     {
@@ -2479,7 +2799,7 @@
         0.46
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDo_XichDien_TrucY_ToanHanhTrinh_2m.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDo_XichDien_TrucY_ToanHanhTrinh_2m.stl",
       "bbox": [
         -37.5,
         45.0,
@@ -2499,13 +2819,13 @@
         0.86
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TayDo_MangXich_TrucY_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TayDo_MangXich_TrucY_x3.stl",
       "bbox": [
         -36.1,
-        386.0,
-        45.0,
+        384.0,
+        30.0,
         -0.1,
-        1434.0,
+        1436.0,
         69.0
       ]
     },
@@ -2519,14 +2839,14 @@
         0.46
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDo_XichDien_TrucX_ToanHanhTrinh_1m.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDo_XichDien_TrucX_ToanHanhTrinh_1m.stl",
       "bbox": [
         55.0,
         624.5,
-        137.2,
+        152.2,
         945.0,
         646.5,
-        147.5
+        162.5
       ]
     },
     {
@@ -2539,14 +2859,14 @@
         0.86
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TayDo_MangXich_TrucX_x3.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\TayDo_MangXich_TrucX_x3.stl",
       "bbox": [
-        226.0,
+        224.0,
         610.1,
         117.0,
-        774.0,
+        776.0,
         646.1,
-        141.0
+        156.0
       ]
     },
     {
@@ -2559,14 +2879,14 @@
         0.2
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangXich_MuaSan_TrucY_DuHanhTrinh_2m.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangXich_MuaSan_TrucY_DuHanhTrinh_2m.stl",
       "bbox": [
         -34.5,
-        258.15,
+        251.84,
         68.55,
         -16.5,
         998.4,
-        135.05
+        147.65
       ]
     },
     {
@@ -2579,19 +2899,19 @@
         0.2
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangXich_MuaSan_TrucX_DuHanhTrinh_1m.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangXich_MuaSan_TrucX_DuHanhTrinh_1m.stl",
       "bbox": [
-        102.7,
+        110.27,
         628.0,
-        141.0,
-        498.61,
+        156.0,
+        498.8,
         643.0,
-        180.0
+        184.0
       ]
     },
     {
-      "name": "MangDanDien_CoDinh_KhungSau_Va_HongTrai",
-      "label": "MangDanDien_CoDinh_KhungSau_Va_HongTrai",
+      "name": "MangDanDien_CoDinh_KhungSau_Va_2BenHong",
+      "label": "MangDanDien_CoDinh_KhungSau_Va_2BenHong",
       "category": "duct_gray",
       "color": [
         0.42,
@@ -2599,19 +2919,19 @@
         0.54
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDanDien_CoDinh_KhungSau_Va_HongTrai.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\MangDanDien_CoDinh_KhungSau_Va_2BenHong.stl",
       "bbox": [
-        -51.0,
-        1002.0,
-        26.0,
-        935.0,
+        -51.2,
+        45.0,
+        34.0,
+        1051.2,
         2097.0,
-        42.0
+        48.0
       ]
     },
     {
-      "name": "KepMangDay_2040_In3D_x10",
-      "label": "KepMangDay_2040_In3D_x10",
+      "name": "KepMangDay_2020_OmDu20mm_In3D_x10",
+      "label": "KepMangDay_2020_OmDu20mm_In3D_x10",
       "category": "printed_orange",
       "color": [
         0.95,
@@ -2619,14 +2939,14 @@
         0.18
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KepMangDay_2040_In3D_x10.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\KepMangDay_2020_OmDu20mm_In3D_x10.stl",
       "bbox": [
-        -23.1,
-        248.0,
-        24.0,
-        1023.1,
-        1572.0,
-        46.0
+        -55.1,
+        246.0,
+        30.0,
+        1055.1,
+        1574.0,
+        50.0
       ]
     },
     {
@@ -2639,14 +2959,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_AC_220V_Vao_NguonToOng.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_AC_220V_Vao_NguonToOng.stl",
       "bbox": [
-        -175.79,
-        1886.06,
-        2.14,
-        -63.76,
-        2062.34,
-        26.45
+        -197.76,
+        1889.02,
+        2.24,
+        -84.89,
+        2064.24,
+        26.35
       ]
     },
     {
@@ -2659,14 +2979,14 @@
         0.14
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_12V_TuNguonToOng_VaoMang_ToiPi_Va_3A4988.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_12V_TuNguonToOng_VaoMang_ToiPi_Va_3A4988.stl",
       "bbox": [
-        -116.37,
-        262.84,
-        13.3,
-        501.66,
-        1887.1,
-        176.98
+        -140.51,
+        256.64,
+        16.96,
+        499.64,
+        1891.41,
+        180.05
       ]
     },
     {
@@ -2679,14 +2999,14 @@
         0.19
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayMass_GND_HeThong_NguonToOng_Driver_Pi_LED.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayMass_GND_HeThong_NguonToOng_Driver_Pi_LED.stl",
       "bbox": [
-        -114.69,
-        262.89,
-        12.65,
-        499.75,
-        1887.42,
-        176.32
+        -138.98,
+        256.67,
+        16.04,
+        499.62,
+        1891.49,
+        179.6
       ]
     },
     {
@@ -2699,14 +3019,14 @@
         0.12
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_5V_LM2576_CapDriver_Va_Mini5V_Relay_CapPi_LED.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayNguon_5V_LM2576_CapDriver_Va_Mini5V_Relay_CapPi_LED.stl",
       "bbox": [
-        -103.84,
-        455.02,
-        10.45,
-        343.33,
-        1821.52,
-        167.92
+        -121.87,
+        455.5,
+        12.5,
+        343.94,
+        1824.76,
+        167.84
       ]
     },
     {
@@ -2719,19 +3039,19 @@
         0.16
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayXung_5V_ULN2803_Sang_3DeA4988_Va_GPIO_DieuKhien_Relay.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayXung_5V_ULN2803_Sang_3DeA4988_Va_GPIO_DieuKhien_Relay.stl",
       "bbox": [
-        -103.27,
-        461.69,
-        10.58,
-        300.32,
-        1822.02,
-        154.17
+        -117.77,
+        462.16,
+        12.87,
+        299.6,
+        1824.15,
+        154.77
       ]
     },
     {
-      "name": "DayCapBoc_3DongCo_Step42_Tu3DeA4988",
-      "label": "DayCapBoc_3DongCo_Step42_Tu3DeA4988",
+      "name": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
+      "label": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
       "category": "wire_blue",
       "color": [
         0.14,
@@ -2739,14 +3059,14 @@
         0.92
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayCapBoc_3DongCo_Step42_Tu3DeA4988.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayCap_Boc_3DongCo_Step42_Tu3DeA4988.stl",
       "bbox": [
-        -93.03,
-        262.58,
-        11.71,
-        974.08,
-        2093.64,
-        136.61
+        -117.03,
+        256.4,
+        16.4,
+        975.21,
+        2092.71,
+        147.75
       ]
     },
     {
@@ -2759,14 +3079,14 @@
         0.42
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayPha_Step42_4Mau_A_Va_B_Breakout.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayPha_Step42_4Mau_A_Va_B_Breakout.stl",
       "bbox": [
-        21.58,
-        526.47,
-        30.81,
-        978.42,
-        2086.43,
-        106.22
+        21.59,
+        526.49,
+        17.77,
+        978.41,
+        2079.6,
+        106.52
       ]
     },
     {
@@ -2779,14 +3099,14 @@
         0.1
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayTinHieu_5CongTac_KW11_DayCOM_Cam.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayTinHieu_5CongTac_KW11_DayCOM_Cam.stl",
       "bbox": [
-        -42.55,
-        20.43,
-        15.45,
-        1015.59,
-        2089.57,
-        129.85
+        -47.16,
+        34.92,
+        15.67,
+        1044.93,
+        2089.54,
+        146.94
       ]
     },
     {
@@ -2799,14 +3119,14 @@
         0.72
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayTinHieu_5CongTac_KW11_DayNC_TrangVang.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayTinHieu_5CongTac_KW11_DayNC_TrangVang.stl",
       "bbox": [
-        -40.95,
-        20.5,
-        16.75,
-        1016.99,
-        2089.48,
-        130.95
+        -46.37,
+        34.84,
+        16.63,
+        1046.05,
+        2089.41,
+        147.88
       ]
     },
     {
@@ -2819,14 +3139,14 @@
         0.78
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayCap_TinHieu_DIR_PUL_EN_TuPi_Qua2MangXich_Ve_ULN2803.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\DayCap_TinHieu_DIR_PUL_EN_TuPi_Qua2MangXich_Ve_ULN2803.stl",
       "bbox": [
-        -51.94,
-        262.4,
-        11.68,
-        497.58,
-        1781.7,
-        178.14
+        -65.74,
+        256.21,
+        16.34,
+        500.0,
+        1779.7,
+        181.8
       ]
     },
     {
@@ -2839,14 +3159,14 @@
         0.17
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OngCoNhiet_GenBocChanHan_Va_DayRutCap.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OngCoNhiet_GenBocChanHan_Va_DayRutCap.stl",
       "bbox": [
         24.0,
         62.1,
-        29.0,
+        16.0,
         976.0,
-        2089.0,
-        132.5
+        2082.0,
+        140.85
       ]
     },
     {
@@ -2859,14 +3179,14 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Khung_LinkPad_KeGoc_M5_TNut.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Khung_LinkPad_KeGoc_M5_TNut.stl",
       "bbox": [
         -8.51,
         -24.52,
-        16.49,
+        21.49,
         1008.51,
         2024.52,
-        59.75
+        44.75
       ]
     },
     {
@@ -2879,14 +3199,14 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_ChanDe_KhoiDac_M5_TNut.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_ChanDe_KhoiDac_M5_TNut.stl",
       "bbox": [
         -26.9,
         86.0,
         -7.05,
         1026.9,
         1914.0,
-        59.75
+        44.75
       ]
     },
     {
@@ -2899,14 +3219,14 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Step42_Va_Idler_TrucY.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Step42_Va_Idler_TrucY.stl",
       "bbox": [
         8.05,
         -54.9,
-        30.25,
+        35.25,
         991.95,
         2068.55,
-        105.42
+        90.42
       ]
     },
     {
@@ -2919,19 +3239,19 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Step42_Va_Idler_TrucX.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_Step42_Va_Idler_TrucX.stl",
       "bbox": [
         5.0,
         541.55,
-        102.25,
+        122.25,
         981.0,
         604.75,
         177.42
       ]
     },
     {
-      "name": "OcVit_KepDamX_10OcM5_TNut",
-      "label": "OcVit_KepDamX_10OcM5_TNut",
+      "name": "OcVit_KepDamX_6OcM5_TNut",
+      "label": "OcVit_KepDamX_6OcM5_TNut",
       "category": "stainless",
       "color": [
         0.78,
@@ -2939,14 +3259,14 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_KepDamX_10OcM5_TNut.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_KepDamX_6OcM5_TNut.stl",
       "bbox": [
-        3.5,
+        -32.7,
         595.25,
-        85.59,
+        103.59,
         996.5,
-        623.56,
-        131.75
+        632.66,
+        134.75
       ]
     },
     {
@@ -2959,14 +3279,14 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CongTac_KW11_TrucY.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CongTac_KW11_TrucY.stl",
       "bbox": [
         15.05,
-        39.5,
-        30.25,
+        39.0,
+        35.25,
         984.95,
-        1960.5,
-        47.25
+        1961.0,
+        52.25
       ]
     },
     {
@@ -2979,14 +3299,14 @@
         0.85
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CongTac_KW11_TrucX.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CongTac_KW11_TrucX.stl",
       "bbox": [
-        69.5,
+        69.0,
         566.39,
-        102.25,
-        930.5,
+        122.25,
+        931.0,
         594.95,
-        119.25
+        139.25
       ]
     },
     {
@@ -2999,13 +3319,13 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CumDauQuet_Pi_Cam_TrucX.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_CumDauQuet_Pi_Cam_TrucX.stl",
       "bbox": [
         261.0,
         453.0,
         113.8,
         359.0,
-        570.1,
+        638.1,
         181.88
       ]
     },
@@ -3019,12 +3339,12 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_TayDo_MangXich_TrucX.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_TayDo_MangXich_TrucX.stl",
       "bbox": [
-        235.0,
+        226.0,
         605.05,
         122.25,
-        765.0,
+        774.0,
         623.51,
         131.75
       ]
@@ -3039,14 +3359,14 @@
         0.83
       ],
       "transparency": 0,
-      "stl": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_HopDien_MangDay_CoDinh.stl",
+      "stl": "c:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\cad_exports\\meshes\\OcVit_HopDien_MangDay_CoDinh.stl",
       "bbox": [
-        -118.8,
-        255.0,
-        30.25,
-        1012.51,
-        1980.0,
-        62.55
+        -142.8,
+        247.5,
+        4.35,
+        1013.51,
+        1986.0,
+        60.55
       ]
     }
   ]

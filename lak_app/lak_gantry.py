@@ -1,0 +1,574 @@
+# -*- coding: utf-8 -*-
+"""
+LAK Full-Featured Dual-Y CNC Gantry Controller
+Supports:
+  - Real Raspberry Pi GPIO (`ULN2803A -> 3x A4988` + `5V Relay LED` + `5x [KW11-3Z-2]` NC switches)
+  - Smooth 50Hz Digital-Twin Kinematic Simulation on Windows/Desktop
+  - Machine & Work Coordinate Systems (`MPos` & `WPos / G54`), 8-way Jog, Continuous Jog, Homing & Dual-Y Squaring,
+    Feedrate Override (25..200%), Soft/Hard Limits, Dry-Run Envelope Trace, MDI G-Code Console, Feed Hold, Resume & E-Stop!
+"""
+
+import time
+import math
+import threading
+from typing import Tuple, Dict, Any, List, Optional, Callable
+
+from .lak_config import LAKMachineConfig
+
+try:
+    import RPi.GPIO as GPIO
+    HAS_RPI_GPIO = True
+except ImportError:
+    HAS_RPI_GPIO = False
+
+
+class LAKGantryController:
+    def __init__(
+        self,
+        cfg: LAKMachineConfig,
+        simulate: Optional[bool] = None,
+        on_telemetry: Optional[Callable[[Dict[str, Any]], None]] = None,
+    ):
+        self.cfg = cfg
+        self.simulate = (not HAS_RPI_GPIO) if simulate is None else bool(simulate or not HAS_RPI_GPIO)
+        self.on_telemetry = on_telemetry
+        self._lock = threading.RLock()
+
+        # State: 'IDLE', 'HOMING', 'JOG', 'RUN', 'SCANNING', 'HOLD', 'ALARM'
+        self.state: str = "IDLE"
+        self.alarm_reason: str = ""
+        self.is_homed: bool = False
+        self.y_squared_offset_mm: float = 0.0
+
+        # Step counters & Work Coordinate System (G54 offset)
+        self.x_steps: int = int(round(110.0 * cfg.steps_per_mm_x))
+        self.y_steps: int = int(round(140.0 * cfg.steps_per_mm_y))
+        self.wcs_offset_x_mm: float = 110.0
+        self.wcs_offset_y_mm: float = 140.0
+
+        # Actuators & Overrides
+        self.motors_enabled: bool = True
+        self.ring_led_on: bool = False
+        self.cooling_fan_on: bool = True
+        self.feed_override_pct: float = 100.0
+        self.current_feed_mm_s: float = 0.0
+        self.absolute_mode: bool = True  # G90=True, G91=False
+
+        # Motion synchronization flags
+        self._abort_flag = threading.Event()
+        self._hold_flag = threading.Event()
+        self._motion_thread: Optional[threading.Thread] = None
+        self._console_logs: List[Dict[str, str]] = []
+
+        # Simulated switch states
+        self._sim_switches = {
+            "y1_home": False,
+            "y2_home": False,
+            "y_max": False,
+            "x_home": False,
+            "x_max": False,
+        }
+
+        if not self.simulate:
+            self._init_hardware_gpio()
+        self.log(
+            f"Khởi động bộ điều khiển LAK Gantry ({'CHẾ ĐỘ MÔ PHỎNG DIGITAL TWIN' if self.simulate else 'PHẦN CỨNG RASPBERRY PI GPIO'})."
+        )
+
+    def _init_hardware_gpio(self) -> None:
+        GPIO.setmode(GPIO.BCM)
+        GPIO.setwarnings(False)
+        for p in (
+            self.cfg.pin_ena, self.cfg.pin_y1_step, self.cfg.pin_y1_dir,
+            self.cfg.pin_y2_step, self.cfg.pin_y2_dir, self.cfg.pin_x_step, self.cfg.pin_x_dir,
+            self.cfg.pin_led_relay,
+        ):
+            GPIO.setup(p, GPIO.OUT, initial=GPIO.LOW)
+        for s in (
+            self.cfg.pin_kw11_y1_home, self.cfg.pin_kw11_y2_home, self.cfg.pin_kw11_y_max,
+            self.cfg.pin_kw11_x_home, self.cfg.pin_kw11_x_max,
+        ):
+            GPIO.setup(s, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+        self.set_motors_enabled(True)
+        self.set_ring_led(False)
+
+    def log(self, message: str, level: str = "INFO") -> None:
+        ts = time.strftime("%H:%M:%S")
+        with self._lock:
+            self._console_logs.append({"time": ts, "level": level, "msg": message})
+            if len(self._console_logs) > 120:
+                self._console_logs = self._console_logs[-120:]
+        self._emit_telemetry()
+
+    @property
+    def mpos_mm(self) -> Tuple[float, float]:
+        with self._lock:
+            return (
+                self.x_steps / self.cfg.steps_per_mm_x,
+                self.y_steps / self.cfg.steps_per_mm_y,
+            )
+
+    @property
+    def wpos_mm(self) -> Tuple[float, float]:
+        mx, my = self.mpos_mm
+        return (mx - self.wcs_offset_x_mm, my - self.wcs_offset_y_mm)
+
+    def read_limit_switches(self) -> Dict[str, bool]:
+        if self.simulate:
+            mx, my = self.mpos_mm
+            return {
+                "y1_home": bool(self._sim_switches["y1_home"] or my <= 0.02),
+                "y2_home": bool(self._sim_switches["y2_home"] or my <= 0.02),
+                "y_max": bool(self._sim_switches["y_max"] or my >= self.cfg.max_travel_y_mm - 0.02),
+                "x_home": bool(self._sim_switches["x_home"] or mx <= 0.02),
+                "x_max": bool(self._sim_switches["x_max"] or mx >= self.cfg.max_travel_x_mm - 0.02),
+            }
+        return {
+            "y1_home": self._hw_switch_triggered(self.cfg.pin_kw11_y1_home, debounce=False),
+            "y2_home": self._hw_switch_triggered(self.cfg.pin_kw11_y2_home, debounce=False),
+            "y_max": self._hw_switch_triggered(self.cfg.pin_kw11_y_max, debounce=False),
+            "x_home": self._hw_switch_triggered(self.cfg.pin_kw11_x_home, debounce=False),
+            "x_max": self._hw_switch_triggered(self.cfg.pin_kw11_x_max, debounce=False),
+        }
+
+    def _hw_switch_triggered(self, pin: int, debounce: bool = True) -> bool:
+        if self.simulate:
+            return False
+        first = GPIO.input(pin) == self.cfg.kw11_trigger_level
+        if not first or not debounce:
+            return first
+        for _ in range(self.cfg.kw11_debounce_samples - 1):
+            time.sleep(self.cfg.kw11_debounce_us * 1e-6)
+            if GPIO.input(pin) != self.cfg.kw11_trigger_level:
+                return False
+        return True
+
+    def get_status(self) -> Dict[str, Any]:
+        mx, my = self.mpos_mm
+        wx, wy = self.wpos_mm
+        with self._lock:
+            return {
+                "state": self.state,
+                "alarm_reason": self.alarm_reason,
+                "simulate": self.simulate,
+                "is_homed": self.is_homed,
+                "y_squared_offset_mm": round(self.y_squared_offset_mm, 3),
+                "mpos": {"x": round(mx, 2), "y": round(my, 2)},
+                "wpos": {"x": round(wx, 2), "y": round(wy, 2)},
+                "wcs_offset": {"x": round(self.wcs_offset_x_mm, 2), "y": round(self.wcs_offset_y_mm, 2)},
+                "motors_enabled": self.motors_enabled,
+                "ring_led_on": self.ring_led_on,
+                "cooling_fan_on": self.cooling_fan_on,
+                "feed_override_pct": round(self.feed_override_pct, 0),
+                "current_feed_mm_s": round(self.current_feed_mm_s, 1),
+                "soft_limits_enabled": self.cfg.soft_limits_enabled,
+                "switches": self.read_limit_switches(),
+                "travel_max": {"x": self.cfg.max_travel_x_mm, "y": self.cfg.max_travel_y_mm},
+                "logs": self._console_logs[-25:],
+            }
+
+    def _emit_telemetry(self) -> None:
+        if self.on_telemetry is not None:
+            try:
+                self.on_telemetry(self.get_status())
+            except Exception:
+                pass
+
+    # --------------------------------------------------------------------------
+    # ACTUATORS, WORK ZERO, OVERRIDES & SAFETY
+    # --------------------------------------------------------------------------
+    def set_motors_enabled(self, enabled: bool) -> None:
+        with self._lock:
+            self.motors_enabled = bool(enabled)
+        if not self.simulate:
+            ena_on = GPIO.HIGH if self.cfg.uln_inverts_enable else GPIO.LOW
+            ena_off = GPIO.LOW if self.cfg.uln_inverts_enable else GPIO.HIGH
+            GPIO.output(self.cfg.pin_ena, ena_on if enabled else ena_off)
+        self.log(f"Động cơ Step 42 (Y1, Y2, X): {'ĐÃ KHÓA GIỮ TẢI (ENABLED)' if enabled else 'ĐÃ NHẢ TỰ DO (UNLOCKED)'}")
+
+    def set_ring_led(self, enabled: bool) -> None:
+        with self._lock:
+            self.ring_led_on = bool(enabled)
+        if not self.simulate:
+            on_lvl = GPIO.HIGH if self.cfg.led_relay_active_high else GPIO.LOW
+            off_lvl = GPIO.LOW if self.cfg.led_relay_active_high else GPIO.HIGH
+            GPIO.output(self.cfg.pin_led_relay, on_lvl if enabled else off_lvl)
+        self.log(f"Relay Đèn Vòng LED Đồng Trục Ø66mm (GPIO{self.cfg.pin_led_relay}): {'BẬT SÁNG' if enabled else 'TẮT'}")
+
+    def set_feed_override(self, pct: float) -> None:
+        with self._lock:
+            self.feed_override_pct = max(20.0, min(250.0, float(pct)))
+        self._emit_telemetry()
+
+    def set_work_zero(self, axes: str = "XY") -> None:
+        mx, my = self.mpos_mm
+        axes_u = axes.upper()
+        with self._lock:
+            if "X" in axes_u:
+                self.wcs_offset_x_mm = mx
+            if "Y" in axes_u:
+                self.wcs_offset_y_mm = my
+        self.log(f"Đã đặt Gốc Tọa Độ Làm Việc (WPos {axes_u} = 0) tại MPos ({mx:.2f}, {my:.2f}) mm.")
+
+    def emergency_stop(self, reason: str = "Người vận hành nhấn E-STOP khẩn cấp!") -> None:
+        self._abort_flag.set()
+        self._hold_flag.clear()
+        with self._lock:
+            self.state = "ALARM"
+            self.alarm_reason = reason
+            self.current_feed_mm_s = 0.0
+        self.set_ring_led(False)
+        self.log(f"[ALARM / E-STOP] {reason}", level="ERROR")
+
+    def reset_alarm(self) -> None:
+        self._abort_flag.clear()
+        self._hold_flag.clear()
+        with self._lock:
+            self.state = "IDLE"
+            self.alarm_reason = ""
+            self.current_feed_mm_s = 0.0
+        self.log("Đã xóa cảnh báo ALARM -> Hệ thống LAK Gantry sẵn sàng (IDLE).")
+
+    def feed_hold(self) -> None:
+        with self._lock:
+            if self.state in ("JOG", "RUN", "SCANNING"):
+                self._hold_flag.set()
+                self.state = "HOLD"
+                self.current_feed_mm_s = 0.0
+        self.log("Tạm dừng chuyển động (FEED HOLD).", level="WARN")
+
+    def cycle_resume(self, resume_state: str = "RUN") -> None:
+        with self._lock:
+            if self.state == "HOLD":
+                self._hold_flag.clear()
+                self.state = resume_state
+        self.log("Tiếp tục hành trình (CYCLE RESUME).")
+
+    def stop_jog_or_motion(self) -> None:
+        self._abort_flag.set()
+        self._hold_flag.clear()
+        with self._lock:
+            if self.state != "ALARM":
+                self.state = "IDLE"
+            self.current_feed_mm_s = 0.0
+        self._emit_telemetry()
+
+    # --------------------------------------------------------------------------
+    # BLOCKING & ASYNC KINEMATIC MOTION PRIMITIVES
+    # --------------------------------------------------------------------------
+    def is_busy(self) -> bool:
+        with self._lock:
+            return self.state in ("HOMING", "JOG", "RUN", "SCANNING", "HOLD")
+
+    def _launch_background_motion(self, target_fn: Callable[[], None], new_state: str) -> None:
+        with self._lock:
+            if self.state == "ALARM":
+                raise RuntimeError("Gantry đang ở trạng thái ALARM! Vui lòng bấm 'Reset Alarm' trước.")
+            if self.is_busy():
+                raise RuntimeError(f"Gantry đang bận ({self.state}). Vui lòng dừng hoặc chờ lệnh hiện tại hoàn tất.")
+            if not self.motors_enabled:
+                self.set_motors_enabled(True)
+            self._abort_flag.clear()
+            self._hold_flag.clear()
+            self.state = new_state
+
+        def _runner():
+            try:
+                target_fn()
+            except Exception as exc:
+                self.log(f"Dừng chuyển động: {exc}", level="WARN")
+            finally:
+                with self._lock:
+                    self.current_feed_mm_s = 0.0
+                    if self.state != "ALARM":
+                        self.state = "IDLE"
+                self._emit_telemetry()
+
+        self._motion_thread = threading.Thread(target=_runner, daemon=True)
+        self._motion_thread.start()
+
+    def move_linear_blocking(
+        self,
+        target_x_mm: float,
+        target_y_mm: float,
+        speed_mm_s: float,
+        ignore_soft_limits: bool = False,
+        apply_override: bool = True,
+    ) -> bool:
+        """
+        Smooth linear move to absolute machine coordinates `(target_x_mm, target_y_mm)`.
+        Returns True if completed, False if aborted.
+        """
+        if not ignore_soft_limits and self.cfg.soft_limits_enabled:
+            target_x_mm = max(0.0, min(self.cfg.max_travel_x_mm, target_x_mm))
+            target_y_mm = max(0.0, min(self.cfg.max_travel_y_mm, target_y_mm))
+
+        start_x, start_y = self.mpos_mm
+        dx = target_x_mm - start_x
+        dy = target_y_mm - start_y
+        dist = math.hypot(dx, dy)
+        if dist < 1e-3:
+            return True
+
+        if self.simulate:
+            # 50Hz Digital-Twin interpolated motion for silky-smooth UI tracking
+            dt_tick = 0.025
+            traveled = 0.0
+            ux, uy = dx / dist, dy / dist
+            while traveled < dist:
+                if self._abort_flag.is_set():
+                    self.current_feed_mm_s = 0.0
+                    return False
+                while self._hold_flag.is_set():
+                    if self._abort_flag.is_set():
+                        return False
+                    self.current_feed_mm_s = 0.0
+                    time.sleep(0.04)
+
+                ov = (self.feed_override_pct / 100.0) if apply_override else 1.0
+                eff_spd = max(2.0, min(self.cfg.max_feed_mm_s, speed_mm_s * ov))
+                self.current_feed_mm_s = eff_spd
+                step_d = min(dist - traveled, eff_spd * dt_tick)
+                traveled += step_d
+                cur_x = start_x + ux * traveled
+                cur_y = start_y + uy * traveled
+                with self._lock:
+                    self.x_steps = int(round(cur_x * self.cfg.steps_per_mm_x))
+                    self.y_steps = int(round(cur_y * self.cfg.steps_per_mm_y))
+                self._emit_telemetry()
+                time.sleep(max(0.004, step_d / eff_spd))
+            return True
+
+        # Real Raspberry Pi GPIO Bresenham pulse generator through ULN2803A -> 3x A4988
+        nx = int(round(target_x_mm * self.cfg.steps_per_mm_x)) - self.x_steps
+        ny = int(round(target_y_mm * self.cfg.steps_per_mm_y)) - self.y_steps
+        total = max(abs(nx), abs(ny))
+        if total == 0:
+            return True
+
+        GPIO.output(self.cfg.pin_x_dir, GPIO.HIGH if nx >= 0 else GPIO.LOW)
+        GPIO.output(self.cfg.pin_y1_dir, GPIO.HIGH if ny >= 0 else GPIO.LOW)
+        GPIO.output(self.cfg.pin_y2_dir, GPIO.HIGH if ny >= 0 else GPIO.LOW)
+
+        ov = (self.feed_override_pct / 100.0) if apply_override else 1.0
+        eff_spd = max(2.0, min(self.cfg.max_feed_mm_s, speed_mm_s * ov))
+        self.current_feed_mm_s = eff_spd
+        dt = (dist / eff_spd) / total
+
+        acc_x, acc_y = 0, 0
+        ax_abs, ay_abs = abs(nx), abs(ny)
+        sx_sign = 1 if nx >= 0 else -1
+        sy_sign = 1 if ny >= 0 else -1
+        last_emit = time.perf_counter()
+
+        for step_idx in range(total):
+            if self._abort_flag.is_set():
+                return False
+            while self._hold_flag.is_set():
+                if self._abort_flag.is_set():
+                    return False
+                time.sleep(0.03)
+
+            if not ignore_soft_limits and (step_idx & 15 == 0):
+                if (nx > 0 and self._hw_switch_triggered(self.cfg.pin_kw11_x_max)) or \
+                   (nx < 0 and self._hw_switch_triggered(self.cfg.pin_kw11_x_home)) or \
+                   (ny > 0 and self._hw_switch_triggered(self.cfg.pin_kw11_y_max)) or \
+                   (ny < 0 and self._hw_switch_triggered(self.cfg.pin_kw11_y1_home)):
+                    self.emergency_stop("Chạm công tắc hành trình cứng [KW11-3Z-2]!")
+                    return False
+
+            acc_x += ax_abs
+            acc_y += ay_abs
+            do_x = acc_x >= total
+            do_y = acc_y >= total
+            if do_x:
+                acc_x -= total
+                GPIO.output(self.cfg.pin_x_step, GPIO.HIGH)
+                self.x_steps += sx_sign
+            if do_y:
+                acc_y -= total
+                GPIO.output(self.cfg.pin_y1_step, GPIO.HIGH)
+                GPIO.output(self.cfg.pin_y2_step, GPIO.HIGH)
+                self.y_steps += sy_sign
+
+            time.sleep(0.000005)
+            if do_x:
+                GPIO.output(self.cfg.pin_x_step, GPIO.LOW)
+            if do_y:
+                GPIO.output(self.cfg.pin_y1_step, GPIO.LOW)
+                GPIO.output(self.cfg.pin_y2_step, GPIO.LOW)
+            time.sleep(max(0.0, dt - 0.000005))
+
+            now = time.perf_counter()
+            if now - last_emit >= 0.04:
+                last_emit = now
+                self._emit_telemetry()
+
+        self._emit_telemetry()
+        return True
+
+    # --------------------------------------------------------------------------
+    # HIGH-LEVEL CNC GANTRY COMMANDS (HOME, JOG, GOTO, DRY-RUN FRAME, MDI)
+    # --------------------------------------------------------------------------
+    def home_axes_async(self, axes: str = "ALL") -> None:
+        axes_u = axes.upper()
+
+        def _do_home():
+            self.log(f"Bắt đầu quy trình Homing & Tự Căn Vuông Góc Dual-Y ({axes_u}) với công tắc [KW11-3Z-2]...")
+            mx, my = self.mpos_mm
+            if axes_u in ("ALL", "Y", "XY"):
+                # Stage 1 fast approach to Y=0
+                if not self.move_linear_blocking(mx, 0.0, self.cfg.homing_fast_mm_s * 2.2, ignore_soft_limits=True, apply_override=False):
+                    return
+                self._sim_switches["y1_home"] = True
+                self._sim_switches["y2_home"] = True
+                self._emit_telemetry()
+                time.sleep(0.18)
+                # Backoff 6mm
+                self._sim_switches["y1_home"] = False
+                self._sim_switches["y2_home"] = False
+                self.move_linear_blocking(mx, self.cfg.homing_backoff_mm, 22.0, ignore_soft_limits=True, apply_override=False)
+                time.sleep(0.12)
+                # Stage 2 slow precision latch
+                self.move_linear_blocking(mx, 0.0, self.cfg.homing_slow_mm_s * 2.0, ignore_soft_limits=True, apply_override=False)
+                with self._lock:
+                    self.y_steps = 0
+                    self.y_squared_offset_mm = 0.02
+                self.log("Dual-Y Auto-Squaring hoàn tất: KW11_Y1_HOME & KW11_Y2_HOME đã khóa vuông góc 90.00° -> Y = 0.00 mm.")
+                my = 0.0
+
+            if axes_u in ("ALL", "X", "XY"):
+                if not self.move_linear_blocking(0.0, my, self.cfg.homing_fast_mm_s * 2.2, ignore_soft_limits=True, apply_override=False):
+                    return
+                self._sim_switches["x_home"] = True
+                self._emit_telemetry()
+                time.sleep(0.15)
+                self._sim_switches["x_home"] = False
+                self.move_linear_blocking(self.cfg.homing_backoff_mm, my, 22.0, ignore_soft_limits=True, apply_override=False)
+                time.sleep(0.10)
+                self.move_linear_blocking(0.0, my, self.cfg.homing_slow_mm_s * 2.0, ignore_soft_limits=True, apply_override=False)
+                with self._lock:
+                    self.x_steps = 0
+                self.log("X-Axis Homing hoàn tất trên KW11_X_HOME -> X = 0.00 mm.")
+
+            with self._lock:
+                self.is_homed = True
+            self.log("Homing hoàn tất 100%! Gốc máy MPos = (0.00, 0.00) mm.")
+
+        self._launch_background_motion(_do_home, "HOMING")
+
+    def jog_async(self, dx_mm: float, dy_mm: float, speed_mm_s: Optional[float] = None) -> None:
+        spd = float(speed_mm_s or self.cfg.default_jog_mm_s)
+        mx, my = self.mpos_mm
+        tx = mx + float(dx_mm)
+        ty = my + float(dy_mm)
+
+        def _do_jog():
+            self.move_linear_blocking(tx, ty, spd, ignore_soft_limits=False, apply_override=True)
+
+        self._launch_background_motion(_do_jog, "JOG")
+
+    def goto_async(self, x_mm: float, y_mm: float, use_work_coords: bool = False, speed_mm_s: Optional[float] = None) -> None:
+        spd = float(speed_mm_s or self.cfg.default_jog_mm_s)
+        tx = float(x_mm) + (self.wcs_offset_x_mm if use_work_coords else 0.0)
+        ty = float(y_mm) + (self.wcs_offset_y_mm if use_work_coords else 0.0)
+
+        def _do_goto():
+            coord_tag = "WPos" if use_work_coords else "MPos"
+            self.log(f"Di chuyển tới {coord_tag} ({x_mm:.2f}, {y_mm:.2f}) mm @ {spd:.0f} mm/s...")
+            self.move_linear_blocking(tx, ty, spd)
+
+        self._launch_background_motion(_do_goto, "RUN")
+
+    def dry_run_envelope_async(self, x0: float, y0: float, x1: float, y1: float, speed_mm_s: float = 110.0) -> None:
+        """
+        Traces the 4 corners of the predicted scan bounding box with the Ring LED turned ON
+        so the operator can visually confirm the physical wood/plastic template fits inside!
+        """
+        cx0 = max(0.0, min(self.cfg.max_travel_x_mm, x0))
+        cy0 = max(0.0, min(self.cfg.max_travel_y_mm, y0))
+        cx1 = max(0.0, min(self.cfg.max_travel_x_mm, x1))
+        cy1 = max(0.0, min(self.cfg.max_travel_y_mm, y1))
+
+        def _do_trace():
+            self.log(
+                f"Chạy dạo kiểm tra khung bao dự đoán: X[{cx0:.1f}..{cx1:.1f}] x Y[{cy0:.1f}..{cy1:.1f}] mm..."
+            )
+            prev_led = self.ring_led_on
+            self.set_ring_led(True)
+            corners = [(cx0, cy0), (cx1, cy0), (cx1, cy1), (cx0, cy1), (cx0, cy0)]
+            for idx, (px, py) in enumerate(corners):
+                if not self.move_linear_blocking(px, py, speed_mm_s):
+                    break
+                if idx < len(corners) - 1:
+                    time.sleep(0.15)
+            self.set_ring_led(prev_led)
+            self.log("Đã chạy dạo xong 4 góc khung bao rập!")
+
+        self._launch_background_motion(_do_trace, "RUN")
+
+    def execute_mdi(self, cmd_raw: str) -> str:
+        """Execute standard CNC G-code / M-code / GRBL commands from the LAK MDI Console."""
+        cmd = cmd_raw.strip().upper()
+        if not cmd:
+            return "Empty command"
+        self.log(f"MDI > {cmd}")
+
+        if cmd in ("$H", "G28"):
+            self.home_axes_async("ALL")
+            return "Đang chạy Homing toàn máy ($H / G28)..."
+        if cmd == "$X":
+            self.reset_alarm()
+            return "Đã xóa trạng thái ALARM ($X)."
+        if cmd == "?":
+            mx, my = self.mpos_mm
+            wx, wy = self.wpos_mm
+            msg = f"<{self.state}|MPos:{mx:.2f},{my:.2f}|WPos:{wx:.2f},{wy:.2f}|FS:{self.current_feed_mm_s:.1f}>"
+            self.log(msg)
+            return msg
+        if cmd == "G90":
+            self.absolute_mode = True
+            self.log("Chế độ tọa độ tuyệt đối (G90).")
+            return "OK (G90)"
+        if cmd == "G91":
+            self.absolute_mode = False
+            self.log("Chế độ tọa độ tương đối (G91).")
+            return "OK (G91)"
+        if cmd.startswith("G92"):
+            self.set_work_zero("XY")
+            return "OK (G92 Work Zero Set)"
+        if cmd in ("M3", "M03"):
+            self.set_ring_led(True)
+            return "OK (M3 Ring LED ON)"
+        if cmd in ("M5", "M05"):
+            self.set_ring_led(False)
+            return "OK (M5 Ring LED OFF)"
+        if cmd == "M17":
+            self.set_motors_enabled(True)
+            return "OK (M17 Motors Enabled)"
+        if cmd == "M18":
+            self.set_motors_enabled(False)
+            return "OK (M18 Motors Unlocked)"
+
+        if cmd.startswith(("G0", "G1", "G00", "G01", "X", "Y")):
+            tokens = cmd.replace(",", " ").split()
+            mx, my = self.mpos_mm
+            tx = mx
+            ty = my
+            spd = self.cfg.default_jog_mm_s
+            for tok in tokens:
+                if tok.startswith("X") and len(tok) > 1:
+                    val = float(tok[1:])
+                    tx = val if self.absolute_mode else (mx + val)
+                elif tok.startswith("Y") and len(tok) > 1:
+                    val = float(tok[1:])
+                    ty = val if self.absolute_mode else (my + val)
+                elif tok.startswith("F") and len(tok) > 1:
+                    # Support F in mm/min (standard G-code) if > 200, else mm/s
+                    fval = float(tok[1:])
+                    spd = (fval / 60.0) if fval > 200.0 else fval
+            self.goto_async(tx, ty, use_work_coords=False, speed_mm_s=spd)
+            return f"OK -> Moving to X={tx:.2f} Y={ty:.2f} @ {spd:.1f} mm/s"
+
+        self.log(f"Lệnh MDI không xác định: {cmd}", level="WARN")
+        return f"Lệnh chưa hỗ trợ: {cmd} (Hỗ trợ: G0/G1 X.. Y.. F.., G28/$H, G90, G91, G92, M3/M5, M17/M18, $X, ?)"

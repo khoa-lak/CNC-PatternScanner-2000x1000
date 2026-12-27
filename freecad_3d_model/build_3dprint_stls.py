@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-FreeCAD Parametric 3D-Printable Parts Generator (Zip-Tie Belt Slot & Head-On KW11 Edition)
-Generates 13 print-ready STL files (100% flat Z=0 bed orientation, valid B-Rep solids, zero separate belt/striker clamps)
-+ 1 colored FreeCAD document (`all_3d_printed_parts_2040.FCStd` with `GuiDocument.xml`).
+FreeCAD Parametric 3D-Printable Parts Generator — 100% FULL 2020 ALUMINUM SYSTEM EDITION
+Generates 15 print-ready STL files (`44` total pieces, `all_valid = True`, `100%` flat `Z = 0` print beds)
++ 1 colored FreeCAD document (`3d_print_stls_2020/all_3d_printed_parts_2020.FCStd` with `GuiDocument.xml`).
 
 Run with FreeCAD's Python:
   "C:\\Program Files\\FreeCAD 1.1\\bin\\python.exe" freecad_3d_model/build_3dprint_stls.py
@@ -20,7 +20,7 @@ sys.path.insert(0, BASE_DIR)
 import parts_3dp_library as lib
 
 PROJECT_DIR = os.path.dirname(BASE_DIR)
-OUT_3DP_DIR = os.path.join(PROJECT_DIR, "3d_print_stls_2040")
+OUT_3DP_DIR = os.path.join(PROJECT_DIR, "3d_print_stls_2020")
 os.makedirs(OUT_3DP_DIR, exist_ok=True)
 
 
@@ -62,22 +62,24 @@ def build_all_3dprint_parts(enable_gui=True):
             except OSError:
                 pass
 
-    doc = App.newDocument("XY_Scanner_All_3D_Printed_Parts_2040")
+    doc = App.newDocument("XY_Scanner_All_3D_Printed_Parts_2020")
 
     catalog = [
-        ("01_Support_Foot_2040_SolidBlock_x8",              8,  orient_for_flat_printing(lib.make_part_01_solid_support_foot()),                    [0.93, 0.45, 0.14], "In 8 cái - Chân đế KHỐI ĐẶC nâng ray Y 2040 cao 25mm"),
-        ("02_Y_Gantry_Carriage_Left_x1",                    1,  orient_for_flat_printing(lib.make_part_02_y_gantry_carriage(False), (0, 1, 0), 90), [0.12, 0.60, 0.64], "In 1 cái - Má trượt Y Trái (tích hợp rãnh đai rút dây rút & mũi chạm KW11)"),
-        ("03_Y_Gantry_Carriage_Right_x1",                   1,  orient_for_flat_printing(lib.make_part_02_y_gantry_carriage(True), (0, 1, 0), -90), [0.12, 0.60, 0.64], "In 1 cái - Má trượt Y Phải (tích hợp rãnh đai rút dây rút & mũi chạm KW11)"),
-        ("04A_X_Wheel_Carriage_Plate_x1",                   1,  orient_for_flat_printing(lib.make_part_04a_x_carriage(), (1, 0, 0), 180),           [0.12, 0.60, 0.64], "In 1 cái - Xe trượt X (rãnh đai rút dây rút + mũi chạm trực diện KW11)"),
-        ("04B_Pi_Cam5MP_Enclosure_Pad_x1",                  1,  orient_for_flat_printing(lib.make_part_04b_scan_head_bracket()),                    [0.88, 0.34, 0.66], "In 1 cái - Pad hộp gá Pi + Cam 5MP + Mini 5V + Relay bật tắt LED Ø66"),
-        ("04C_Pi_Cam_Cover_With_4010_Fan_Mount_x1",         1,  orient_for_flat_printing(lib.make_part_04c_pi_fan_cover(), (1, 0, 0), 180),         [0.36, 0.74, 0.94], "In 1 cái - Nắp Cover phẳng đậy Pi/Relay + Hốc & lưới Quạt 4010"),
-        ("05_Step42_Motor_Mount_SolidBlock_x3",             3,  orient_for_flat_printing(lib.make_part_05_solid_step42_mount(), (1, 0, 0), 180),    [0.93, 0.45, 0.14], "In 3 cái - Gá động cơ Step 42 KHỐI ĐẶC (5 ốc M5 + 4 ốc M3)"),
-        ("06_GT2_Idler_Roller_SolidBlock_x3",               3,  orient_for_flat_printing(lib.make_part_06_solid_gt2_idler_block(), (0, 1, 0), -90), [0.92, 0.72, 0.18], "In 3 cái - Gá con lăn tì đai GT2 KHỐI ĐẶC (đặt lưng C phẳng Z=0)"),
-        ("07_KW11_3Z2_Inline_Switch_Mount_SolidBlock_x5",   5,  orient_for_flat_printing(lib.make_part_07_inline_kw11_mount()),                     [0.90, 0.28, 0.24], "In 5 cái - Gá công tắc [KW11-3Z-2] đặt trực diện thẳng hàng mũi xe trượt"),
-        ("08_Drag_Chain_Trough_Support_Block_x6",           6,  orient_for_flat_printing(lib.make_part_08_drag_chain_trough_support()),             [0.30, 0.68, 0.88], "In 6 cái - Tay đỡ khối đặc cho máng xích điện toàn hành trình"),
-        ("09_2040_Wire_Duct_Clip_x10",                      10, orient_for_flat_printing(lib.make_part_09_wire_duct_clip()),                        [0.96, 0.58, 0.20], "In 10 cái - Kẹp giữ máng dẫn điện dọc khung nhôm 2040"),
-        ("10A_Driver_Box_And_12V_PSU_Tray_x1",              1,  orient_for_flat_printing(lib.make_part_10a_corner_electronics_box()),               [0.32, 0.44, 0.60], "In 1 cái - Đế Hộp 3 mạch A4988 + ULN + LM2576 & Khay Nguồn tổ ong 12V"),
-        ("10B_Driver_Compartment_Vent_Lid_x1",              1,  orient_for_flat_printing(lib.make_part_10b_electronics_box_lid()),                  [0.66, 0.80, 0.94], "In 1 cái - Nắp che khoang 3 mạch A4988 + ULN + LM2576 có khe tản nhiệt"),
+        ("01_Support_Foot_2020_SolidBlock_x8",              8,  orient_for_flat_printing(lib.make_part_01_solid_support_foot()),                    [0.93, 0.45, 0.14], "In 8 cái - Chân đế KHỐI ĐẶC nâng ray Y 2020 cao 30mm (ôm đủ 20mm)"),
+        ("02_Y_Gantry_Carriage_2020_Left_x1",               1,  orient_for_flat_printing(lib.make_part_02_y_gantry_carriage(False), (0, 1, 0), 90), [0.12, 0.60, 0.64], "In 1 cái - Má trượt Y Trái hệ 2020 (đỉnh phẳng 0 rãnh bậc + dây rút dày)"),
+        ("03_Y_Gantry_Carriage_2020_Right_x1",              1,  orient_for_flat_printing(lib.make_part_02_y_gantry_carriage(True), (0, 1, 0), -90), [0.12, 0.60, 0.64], "In 1 cái - Má trượt Y Phải hệ 2020 (đối xứng 100%, con lăn cách 39mm)"),
+        ("03B_Y_Drag_Chain_Moving_Bracket_2020_x1",         1,  orient_for_flat_printing(lib.make_part_03b_y_drag_chain_bracket()),                 [0.18, 0.72, 0.68], "In 1 cái - Part rời gá đầu động máng xích Y (kẹp 2 ốc M5 chống xoay)"),
+        ("04A_X_Wheel_Carriage_2020_Plate_x1",              1,  orient_for_flat_printing(lib.make_part_04a_x_carriage(), (1, 0, 0), 180),           [0.12, 0.60, 0.64], "In 1 cái - Xe trượt X hệ 2020 (hạ trọng tâm 20mm + ngàm chỉnh Roll)"),
+        ("04D_ScanHead_2Axis_Tilt_Adjuster_x1",             1,  orient_for_flat_printing(lib.make_part_04d_2axis_tilt_adjuster()),                  [0.95, 0.64, 0.16], "In 1 cái - Gá trung gian tinh chỉnh góc vuông góc 2 trục (Roll & Pitch ±5°)"),
+        ("04B_Pi_Cam5MP_Enclosure_Pad_x1",                  1,  orient_for_flat_printing(lib.make_part_04b_scan_head_bracket()),                    [0.88, 0.34, 0.66], "In 1 cái - Hộp Pi 4B + Cam 5MP + Mini 5V + Relay (rãnh cung chỉnh Pitch)"),
+        ("04C_Pi_Cam_Cover_With_4010_Fan_Mount_x1",         1,  orient_for_flat_printing(lib.make_part_04c_pi_fan_cover(), (1, 0, 0), 180),         [0.36, 0.74, 0.94], "In 1 cái - Nắp Cover Quạt 4010 + Hốc thước thủy tròn Ø15mm căn góc 90°"),
+        ("05_Step42_Motor_Mount_2020_SolidBlock_x3",        3,  orient_for_flat_printing(lib.make_part_05_solid_step42_mount(), (1, 0, 0), 180),    [0.93, 0.45, 0.14], "In 3 cái - Gá Step 42 KHỐI ĐẶC hệ 2020 (ôm vuông góc 2 mặt nhôm 20x20)"),
+        ("06_GT2_Idler_Roller_2020_SolidBlock_x3",          3,  orient_for_flat_printing(lib.make_part_06_solid_gt2_idler_block(), (0, 1, 0), -90), [0.92, 0.72, 0.18], "In 3 cái - Gá con lăn tì GT2 KHỐI ĐẶC hệ 2020 (ôm đủ 2 mặt 20x20, 4 ốc M5)"),
+        ("07_KW11_3Z2_Inline_Switch_Mount_2020_x5",         5,  orient_for_flat_printing(lib.make_part_07_inline_kw11_mount()),                     [0.90, 0.28, 0.24], "In 5 cái - Gá công tắc [KW11-3Z-2] trực diện hệ 2020 (2 ốc M5 chống xoay)"),
+        ("08_Drag_Chain_Trough_Support_2020_x6",            6,  orient_for_flat_printing(lib.make_part_08_drag_chain_trough_support()),             [0.30, 0.68, 0.88], "In 6 cái - Tay đỡ máng xích hệ 2020 (ôm đủ 20mm, 2 ốc M5 chống xoay)"),
+        ("09_2020_Wire_Duct_Clip_x10",                      10, orient_for_flat_printing(lib.make_part_09_wire_duct_clip()),                        [0.96, 0.58, 0.20], "In 10 cái - Kẹp máng dẫn điện hệ 2020 (2 ốc M5, đưa dây ra ngoài chân đế)"),
+        ("10A_Enclosed_Driver_And_12V_PSU_Box_2020_x1",     1,  orient_for_flat_printing(lib.make_part_10a_corner_electronics_box()),               [0.32, 0.44, 0.60], "In 1 cái - Hộp kín bảo vệ Nguồn tổ ong 12V & 3 đế A4988 bắt ray 2020"),
+        ("10B_Full_Driver_And_12V_PSU_Vent_Lid_x1",         1,  orient_for_flat_printing(lib.make_part_10b_electronics_box_lid(), (1, 0, 0), 180),  [0.66, 0.80, 0.94], "In 1 cái - Nắp che kín toàn bộ Hộp Driver & Nguồn tổ ong có 2 vùng khe gió"),
     ]
 
     summary = []
@@ -133,13 +135,13 @@ def build_all_3dprint_parts(enable_gui=True):
         view.viewIsometric()
         view.fitAll()
 
-    fcstd_3dp = os.path.join(OUT_3DP_DIR, "all_3d_printed_parts_2040.FCStd")
+    fcstd_3dp = os.path.join(OUT_3DP_DIR, "all_3d_printed_parts_2020.FCStd")
     doc.saveAs(fcstd_3dp)
 
     with open(os.path.join(OUT_3DP_DIR, "3d_print_manifest.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    print(f"Generated {len(summary)} Solid-Block STL Files ({sum(s['qty'] for s in summary)} total pieces), all_valid={all_valid}, GUI colors={gui_ok}!", flush=True)
+    print(f"Generated {len(summary)} Full-2020 Solid-Block STL Files ({sum(s['qty'] for s in summary)} total pieces), all_valid={all_valid}, GUI colors={gui_ok}!", flush=True)
 
 
 if __name__ == "__main__":

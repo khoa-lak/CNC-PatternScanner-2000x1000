@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAK Pattern Scanner Studio — 2000x1000mm CNC Optical Digitizer</title>
+  <link rel="stylesheet" href="/static/lak_styles.css" />
+</head>
+<body>
+  <!-- ======================== TOP INDUSTRIAL HEADER ======================== -->
+  <header class="lak-topbar">
+    <div class="lak-brand">
+      <div class="lak-logo-badge">LAK</div>
+      <div>
+        <div class="lak-title">LAK PATTERN SCANNER STUDIO <span class="lak-ver">v1.0</span></div>
+        <div class="lak-subtitle">Hệ Nhôm Full 2020 (2000×1000 mm) • Dual-Y Step42 • ULN2803A + 3×A4988 • Camera 5MP → DWG / DXF 1:1</div>
+      </div>
+    </div>
+
+    <div class="lak-status-strip">
+      <div class="lak-pill-group">
+        <span class="lak-lbl">TRẠNG THÁI</span>
+        <span id="badgeMachineState" class="lak-state-badge state-idle">IDLE</span>
+      </div>
+      <div class="lak-pill-group">
+        <span class="lak-lbl">CHẾ ĐỘ</span>
+        <span id="badgeHwMode" class="lak-mode-badge">DIGITAL TWIN</span>
+      </div>
+      <div class="lak-pill-group">
+        <span class="lak-lbl">5 CÔNG TẮC [KW11-3Z-2]</span>
+        <div class="lak-sw-leds">
+          <span id="swY1Home" class="sw-led" title="KW11 Y1-Left Home (GPIO5)">Y1-0</span>
+          <span id="swY2Home" class="sw-led" title="KW11 Y2-Right Home (GPIO6)">Y2-0</span>
+          <span id="swYMax" class="sw-led" title="KW11 Y-Max (GPIO13)">Y-MAX</span>
+          <span id="swXHome" class="sw-led" title="KW11 X-Home (GPIO19)">X-0</span>
+          <span id="swXMax" class="sw-led" title="KW11 X-Max (GPIO26)">X-MAX</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lak-top-actions">
+      <button id="btnToggleLed" class="lak-btn btn-outline" title="Bật/Tắt Relay Vòng Đèn LED Đồng Trục Ø66mm (GPIO18)">
+        💡 LED Ø66: <strong id="txtLedState">TẮT</strong>
+      </button>
+      <button id="btnToggleMotors" class="lak-btn btn-outline" title="Khóa / Nhả giữ tải 3 động cơ Step 42 (ENA GPIO12)">
+        🔒 Step42: <strong id="txtMotorState">KHÓA</strong>
+      </button>
+      <button id="btnOpenSettings" class="lak-btn btn-outline" title="Cài đặt thông số máy LAK & đường dẫn bộ chuyển DWG">
+        ⚙ Cài Đặt
+      </button>
+      <button id="btnResetAlarm" class="lak-btn btn-warn" style="display:none;">
+        ↺ Reset Alarm
+      </button>
+      <button id="btnEstop" class="lak-btn btn-estop" title="Dừng khẩn cấp toàn bộ cổng trục & tắt đèn LED!">
+        🛑 E-STOP
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================== 3-COLUMN WORKBENCH ======================== -->
+  <main class="lak-workbench">
+    <!-- ==================== LEFT: FULL GANTRY CONTROLLER ==================== -->
+    <section class="lak-col lak-col-left">
+      <!-- 1. Digital Readout (DRO) -->
+      <div class="lak-card">
+        <div class="lak-card-hdr">
+          <span>🎛 TỌA ĐỘ CỔNG TRỤC (LAK DRO)</span>
+          <span id="badgeHomed" class="lak-mini-tag tag-warn">Chưa Home</span>
+        </div>
+        <div class="lak-dro-grid">
+          <div class="dro-axis-row">
+            <span class="dro-axis-tag axis-x">X</span>
+            <div class="dro-vals">
+              <div class="dro-wpos"><span class="dro-tag">WPos</span><span id="valWposX">0.00</span><small>mm</small></div>
+              <div class="dro-mpos">MPos: <span id="valMposX">110.00</span> mm</div>
+            </div>
+            <button class="lak-btn btn-xs" onclick="lakSetWorkZero('X')" title="Đặt WPos X = 0 tại đây">X=0</button>
+          </div>
+          <div class="dro-axis-row">
+            <span class="dro-axis-tag axis-y">Y</span>
+            <div class="dro-vals">
+              <div class="dro-wpos"><span class="dro-tag">WPos</span><span id="valWposY">0.00</span><small>mm</small></div>
+              <div class="dro-mpos">MPos: <span id="valMposY">140.00</span> mm</div>
+            </div>
+            <button class="lak-btn btn-xs" onclick="lakSetWorkZero('Y')" title="Đặt WPos Y = 0 tại đây">Y=0</button>
+          </div>
+        </div>
+
+        <div class="lak-feed-telemetry">
+          <span>Tốc độ thực: <strong id="valLiveFeed">0.0</strong> mm/s</span>
+          <span>Override: <strong id="valOverrideLbl">100%</strong></span>
+        </div>
+
+        <div class="lak-btn-row mt-6">
+          <button class="lak-btn btn-primary btn-sm flex-1" onclick="lakSetWorkZero('XY')">📍 Đặt Gốc Rập (XY=0)</button>
+          <button class="lak-btn btn-outline btn-sm flex-1" onclick="lakGotoCoord(0, 0, true)">🎯 Về Gốc Rập (W0,0)</button>
+        </div>
+
+        <div class="lak-btn-row mt-6">
+          <button class="lak-btn btn-cyan btn-sm flex-2" onclick="lakHome('ALL')" title="Tự căn vuông góc 2 trục Y1/Y2 trên KW11-3Z-2 rồi về gốc X">
+            🏠 Home All (Dual-Y Square)
+          </button>
+          <button class="lak-btn btn-outline btn-sm" onclick="lakHome('X')">Home X</button>
+          <button class="lak-btn btn-outline btn-sm" onclick="lakHome('Y')">Home Y</button>
+        </div>
+      </div>
+
+      <!-- 2. 8-Direction Manual Jogging + Feed Override -->
+      <div class="lak-card">
+        <div class="lak-card-hdr">
+          <span>🕹 ĐIỀU KHIỂN JOG 8 HƯỚNG</span>
+          <label class="lak-chk-inline" title="Dùng phím mũi tên bàn phím để Jog">
+            <input type="checkbox" id="chkKeyJog" /> Phím mũi tên
+          </label>
+        </div>
+
+        <div class="lak-step-bar">
+          <span class="lak-lbl">Bước:</span>
+          <button class="step-pill" data-step="0.1">0.1</button>
+          <button class="step-pill" data-step="1">1</button>
+          <button class="step-pill active" data-step="10">10</button>
+          <button class="step-pill" data-step="50">50</button>
+          <button class="step-pill" data-step="100">100</button>
+          <button class="step-pill" data-step="250">250</button>
+          <span class="lak-unit">mm</span>
+        </div>
+
+        <div class="lak-jog-pad">
+          <button class="jog-btn jog-diag" onclick="lakJog(-1, 1)" title="X- Y+">↖</button>
+          <button class="jog-btn jog-main" onclick="lakJog(0, 1)" title="Y+ (Lùi về sau)">▲<span>Y+</span></button>
+          <button class="jog-btn jog-diag" onclick="lakJog(1, 1)" title="X+ Y+">↗</button>
+
+          <button class="jog-btn jog-main" onclick="lakJog(-1, 0)" title="X- (Sang trái)">◀<span>X-</span></button>
+          <button class="jog-btn jog-stop" onclick="lakStopMotion()" title="Dừng Jog ngay lập tức">■<span>STOP</span></button>
+          <button class="jog-btn jog-main" onclick="lakJog(1, 0)" title="X+ (Sang phải)">▶<span>X+</span></button>
+
+          <button class="jog-btn jog-diag" onclick="lakJog(-1, -1)" title="X- Y-">↙</button>
+          <button class="jog-btn jog-main" onclick="lakJog(0, -1)" title="Y- (Tiến về trước)">▼<span>Y-</span></button>
+          <button class="jog-btn jog-diag" onclick="lakJog(1, -1)" title="X+ Y-">↘</button>
+        </div>
+
+        <div class="lak-slider-row mt-6">
+          <label>Tốc độ Jog: <strong id="lblJogSpeed">80</strong> mm/s</label>
+          <input type="range" id="rngJogSpeed" min="5" max="150" value="80" />
+        </div>
+        <div class="lak-slider-row">
+          <label>Feed Override: <strong id="lblFeedOverride">100</strong>%</label>
+          <input type="range" id="rngFeedOverride" min="25" max="200" step="5" value="100" />
+        </div>
+
+        <div class="lak-btn-row mt-6">
+          <button class="lak-btn btn-warn btn-sm flex-1" onclick="lakHold()">⏸ Tạm Dừng (Hold)</button>
+          <button class="lak-btn btn-emerald btn-sm flex-1" onclick="lakResume()">▶ Tiếp Tục (Resume)</button>
+        </div>
+      </div>
+
+      <!-- 3. Go-To, Parking Waypoints & MDI Console -->
+      <div class="lak-card flex-grow-card">
+        <div class="lak-card-hdr">
+          <span>⌨ DI CHUYỂN TỌA ĐỘ & MDI G-CODE</span>
+        </div>
+        <div class="lak-goto-row">
+          <input type="number" id="inpGotoX" placeholder="X (mm)" value="250" step="5" />
+          <input type="number" id="inpGotoY" placeholder="Y (mm)" value="600" step="5" />
+          <select id="selGotoRef">
+            <option value="mpos">MPos</option>
+            <option value="wpos">WPos</option>
+          </select>
+          <button class="lak-btn btn-cyan btn-sm" onclick="lakGotoFromInputs()">Đi Tới</button>
+        </div>
+        <div class="lak-btn-row mt-6">
+          <button class="lak-btn btn-outline btn-xs flex-1" onclick="lakGotoCoord(0, 0, false)">Gốc Máy (0,0)</button>
+          <button class="lak-btn btn-outline btn-xs flex-1" onclick="lakGotoCoord(425, 925, false)">Giữa Bàn</button>
+          <button class="lak-btn btn-outline btn-xs flex-1" onclick="lakGotoCoord(30, 1800, false)">Park Gỡ Rập</button>
+        </div>
+
+        <div class="lak-mdi-box mt-6">
+          <div class="lak-mdi-input-row">
+            <input type="text" id="inpMdiCmd" placeholder="G0 X200 Y400 F100 | G28 | M3 | M5 | ?" />
+            <button class="lak-btn btn-primary btn-sm" onclick="lakSendMdi()">Gửi</button>
+          </div>
+          <div id="boxConsoleLog" class="lak-console-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CENTER: REALTIME 2000x1000 BED CANVAS ==================== -->
+    <section class="lak-col lak-col-center">
+      <div class="lak-canvas-toolbar">
+        <div class="toolbar-left">
+          <span class="canvas-title">🗺 BÀN QUÉT LAK 2000 × 1000 mm (REALTIME 1:1)</span>
+          <button class="lak-btn btn-xs btn-outline" onclick="lakZoomFitBed()">Fit Toàn Bàn</button>
+          <button class="lak-btn btn-xs btn-cyan" onclick="lakZoomFitEnvelope()">Fit Khổ Rập</button>
+          <button id="btnMeasureTool" class="lak-btn btn-xs btn-outline" onclick="lakToggleMeasureTool()">📏 Thước Đo 2 Điểm</button>
+        </div>
+        <div class="toolbar-layers">
+          <label><input type="checkbox" id="chkShowExpected" checked onchange="lakRequestRedraw()" /> Khổ Rập</label>
+          <label><input type="checkbox" id="chkShowEnvelope" checked onchange="lakRequestRedraw()" /> Khung Bao</label>
+          <label><input type="checkbox" id="chkShowRawPts" checked onchange="lakRequestRedraw()" /> Điểm Thô</label>
+          <label><input type="checkbox" id="chkShowCadPoly" checked onchange="lakRequestRedraw()" /> Biên CAD</label>
+          <label><input type="checkbox" id="chkShowVirtual" checked onchange="lakRequestRedraw()" /> Phôi Trên Bàn</label>
+        </div>
+      </div>
+
+      <div class="lak-canvas-wrap" id="bedCanvasWrap">
+        <canvas id="lakBedCanvas"></canvas>
+        <div id="canvasOverlayInfo" class="lak-canvas-hud">
+          Chuột lăn: Thu/Phóng • Giữ chuột trái kéo: Di chuyển bản đồ • Click đúp: Di chuyển Gantry tới điểm chọn
+        </div>
+        <div id="measureReadout" class="lak-measure-badge" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT: ENVELOPE SETUP -> LIVE CAM -> CHECK OK & EXPORT ==================== -->
+    <section class="lak-col lak-col-right">
+      <!-- STEP 1: Setup Nhập Khổ Rập & Dự Đoán Khung Bao -->
+      <div class="lak-card">
+        <div class="lak-card-hdr">
+          <span>1️⃣ SETUP KHỔ RẬP & DỰ ĐOÁN KHUNG BAO</span>
+          <span id="badgeEnvelopeFit" class="lak-mini-tag tag-ok">✓ Vừa Hành Trình</span>
+        </div>
+
+        <div class="lak-form-grid">
+          <div class="form-field">
+            <label>Mã Rập (Prefix LAK)</label>
+            <input type="text" id="inpPatternCode" value="LAK-RAP-2026-01" onchange="lakPushSetup()" />
+          </div>
+          <div class="form-field">
+            <label>Vật Liệu & Dày (mm)</label>
+            <div class="split-2">
+              <select id="selMaterial" onchange="lakPushSetup()">
+                <option value="wood">Dập Gỗ 2D</option>
+                <option value="plastic_light">Dập Nhựa Trắng/Mica</option>
+                <option value="plastic_dark">Dập Nhựa Tối Màu</option>
+                <option value="auto">Tự Động (Auto)</option>
+              </select>
+              <input type="number" id="inpThickness" value="8.0" min="0.5" max="35" step="0.5" onchange="lakPushSetup()" title="Độ dày phôi rập (mm)" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Gốc Đặt Rập X0, Y0 (mm)</label>
+            <div class="split-3">
+              <input type="number" id="inpOriginX" value="110" step="5" oninput="lakPushSetupDebounced()" />
+              <input type="number" id="inpOriginY" value="140" step="5" oninput="lakPushSetupDebounced()" />
+              <button class="lak-btn btn-xs btn-outline" onclick="lakUseCurrentAsOrigin()" title="Lấy tọa độ đầu quét hiện tại làm góc đặt rập X0, Y0">📍 Lấy Pos</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Mẫu Phôi Thử (Sim)</label>
+            <select id="selSimPreset" onchange="lakPushSetup()">
+              <option value="bodice_wood">Rập Thân Gỗ Cong + 2 Lỗ</option>
+              <option value="chair_leg_mdf">Rập Chân Ghế MDF + Lỗ Mộng</option>
+              <option value="shoe_sole_pvc">Rập Nhựa PVC Bất Đối Xứng</option>
+              <option value="rect_plate">Tấm Chuẩn Bo Góc + 4 Lỗ</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Khổ Rập: Rộng W × Dài H (mm)</label>
+            <div class="split-2">
+              <input type="number" id="inpExpectedW" value="360" min="20" max="950" step="5" oninput="lakPushSetupDebounced()" placeholder="Rộng X" />
+              <input type="number" id="inpExpectedH" value="1150" min="20" max="1950" step="10" oninput="lakPushSetupDebounced()" placeholder="Dài Y" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Lề Bao (mm) & Kiểu Quét</label>
+            <div class="split-2">
+              <input type="number" id="inpMargin" value="30" min="0" max="150" step="5" oninput="lakPushSetupDebounced()" title="Khoảng dư an toàn quanh khổ rập (mm)" />
+              <select id="selScanMode" onchange="lakPushSetup()">
+                <option value="contour_follow">Bám Biên 360°</option>
+                <option value="raster_roi">Quét Lưới ROI</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lak-preset-pills mt-4">
+          <span class="lak-lbl">Khổ nhanh:</span>
+          <button class="lak-btn btn-xs btn-outline" onclick="lakApplyQuickSize(250, 400)">250×400</button>
+          <button class="lak-btn btn-xs btn-outline" onclick="lakApplyQuickSize(360, 1150)">360×1150</button>
+          <button class="lak-btn btn-xs btn-outline" onclick="lakApplyQuickSize(550, 1450)">550×1450</button>
+          <button class="lak-btn btn-xs btn-outline" onclick="lakApplyQuickSize(680, 1620)">680×1620</button>
+          <label class="lak-chk-inline ml-auto">
+            <input type="checkbox" id="chkInnerHoles" checked onchange="lakPushSetup()" /> Quét lỗ trong
+          </label>
+        </div>
+
+        <!-- Predicted Bounding Box Summary -->
+        <div class="lak-predict-box mt-6">
+          <div class="pred-row">
+            <span>Khổ rập dự kiến:</span>
+            <strong id="txtPredPatSize" class="text-amber">360.0 × 1150.0 mm (4140 cm²)</strong>
+          </div>
+          <div class="pred-row">
+            <span>Khung bao quét (+Lề):</span>
+            <strong id="txtPredEnvBox" class="text-cyan">X[80..500] × Y[110..1320] (420×1210 mm)</strong>
+          </div>
+          <div class="pred-row">
+            <span>Lưới Camera & Thời gian:</span>
+            <strong id="txtPredEta">~20×5 khung FOV • Dự kiến ~48s</strong>
+          </div>
+          <div id="boxPredWarnings" class="pred-warn" style="display:none;"></div>
+        </div>
+
+        <div class="lak-btn-row mt-6">
+          <button class="lak-btn btn-outline btn-sm flex-1" onclick="lakDryRunEnvelope()" title="Cho đầu quét bật đèn LED chạy dạo 4 góc khung bao để kiểm tra vị trí đặt phôi">
+            🔲 Chạy Dạo Khung Bao
+          </button>
+          <button id="btnStartScan" class="lak-btn btn-emerald btn-sm flex-2" onclick="lakStartRealtimeScan()">
+            ▶ BẮT ĐẦU QUÉT REALTIME
+          </button>
+          <button id="btnAbortScan" class="lak-btn btn-estop btn-sm" style="display:none;" onclick="lakAbortScan()">
+            ⏹ Dừng Quét
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Live 5MP Coaxial Camera & Edge-Lock Feed -->
+      <div class="lak-card">
+        <div class="lak-card-hdr">
+          <span>2️⃣ CAMERA 5MP OV5647 & BẮT CẠNH REALTIME</span>
+          <span id="badgeCamLock" class="lak-mini-tag">FOV 112.6×84.5 mm</span>
+        </div>
+        <div class="lak-cam-split">
+          <canvas id="lakCamCanvas" width="240" height="172"></canvas>
+          <div class="lak-cam-stats">
+            <div>Tâm ống kính: <strong id="txtCamPos">(110.0, 140.0)</strong></div>
+            <div>Khoảng cách mép: <strong id="txtCamEdgeDist">-- mm</strong></div>
+            <div>Độ lệch ΔX, ΔY: <strong id="txtCamEdgeOff">--</strong></div>
+            <div>Đèn Vòng LED: <strong id="txtCamLed">TẮT</strong></div>
+            <div class="lak-progress-wrap mt-6">
+              <div class="lak-progress-bar"><div id="barScanProgress" class="lak-progress-fill" style="width:0%"></div></div>
+              <div class="lak-progress-lbl"><span id="txtScanPhase">Chờ quét</span><strong id="txtScanPct">0%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Check OKEI Gate -> Export DWG / DXF 1:1 -->
+      <div class="lak-card flex-grow-card">
+        <div class="lak-card-hdr">
+          <span>3️⃣ KIỂM TRA BIÊN DẠNG & XUẤT DWG / DXF 1:1</span>
+          <span id="badgeApprovalState" class="lak-mini-tag tag-warn">Chưa Duyệt</span>
+        </div>
+
+        <div class="lak-metrics-grid">
+          <div class="metric-box">
+            <span class="m-lbl">Bao Thực Đo (W × H)</span>
+            <strong id="mMeasBbox">-- × -- mm</strong>
+            <small id="mDeltaExpected">So với khổ nhập: --</small>
+          </div>
+          <div class="metric-box">
+            <span class="m-lbl">Chu Vi & Diện Tích</span>
+            <strong id="mPerimArea">-- mm | -- cm²</strong>
+            <small id="mVertexInfo">Điểm thô: 0 → Đỉnh CAD: 0</small>
+          </div>
+        </div>
+
+        <div class="lak-slider-row mt-6">
+          <label>Làm trơn biên CAD (RDP ε): <strong id="lblEpsilon">0.22</strong> mm</label>
+          <input type="range" id="rngEpsilon" min="0.05" max="1.50" step="0.05" value="0.22" oninput="lakChangeSmoothing(this.value)" />
+        </div>
+
+        <div id="boxHoleToggles" class="lak-holes-list"></div>
+
+        <!-- Explicit Check-OK Gate -->
+        <div class="lak-approve-banner mt-6" id="approveBanner">
+          <button id="btnApproveOk" class="lak-btn btn-approve flex-2" onclick="lakToggleApprove()" disabled>
+            ✓ XÁC NHẬN BIÊN DẠNG OKEI (DUYỆT)
+          </button>
+          <button class="lak-btn btn-outline btn-sm" onclick="lakClearScan()" title="Xóa biên dạng để quét lại">
+            ↺ Quét Lại
+          </button>
+        </div>
+
+        <div class="lak-export-opts mt-6">
+          <label><input type="checkbox" id="chkNormOrigin" checked /> Đưa góc rập về gốc (0,0)</label>
+          <label><input type="checkbox" id="chkIncludeBbox" checked /> Kèm khung bao kích thước</label>
+        </div>
+
+        <div class="lak-btn-row mt-6">
+          <button id="btnExportDxf" class="lak-btn btn-export-dxf flex-1" onclick="lakExportCad('dxf')" disabled>
+            📐 XUẤT FILE DXF (1:1)
+          </button>
+          <button id="btnExportDwg" class="lak-btn btn-export-dwg flex-1" onclick="lakExportCad('dwg')" disabled>
+            🏗 XUẤT FILE DWG (1:1)
+          </button>
+        </div>
+
+        <div id="boxRecentExports" class="lak-exports-list mt-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== SETTINGS & DWG CONVERTER MODAL ======================== -->
+  <div id="modalSettings" class="lak-modal-backdrop" style="display:none;">
+    <div class="lak-modal">
+      <div class="lak-modal-hdr">
+        <h3>⚙ CÀI ĐẶT MÁY LAK-CNC-2010 & BỘ CHUYỂN NHỊ PHÂN DWG</h3>
+        <button class="lak-btn btn-xs btn-outline" onclick="lakCloseSettings()">✕ Đóng</button>
+      </div>
+      <div class="lak-modal-body">
+        <div class="lak-form-grid">
+          <div class="form-field">
+            <label>Hành trình tối đa X (mm)</label>
+            <input type="number" id="cfgMaxX" value="850" step="5" />
+          </div>
+          <div class="form-field">
+            <label>Hành trình tối đa Y (mm)</label>
+            <input type="number" id="cfgMaxY" value="1850" step="5" />
+          </div>
+          <div class="form-field">
+            <label>Steps/mm Trục X (A4988 1/16)</label>
+            <input type="number" id="cfgStepsX" value="80.0" step="0.1" />
+          </div>
+          <div class="form-field">
+            <label>Steps/mm Trục Y1 & Y2</label>
+            <input type="number" id="cfgStepsY" value="80.0" step="0.1" />
+          </div>
+          <div class="form-field">
+            <label>Tốc độ Quét Biên (mm/s)</label>
+            <input type="number" id="cfgScanSpeed" value="65.0" step="5" />
+          </div>
+          <div class="form-field">
+            <label>Bù độ lệch góc vuông khung (tan XY)</label>
+            <input type="number" id="cfgSkewTan" value="0.0000" step="0.0005" />
+          </div>
+        </div>
+        <div class="form-field mt-8">
+          <label>Đường dẫn bộ chuyển nhị phân DWG (ODAFileConverter.exe hoặc dxf2dwg)</label>
+          <input type="text" id="cfgDwgPath" placeholder="Ví dụ: C:\Program Files\ODA\ODAFileConverter\ODAFileConverter.exe hoặc /usr/bin/dxf2dwg" />
+          <small id="txtDwgBackendStatus" class="lak-hint"></small>
+        </div>
+      </div>
+      <div class="lak-modal-ftr">
+        <button class="lak-btn btn-outline" onclick="lakCloseSettings()">Hủy</button>
+        <button class="lak-btn btn-cyan" onclick="lakSaveSettings()">💾 Lưu Cấu Hình LAK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="lakToast" class="lak-toast" style="display:none;"></div>
+
+  <script src="/static/lak_studio.js"></script>
+</body>
+</html>

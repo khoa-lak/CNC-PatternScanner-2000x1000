@@ -1,0 +1,212 @@
+[
+  {
+    "file": "01_Support_Foot_2020_SolidBlock_x8.stl",
+    "qty": 8,
+    "is_valid_solid": true,
+    "num_faces": 18,
+    "bed_contact_area_mm2": 2834.2,
+    "size_mm": [
+      36.0,
+      80.0,
+      50.0
+    ],
+    "volume_cm3": 132.24,
+    "description": "In 8 cái - Chân đế KHỐI ĐẶC nâng ray Y 2020 cao 30mm (ôm đủ 20mm)"
+  },
+  {
+    "file": "02_Y_Gantry_Carriage_2020_Left_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 182,
+    "bed_contact_area_mm2": 9921.5,
+    "size_mm": [
+      129.0,
+      116.0,
+      32.2
+    ],
+    "volume_cm3": 139.03,
+    "description": "In 1 cái - Má trượt Y Trái hệ 2020 (đỉnh phẳng 0 rãnh bậc + dây rút dày)"
+  },
+  {
+    "file": "03_Y_Gantry_Carriage_2020_Right_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 182,
+    "bed_contact_area_mm2": 9921.5,
+    "size_mm": [
+      129.0,
+      116.0,
+      32.2
+    ],
+    "volume_cm3": 139.03,
+    "description": "In 1 cái - Má trượt Y Phải hệ 2020 (đối xứng 100%, con lăn cách 39mm)"
+  },
+  {
+    "file": "03B_Y_Drag_Chain_Moving_Bracket_2020_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 37,
+    "bed_contact_area_mm2": 832.2,
+    "size_mm": [
+      65.0,
+      22.1,
+      18.0
+    ],
+    "volume_cm3": 14.22,
+    "description": "In 1 cái - Part rời gá đầu động máng xích Y (kẹp 2 ốc M5 chống xoay)"
+  },
+  {
+    "file": "04A_X_Wheel_Carriage_2020_Plate_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 128,
+    "bed_contact_area_mm2": 3104.7,
+    "size_mm": [
+      105.0,
+      82.0,
+      77.0
+    ],
+    "volume_cm3": 104.37,
+    "description": "In 1 cái - Xe trượt X hệ 2020 (hạ trọng tâm 20mm + ngàm chỉnh Roll)"
+  },
+  {
+    "file": "04D_ScanHead_2Axis_Tilt_Adjuster_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 63,
+    "bed_contact_area_mm2": 605.6,
+    "size_mm": [
+      49.0,
+      20.0,
+      37.5
+    ],
+    "volume_cm3": 16.02,
+    "description": "In 1 cái - Gá trung gian tinh chỉnh góc vuông góc 2 trục (Roll & Pitch ±5°)"
+  },
+  {
+    "file": "04B_Pi_Cam5MP_Enclosure_Pad_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 172,
+    "bed_contact_area_mm2": 8119.9,
+    "size_mm": [
+      108.0,
+      115.5,
+      52.0
+    ],
+    "volume_cm3": 215.0,
+    "description": "In 1 cái - Hộp Pi 4B + Cam 5MP + Mini 5V + Relay (rãnh cung chỉnh Pitch)"
+  },
+  {
+    "file": "04C_Pi_Cam_Cover_With_4010_Fan_Mount_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 98,
+    "bed_contact_area_mm2": 9789.3,
+    "size_mm": [
+      108.0,
+      102.0,
+      13.5
+    ],
+    "volume_cm3": 75.91,
+    "description": "In 1 cái - Nắp Cover Quạt 4010 + Hốc thước thủy tròn Ø15mm căn góc 90°"
+  },
+  {
+    "file": "05_Step42_Motor_Mount_2020_SolidBlock_x3.stl",
+    "qty": 3,
+    "is_valid_solid": true,
+    "num_faces": 39,
+    "bed_contact_area_mm2": 4619.0,
+    "size_mm": [
+      68.0,
+      80.0,
+      34.0
+    ],
+    "volume_cm3": 96.31,
+    "description": "In 3 cái - Gá Step 42 KHỐI ĐẶC hệ 2020 (ôm vuông góc 2 mặt nhôm 20x20)"
+  },
+  {
+    "file": "06_GT2_Idler_Roller_2020_SolidBlock_x3.stl",
+    "qty": 3,
+    "is_valid_solid": true,
+    "num_faces": 30,
+    "bed_contact_area_mm2": 3176.0,
+    "size_mm": [
+      56.0,
+      64.0,
+      52.0
+    ],
+    "volume_cm3": 128.9,
+    "description": "In 3 cái - Gá con lăn tì GT2 KHỐI ĐẶC hệ 2020 (ôm đủ 2 mặt 20x20, 4 ốc M5)"
+  },
+  {
+    "file": "07_KW11_3Z2_Inline_Switch_Mount_2020_x5.stl",
+    "qty": 5,
+    "is_valid_solid": true,
+    "num_faces": 35,
+    "bed_contact_area_mm2": 510.4,
+    "size_mm": [
+      20.8,
+      42.5,
+      26.0
+    ],
+    "volume_cm3": 9.74,
+    "description": "In 5 cái - Gá công tắc [KW11-3Z-2] trực diện hệ 2020 (2 ốc M5 chống xoay)"
+  },
+  {
+    "file": "08_Drag_Chain_Trough_Support_2020_x6.stl",
+    "qty": 6,
+    "is_valid_solid": true,
+    "num_faces": 18,
+    "bed_contact_area_mm2": 1133.8,
+    "size_mm": [
+      36.0,
+      32.0,
+      39.0
+    ],
+    "volume_cm3": 36.26,
+    "description": "In 6 cái - Tay đỡ máng xích hệ 2020 (ôm đủ 20mm, 2 ốc M5 chống xoay)"
+  },
+  {
+    "file": "09_2020_Wire_Duct_Clip_x10.stl",
+    "qty": 10,
+    "is_valid_solid": true,
+    "num_faces": 20,
+    "bed_contact_area_mm2": 1540.0,
+    "size_mm": [
+      55.0,
+      28.0,
+      20.0
+    ],
+    "volume_cm3": 19.1,
+    "description": "In 10 cái - Kẹp máng dẫn điện hệ 2020 (2 ốc M5, đưa dây ra ngoài chân đế)"
+  },
+  {
+    "file": "10A_Enclosed_Driver_And_12V_PSU_Box_2020_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 205,
+    "bed_contact_area_mm2": 33744.0,
+    "size_mm": [
+      148.0,
+      228.0,
+      56.0
+    ],
+    "volume_cm3": 441.35,
+    "description": "In 1 cái - Hộp kín bảo vệ Nguồn tổ ong 12V & 3 đế A4988 bắt ray 2020"
+  },
+  {
+    "file": "10B_Full_Driver_And_12V_PSU_Vent_Lid_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 64,
+    "bed_contact_area_mm2": 25001.0,
+    "size_mm": [
+      128.0,
+      228.0,
+      4.0
+    ],
+    "volume_cm3": 100.31,
+    "description": "In 1 cái - Nắp che kín toàn bộ Hộp Driver & Nguồn tổ ong có 2 vùng khe gió"
+  }
+]
