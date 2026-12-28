@@ -25,10 +25,12 @@ import Part
 R_M2 = 1.15         # Ø2.30mm M2 clearance (Pi Camera 5MP PCB)
 R_M25 = 1.40        # Ø2.80mm M2.5 clearance (KW11-3Z-2, Raspberry Pi 4B, Relay, A4988 boards)
 R_M3 = 1.70         # Ø3.40mm M3 clearance
+R_M3_TAP = 1.25     # Ø2.50mm ISO M3x0.5 direct tap drill bore
 R_M3_CB = 3.20      # Ø6.40mm M3 socket head counterbore
 R_M4 = 2.20         # Ø4.40mm M4 clearance
 R_M4_CB = 4.10      # Ø8.20mm M4 socket head counterbore
 R_M5 = 2.70         # Ø5.40mm M5 clearance
+R_M5_TAP = 2.10     # Ø4.20mm ISO M5x0.8 direct tap drill bore
 R_M5_CB = 5.20      # Ø10.40mm M5 socket head + washer counterbore
 R_ECC = 3.70        # Ø7.40mm OpenBuilds eccentric spacer bore
 R_AC_CORD = 5.70    # Ø11.40mm Rear AC power cord strain-relief grommet bore
@@ -189,7 +191,7 @@ def make_part_03b_y_drag_chain_bracket():
     """
     flange = Part.makeBox(65.0, 8.0, 18.0, App.Vector(-35.0, 24.25, 117.0))
     shelf = Part.makeBox(20.0, 14.2, 18.0, App.Vector(-35.0, 10.15, 117.0))
-    gusset = Part.makeBox(15.0, 6.0, 14.0, App.Vector(-15.0, 18.35, 117.0))
+    gusset = Part.makeBox(14.85, 6.0, 14.0, App.Vector(-15.0, 18.35, 117.0))
     solid = flange.fuse(shelf).fuse(gusset)
 
     # 2x M5 horizontal bores (`X = 8.5 & 23.5, Z = 127.0`) locking into `02` + `2020` X-beam T-nuts!
@@ -197,11 +199,11 @@ def make_part_03b_y_drag_chain_bracket():
         solid = solid.cut(Part.makeCylinder(R_M5, 14.0, App.Vector(xs, 22.0, 127.0), App.Vector(0, 1, 0)))
         solid = solid.cut(Part.makeCylinder(R_M5_CB, 5.5, App.Vector(xs, 28.25, 127.0), App.Vector(0, 1, 0)))
 
-    # 2x M3 counterbored vertical bores + underside hex nut pockets for Y-Drag-Chain moving end link
+    # 2x M3 counterbored vertical bores + direct M3x0.5 tapped blind holes in 18mm solid shelf (0 underside nut pockets!)
     for xdc in (-30.0, -20.0):
-        solid = solid.cut(Part.makeCylinder(R_M3, 22.0, App.Vector(xdc, 17.15, 115.0), App.Vector(0, 0, 1)))
+        solid = solid.cut(Part.makeCylinder(R_M3_TAP, 13.0, App.Vector(xdc, 17.15, 120.0), App.Vector(0, 0, 1)))
+        solid = solid.cut(Part.makeCone(R_M3_TAP, 1.75, 0.6, App.Vector(xdc, 17.15, 131.7), App.Vector(0, 0, 1)))
         solid = solid.cut(Part.makeCylinder(R_M3_CB, 3.2, App.Vector(xdc, 17.15, 132.3), App.Vector(0, 0, 1)))
-        solid = solid.cut(make_hex_nut_pocket((xdc, 17.15, 116.9), (0, 0, 1), flat_to_flat=5.8, depth=3.5))
 
     return solid.removeSplitter()
 
@@ -283,8 +285,8 @@ def make_part_04a_x_carriage():
 def make_part_04d_2axis_tilt_adjuster():
     """04D_ScanHead_2Axis_Tilt_Adjuster_x1.stl"""
     rear_p = Part.makeBox(49.0, 8.0, 27.5, App.Vector(-24.5, -37.2, 114.0))
-    cheek_l = Part.makeBox(8.9, 20.0, 27.5, App.Vector(-24.5, -49.2, 114.0))
-    cheek_r = Part.makeBox(8.9, 20.0, 27.5, App.Vector(15.6, -49.2, 114.0))
+    cheek_l = Part.makeBox(8.9, 18.6, 27.5, App.Vector(-24.5, -47.8, 114.0))
+    cheek_r = Part.makeBox(8.9, 18.6, 27.5, App.Vector(15.6, -47.8, 114.0))
     # Center Pitch-Screw Stop Post (`X = -5.5..+5.5, Y = -37.2..-33.0, Z = 141.5..151.0`, flush rear Y=-29.2? Keep Y=-37.2..-29.2!)
     pitch_stop = Part.makeBox(11.0, 8.0, 10.0, App.Vector(-5.5, -37.2, 141.5))
     solid = rear_p.fuse(cheek_l).fuse(cheek_r).fuse(pitch_stop)
@@ -340,8 +342,6 @@ def make_part_04b_scan_head_bracket():
     solid = solid.cut(Part.makeCylinder(8.5, 20.0, App.Vector(0.0, cy, 113.0)))
     for dx_l in (-26.0, 26.0):
         solid = solid.cut(Part.makeCylinder(R_M3, 12.0, App.Vector(dx_l, cy, 120.0)))
-    solid = solid.cut(Part.makeCylinder(2.5, 12.0, App.Vector(-22.0, cy + 16.0, 120.0)))
-    solid = solid.cut(Part.makeCylinder(2.5, 12.0, App.Vector(20.0, cy - 22.0, 120.0)))
 
     for dx_cam in (-10.5, 10.5):
         for dy_cam in (-4.5, 8.0):
@@ -352,6 +352,10 @@ def make_part_04b_scan_head_bracket():
         for dy_pi_h in (-24.5, 24.5):
             st = Part.makeCylinder(3.8, 15.0, App.Vector(x_pi_h, cy + dy_pi_h, 129.0))
             solid = solid.fuse(st).cut(Part.makeCylinder(R_M25, 18.0, App.Vector(x_pi_h, cy + dy_pi_h, 128.0)))
+
+    # Symmetric Ring-LED vertical wire holes (`r = 27.2mm` over Ring-LED PCB, `9.0mm` clear of all Pi standoffs!)
+    solid = solid.cut(Part.makeCylinder(2.5, 14.0, App.Vector(-22.0, cy + 16.0, 119.0)))
+    solid = solid.cut(Part.makeCylinder(2.5, 14.0, App.Vector(22.0, cy - 16.0, 119.0)))
 
     mini_pad = Part.makeBox(23.6, 18.6, 4.5, App.Vector(-41.3, -144.3, 129.0)).cut(
         Part.makeBox(22.4, 17.4, 2.0, App.Vector(-40.7, -143.7, 132.5))
@@ -416,17 +420,159 @@ def make_part_04c_pi_fan_cover():
 
 
 # ==============================================================================
-# 05. MONOLITHIC SOLID STEP 42 MOTOR MOUNT FOR 2020 (x3 — 2-FACE FULL 20x20 CLAMP)
+# 04E. COMPACT INTERCHANGEABLE ENCLOSURE PAD FOR ROCKCHIP LUCKFOX PICO PRO/MAX RV1106
+# ==============================================================================
+def make_part_04e_luckfox_rv1106_enclosure_pad():
+    """
+    04E_Luckfox_RV1106_Enclosure_Pad_x1.stl
+    Interchangeable compact scan-head housing (`100.0 x 90.0 x 47.0 mm`) mounting onto the EXACT SAME
+    `04D` 2-Axis Roll/Pitch Gimbal as `04B_Pi3` (`X_optical = 0.0, Y_optical = -89.0` -> zero offset change!):
+      - Houses Rockchip Luckfox Pico Pro/Max `RV1106` (`72 x 21 mm` on 4x M2 standoffs), SmartSens `SC3336 3MP`
+        MIPI CSI-2 Camera (`24 x 24 mm` on 4x M2 standoffs), `Mini 5V MP1584` Buck, `1-Ch 5V Relay`, and `Ø66 mm` Coaxial Ring LED.
+      - Side ports for Luckfox `RJ45 Ethernet` (`+X` right wall) & `USB Type-C` (`-X` left wall) + rear umbilical port.
+      - 100% Flat Bottom Rim `Z = 114.0` -> prints upright on `Z_print = 0` with ZERO supports!
+    """
+    box_outer = Part.makeBox(100.0, 90.0, 47.0, App.Vector(-50.0, -144.0, 114.0))
+    # Extended gimbal arms (`Y = -55.0..-36.5`) & pitch tab (`Y = -55.0..-42.5`) matching `04D` 100%!
+    arm_l = Part.makeBox(9.85, 18.5, 28.0, App.Vector(-34.5, -55.0, 114.0))
+    arm_r = Part.makeBox(9.85, 18.5, 28.0, App.Vector(24.65, -55.0, 114.0))
+    pts_yz_tab = [(-55.0, 134.5), (-55.0, 152.0), (-42.5, 152.0), (-42.5, 143.0)]
+    p3_tab = [App.Vector(-7.5, y, z) for (y, z) in pts_yz_tab] + [App.Vector(-7.5, pts_yz_tab[0][0], pts_yz_tab[0][1])]
+    pitch_tab = Part.Face(Part.makePolygon(p3_tab)).extrude(App.Vector(15.0, 0.0, 0.0))
+
+    solid = box_outer.fuse(arm_l).fuse(arm_r).fuse(pitch_tab)
+
+    # Identical `04D` Pitch pivot M4 slot (`Y = -43.0, Z = 119.5`) + Pitch arc-slot (`R = 15.0`) + M3 Pitch fine-adjust screw (`Z = 147.5`)
+    for dz_f in (-1.5, 0.0, 1.5):
+        solid = solid.cut(Part.makeCylinder(R_M4, 80.0, App.Vector(-40.0, -43.0, 119.5 + dz_f), App.Vector(1, 0, 0)))
+    solid = solid.cut(make_arc_slot_solid((-43.0, 119.5), 15.0, 6.5, R_M4, -40.0, "X", 80.0))
+    solid = solid.cut(Part.makeCylinder(R_M3, 18.0, App.Vector(0.0, -56.0, 147.5), App.Vector(0, 1, 0)))
+    solid = solid.cut(make_hex_nut_pocket((0.0, -42.4, 147.5), (0, -1, 0), flat_to_flat=5.8, depth=3.0))
+
+    # Hollow Electronics Chamber (`92 x 82 mm`, `X = -46..+46, Y = -140..-58, Z = 130.0..163.0`) + 4x Tapped M3 Corner Pillars
+    solid = solid.cut(Part.makeBox(92.0, 82.0, 34.0, App.Vector(-46.0, -140.0, 130.0)))
+    for px0, hx in [(-46.0, -42.0), (38.0, 42.0)]:
+        for py0, hy in [(-140.0, -136.0), (-66.0, -62.0)]:
+            pillar = Part.makeBox(8.0, 8.0, 31.0, App.Vector(px0, py0, 130.0))
+            solid = solid.fuse(pillar).cut(Part.makeCylinder(R_M3_TAP, 16.0, App.Vector(hx, hy, 146.0)))
+
+    # Underside Coaxial Ø66mm Ring-LED Pocket + Ø17mm Optical Baffle centered at `(0.0, -89.0)`
+    cy = -89.0
+    led_pocket = Part.makeCylinder(34.5, 9.1, App.Vector(0.0, cy, 113.5)).cut(
+        Part.makeCylinder(16.0, 10.0, App.Vector(0.0, cy, 113.0))
+    )
+    solid = solid.cut(led_pocket)
+    solid = solid.cut(Part.makeCylinder(8.5, 20.0, App.Vector(0.0, cy, 113.0)))
+    for dx_l in (-26.0, 26.0):
+        solid = solid.cut(Part.makeCylinder(R_M3_TAP, 11.0, App.Vector(dx_l, cy, 120.0)))
+
+    # 4x M2 Standoffs for SmartSens `SC3336 3MP` MIPI Camera PCB (`24x24mm`, holes @ `±9.5mm`, `Z_top = 131.2`)
+    for dx_cam in (-9.5, 9.5):
+        for dy_cam in (-9.5, 9.5):
+            cst = Part.makeCylinder(2.3, 2.2, App.Vector(dx_cam, cy + dy_cam, 129.0))
+            solid = solid.fuse(cst).cut(Part.makeCylinder(R_M2, 6.0, App.Vector(dx_cam, cy + dy_cam, 127.5)))
+
+    # 4x M2 Standoffs for Rockchip `Luckfox Pico Pro/Max RV1106` (`72x21mm` centered at `(0.0, -71.0)`, holes `67x16mm` @ `±33.5, -71±8.0`)
+    rv_cy = -71.0
+    for dx_rv in (-33.5, 33.5):
+        for dy_rv in (-8.0, 8.0):
+            rst_rv = Part.makeCylinder(3.0, 13.0, App.Vector(dx_rv, rv_cy + dy_rv, 129.0))
+            solid = solid.fuse(rst_rv).cut(Part.makeCylinder(R_M2, 16.0, App.Vector(dx_rv, rv_cy + dy_rv, 128.0)))
+
+    # Symmetric Ring-LED vertical wire feed holes (`(-23, -98)` & `(+23, -98)`, `r=24.7mm` over Ring-LED PCB, clear of all PCBs!)
+    solid = solid.cut(Part.makeCylinder(2.3, 14.0, App.Vector(-23.0, cy - 9.0, 119.0)))
+    solid = solid.cut(Part.makeCylinder(2.3, 14.0, App.Vector(23.0, cy - 9.0, 119.0)))
+
+    # Front-Left `Mini 5V MP1584` Cradle (`X = -37.5..-15.5, Y = -137.0..-120.0`) + Front-Right `5V Relay` M2.5 Standoffs
+    mini_pad = Part.makeBox(23.6, 18.6, 4.5, App.Vector(-38.3, -137.8, 129.0)).cut(
+        Part.makeBox(22.4, 17.4, 2.0, App.Vector(-37.7, -137.2, 132.5))
+    )
+    solid = solid.fuse(mini_pad)
+    for xr_st in (-6.5, 31.5):
+        rst = Part.makeCylinder(3.4, 5.0, App.Vector(xr_st, -128.5, 129.0))
+        solid = solid.fuse(rst).cut(Part.makeCylinder(R_M25, 10.0, App.Vector(xr_st, -128.5, 126.0)))
+
+    # Side Access Windows: `+X` Right Wall for Luckfox `RJ45 Ethernet`, `-X` Left Wall for Luckfox `USB Type-C`, Rear Umbilical Port
+    solid = solid.cut(Part.makeBox(8.0, 16.0, 13.5, App.Vector(44.0, rv_cy - 8.0, 143.2)))
+    solid = solid.cut(Part.makeBox(8.0, 11.0, 6.0, App.Vector(-52.0, rv_cy - 5.5, 143.2)))
+    solid = solid.cut(Part.makeBox(24.0, 10.0, 13.5, App.Vector(-12.0, -60.0, 149.0)))
+
+    # Cooling Louvers on Front & Left Walls
+    for iz in range(2):
+        zc_l = 136.5 + iz * 8.5
+        solid = solid.cut(Part.makeBox(48.0, 8.0, 3.6, App.Vector(-24.0, -146.0, zc_l)))
+        solid = solid.cut(Part.makeBox(8.0, 32.0, 3.6, App.Vector(-52.0, -118.0, zc_l)))
+
+    return solid.removeSplitter()
+
+
+# ==============================================================================
+# 04F. COMPACT LUCKFOX RV1106 COVER WITH 3010 COOLING FAN + Ø15mm SPIRIT LEVEL
+# ==============================================================================
+def make_part_04f_luckfox_rv1106_fan_cover():
+    """
+    04F_Luckfox_RV1106_Cover_With_3010_Fan_Mount_x1.stl
+    Flat-roof dust cover (`100.0 x 90.0 x 12.5 mm`, `Z = 161.0..173.5`) for `04E_Luckfox_RV1106_Enclosure_Pad`:
+      - Recessed `3010` (`30 x 30 x 10 mm`, `24 mm` M3 hole spacing) 5V fan pocket + protective grill over `RV1106` SoC.
+      - Recessed `Ø15 mm` circular bullseye spirit level seat at `(28.0, -89.0)` for 90.0° optical leveling.
+      - Flips 180° around X so `Z = 173.5` roof prints 100% flat on `Z_print = 0` with ZERO supports!
+    """
+    cover = Part.makeBox(100.0, 90.0, 12.5, App.Vector(-50.0, -144.0, 161.0))
+    fx, fy = -4.0, -89.0
+
+    inner_relief = Part.makeBox(92.0, 82.0, 7.5, App.Vector(-46.0, -140.0, 160.0))
+    for px0 in (-46.0, 36.0):
+        for py0 in (-140.0, -68.0):
+            inner_relief = inner_relief.cut(Part.makeBox(10.0, 10.0, 10.0, App.Vector(px0, py0, 159.0)))
+    inner_relief = inner_relief.cut(Part.makeBox(38.0, 38.0, 10.0, App.Vector(fx - 19.0, fy - 19.0, 159.0)))
+    cover = cover.cut(inner_relief)
+
+    # 3010 Fan Pocket (`31 x 31 mm`, `Z = 160..170.8`) + Integrated Finger-Guard Grill (`Z = 170.8..173.5`)
+    cover = cover.cut(Part.makeBox(31.0, 31.0, 10.8, App.Vector(fx - 15.5, fy - 15.5, 160.0)))
+    cover = cover.cut(Part.makeCylinder(13.8, 5.0, App.Vector(fx, fy, 170.5)))
+    bar_x = Part.makeBox(30.0, 2.6, 2.7, App.Vector(fx - 15.0, fy - 1.3, 170.8))
+    bar_y = Part.makeBox(2.6, 30.0, 2.7, App.Vector(fx - 1.3, fy - 15.0, 170.8))
+    hub_g = Part.makeCylinder(6.0, 2.7, App.Vector(fx, fy, 170.8))
+    cover = cover.fuse(bar_x).fuse(bar_y).fuse(hub_g)
+
+    # 4x M3 Mounting Bores for `3010` Fan (`24.0 x 24.0 mm` hole pattern -> `±12.0 mm`)
+    for dx_f in (-12.0, 12.0):
+        for dy_f in (-12.0, 12.0):
+            cover = cover.cut(Part.makeCylinder(R_M3, 18.0, App.Vector(fx + dx_f, fy + dy_f, 159.0)))
+
+    # Ø15mm Circular Bullseye Spirit Level Recess + Rear Cable Port Relief (`Z = 160..167`) + Exhaust Vents
+    cover = cover.cut(Part.makeCylinder(7.8, 2.5, App.Vector(28.0, fy, 171.0)))
+    cover = cover.cut(Part.makeBox(22.0, 6.0, 7.0, App.Vector(-11.0, -59.0, 160.0)))
+    for ix_v in range(4):
+        cover = cover.cut(Part.makeBox(3.6, 14.0, 9.0, App.Vector(-24.0 + ix_v * 15.0, -134.0, 166.5)))
+
+    # 4x Corner M3 Counterbored Cover Bolts (`±42.0, -136.0 & -62.0`)
+    for bx in (-42.0, 42.0):
+        for by in (-136.0, -62.0):
+            cover = cover.cut(Part.makeCylinder(R_M3, 18.0, App.Vector(bx, by, 159.0)))
+            cover = cover.cut(Part.makeCylinder(R_M3_CB, 5.0, App.Vector(bx, by, 169.0)))
+
+    return cover.removeSplitter()
+
+
+# ==============================================================================
+# 05. MONOLITHIC SOLID STEP 42 MOTOR MOUNT FOR 2020 (x3 — FLUSH OUTER EDGE, 0 THIN WALLS)
 # ==============================================================================
 def make_part_05_solid_step42_mount():
     """
     05_Step42_Motor_Mount_2020_SolidBlock_x3.stl
-    Monolithic `68.0 x 80.0 x 34.0 mm` C-block wrapping BOTH the full `20 mm` top face AND full `20 mm`
-    side face of the `2020` extrusion (`3x` vertical M5 + `1x` horizontal M5 = `4x M5` 2-face bolts + `4x M3`)!
+    Monolithic zero-thin-wall solid block (`X = 5.35..68.0` [62.65mm] x `Y = 0.0..71.15` [71.15mm] x `Z = 0.0..34.0` [34.0mm]):
+      - Step42 motor (`42.3 x 42.3 mm` centered at `mcx = 26.5, mcy = 50.0` -> `X = 5.35..47.65, Y = 28.85..71.15`)
+        sits 100% FLUSH right at BOTH outer edges (`X = 5.35` & `Y = 71.15`) — ZERO thin hanging outer walls!
+      - Massive `19.4 mm` solid side block (`X = 48.6..68.0`) + `7.8 mm` solid crossbar vertical spine (`X = 16.0..68.0`,
+        leaving direct open Allen-key access to the `X = 10.0` frame corner bolt!) + `13.8 mm` thick top plate (`Z = 20.2..34.0`).
+      - Clamps BOTH full `20 mm` faces of the `2020` extrusion (`3x` vertical M5 @ `xh = 18, 38, 58` + `1x` horizontal M5 @ `X = 58`).
+      - 100% Flat Top Plane `Z = 34.0` -> prints upside-down on `Z_print = 0` with ZERO supports!
     """
-    block = Part.makeBox(68.0, 80.0, 34.0, App.Vector(0.0, 0.0, 0.0))
-    block = block.cut(Part.makeBox(70.0, 21.2, 21.2, App.Vector(-1.0, -1.0, -1.0)))
-    block = block.cut(Part.makeBox(44.6, 54.0, 21.2, App.Vector(4.2, 27.6, -1.0)))
+    top_deck = Part.makeBox(62.65, 71.15, 13.8, App.Vector(5.35, 0.0, 20.2))
+    side_pillar = Part.makeBox(19.4, 50.95, 34.0, App.Vector(48.6, 20.2, 0.0))
+    rail_spine = Part.makeBox(52.0, 7.8, 34.0, App.Vector(16.0, 20.2, 0.0))
+    block = top_deck.fuse(side_pillar).fuse(rail_spine)
 
     mcx, mcy = 26.5, 50.0
     block = block.cut(Part.makeCylinder(11.8, 20.0, App.Vector(mcx, mcy, 18.0)))
@@ -436,23 +582,20 @@ def make_part_05_solid_step42_mount():
             block = block.cut(Part.makeCylinder(R_M3, 20.0, App.Vector(mcx + dx, mcy + dy, 18.0)))
             block = block.cut(Part.makeCylinder(R_M3_CB, 6.0, App.Vector(mcx + dx, mcy + dy, 29.2)))
 
-    # 3x Top Vertical M5 Counterbored Bolts (`Y = 10.0, Z_cb = 29.2`)
-    for xh in (16.0, 38.0, 58.0):
+    # 3x Top Vertical M5 Counterbored Bolts (`xh = 18.0, 38.0, 58.0, Y = 10.0, Z_cb = 29.2`)
+    for xh in (18.0, 38.0, 58.0):
         block = block.cut(Part.makeCylinder(R_M5, 20.0, App.Vector(xh, 10.0, 18.0)))
         block = block.cut(Part.makeCylinder(R_M5_CB, 6.0, App.Vector(xh, 10.0, 29.2)))
 
     # 1x Horizontal Side M5 Counterbored Bolt (`X = 58.0, Z = 10.0`) clamping the full 20mm vertical face!
-    block = block.cut(Part.makeCylinder(R_M5, 84.0, App.Vector(58.0, 18.0, 10.0), App.Vector(0, 1, 0)))
-    block = block.cut(Part.makeCylinder(R_M5_CB, 50.0, App.Vector(58.0, 31.2, 10.0), App.Vector(0, 1, 0)))
-
-    # Corner axial cross-bolt head relief at (X = 10.0, Z = 10.0)
-    block = block.cut(Part.makeCylinder(5.6, 5.5, App.Vector(10.0, 19.5, 10.0), App.Vector(0, 1, 0)))
+    block = block.cut(Part.makeCylinder(R_M5, 60.0, App.Vector(58.0, 18.0, 10.0), App.Vector(0, 1, 0)))
+    block = block.cut(Part.makeCylinder(R_M5_CB, 45.0, App.Vector(58.0, 31.2, 10.0), App.Vector(0, 1, 0)))
 
     return block.removeSplitter()
 
 
 # ==============================================================================
-# 06. FULL-2020 SOLID DOUBLE-SHEAR GT2 IDLER BLOCK (x3 — 2-FACE FULL 20x20 CLAMP)
+# 06. FULL-2020 SOLID DOUBLE-SHEAR GT2 IDLER BLOCK (x3 — DIRECT M5 TAPPED LOWER JAW, 0 NUT NOTCH)
 # ==============================================================================
 def make_part_06_solid_gt2_idler_block():
     """
@@ -460,14 +603,19 @@ def make_part_06_solid_gt2_idler_block():
     Monolithic `52.0 x 64.0 x 56.0 mm` double-shear block wrapping BOTH full `20 mm` faces of the `2020` extrusion:
       - `2x M5` top vertical bolts (`xh = 8, 22, Y = 10.0`) + `2x M5` front horizontal bolts (`xh = 8, 22, Z = 10.0`)!
       - Double-shear F625ZZ idler slot at `Z = 34.0..47.5` (aligning 100% with the 2020 GT2-20T pulley plane).
+      - 100% MONOLITHIC SOLID lower jaw (`Z = 0.0..34.0`, ZERO nut-insertion notch!) with a direct `23.0 mm`-deep
+        `M5x0.8` tapped axle bore (`Ø4.20 mm` ISO tap drill + `45°` lead-in chamfer) screwed straight from the top!
       - 100% Flat Back Plane `X = 0.0` (`64 x 56 mm`) -> prints flat on `Z_print = 0` with ZERO supports!
     """
     block = Part.makeBox(52.0, 64.0, 56.0, App.Vector(0.0, 0.0, 0.0))
     block = block.cut(Part.makeBox(54.0, 21.2, 21.2, App.Vector(-1.0, -1.0, -1.0)))
     block = block.cut(Part.makeBox(24.0, 67.0, 13.5, App.Vector(29.0, -1.0, 34.0)))
-    block = block.cut(Part.makeBox(22.0, 30.0, 8.2, App.Vector(31.0, 36.0, 12.0)))
 
-    block = block.cut(Part.makeCylinder(R_M5, 42.0, App.Vector(41.5, 50.0, 16.0)))
+    # Upper jaw (`Z = 47.5..56.0`): Ø5.40mm smooth M5 axle clearance bore
+    block = block.cut(Part.makeCylinder(R_M5, 12.0, App.Vector(41.5, 50.0, 46.0)))
+    # Lower monolithic jaw (`Z = 0.0..34.0`): Direct 23mm-deep M5x0.8 tapped bore (`Ø4.20mm`) + 45° tap chamfer!
+    block = block.cut(Part.makeCylinder(R_M5_TAP, 23.2, App.Vector(41.5, 50.0, 11.0)))
+    block = block.cut(Part.makeCone(R_M5_TAP, 2.75, 0.9, App.Vector(41.5, 50.0, 33.1)))
 
     for xh in (8.0, 22.0):
         block = block.cut(Part.makeCylinder(R_M5, 42.0, App.Vector(xh, 10.0, 18.0)))

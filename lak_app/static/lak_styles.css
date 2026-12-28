@@ -158,13 +158,62 @@ html, body {
   gap: 7px;
 }
 
-/* ======================== WORKBENCH 3-COL GRID ======================== */
+/* ======================== RESIZABLE WORKBENCH FLEX LAYOUT ======================== */
 .lak-workbench {
   height: calc(100vh - 56px);
-  display: grid;
-  grid-template-columns: 340px 1fr 410px;
-  gap: 8px;
-  padding: 8px;
+  display: flex;
+  align-items: stretch;
+  padding: 6px;
+  gap: 0;
+}
+
+.lak-col-left {
+  width: 320px;
+  min-width: 220px;
+  max-width: 550px;
+  flex-shrink: 0;
+}
+
+.lak-col-center {
+  flex: 1;
+  min-width: 260px;
+}
+
+.lak-col-right {
+  width: 390px;
+  min-width: 250px;
+  max-width: 620px;
+  flex-shrink: 0;
+}
+
+.lak-splitter {
+  width: 7px;
+  cursor: col-resize;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.lak-splitter::after {
+  content: "";
+  width: 2px;
+  height: 44px;
+  background: #2b446b;
+  border-radius: 2px;
+}
+.lak-splitter:hover {
+  background: rgba(34, 211, 238, 0.18);
+}
+.lak-splitter:hover::after {
+  background: var(--cyan);
+}
+.lak-details-card > summary {
+  list-style: none;
+}
+.lak-details-card > summary::-webkit-details-marker {
+  display: none;
 }
 
 .lak-col {
@@ -754,6 +803,14 @@ input:focus, select:focus {
   margin-top: 4px;
   font-size: 11px;
   color: #93c5fd;
+}
+
+.lak-select-xs {
+  width: auto !important;
+  padding: 3px 6px !important;
+  font-size: 11.2px !important;
+  font-weight: 700;
+  color: #67e8f9 !important;
 }
 
 .lak-toast {

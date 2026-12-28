@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-LAK Configuration & Pattern Envelope Prediction Models
-Hardware: Full-2020 2000x1000mm Dual-Y Step42 + ULN2803A + 3x A4988 + 5x [KW11-3Z-2] + Pi 4B + 5MP OV5647 + Relay LED
+LAK Configuration, Multi-Chip Profiles (Raspberry Pi 3 & Rockchip Luckfox RV1106) & Pattern Envelope Prediction
+Hardware: Full-2020 2000x1000mm Dual-Y Step42 + ULN2803A + 3x A4988 + 5x [KW11-3Z-2] + Pi 3 / Luckfox RV1106 + Relay LED
 """
 
 import os
@@ -16,11 +16,116 @@ LAK_EXPORT_DIR = os.path.join(LAK_PROJECT_DIR, "lak_exports")
 LAK_SETTINGS_PATH = os.path.join(LAK_APP_DIR, "lak_settings.json")
 os.makedirs(LAK_EXPORT_DIR, exist_ok=True)
 
+# Supported Embedded Controller Chip Profiles (Pi 3 BCM2837 & Rockchip Luckfox RV1106 + Pi 4B)
+LAK_CHIP_PROFILES: Dict[str, Dict[str, Any]] = {
+    "raspberry_pi_3": {
+        "chip_id": "raspberry_pi_3",
+        "display_name": "Raspberry Pi 3 (BCM2837)",
+        "board_model": "Raspberry Pi 3 Model B / B+ (85×56 mm)",
+        "soc_arch": "Broadcom BCM2837 Quad-Core Cortex-A53 1.2GHz",
+        "gpio_driver": "rpi_gpio",
+        "camera_model": "OV5647 5MP CSI (2592×1944)",
+        "cam_w": 640,
+        "cam_h": 480,
+        "fov_x_mm": 112.6,
+        "fov_y_mm": 84.5,
+        "mm_per_pixel_x": 0.176,
+        "mm_per_pixel_y": 0.176,
+        "pins": {
+            "pin_ena": 12,
+            "pin_y1_step": 17,
+            "pin_y1_dir": 27,
+            "pin_y2_step": 22,
+            "pin_y2_dir": 23,
+            "pin_x_step": 24,
+            "pin_x_dir": 25,
+            "pin_led_relay": 18,
+            "pin_kw11_y1_home": 5,
+            "pin_kw11_y2_home": 6,
+            "pin_kw11_y_max": 13,
+            "pin_kw11_x_home": 19,
+            "pin_kw11_x_max": 26,
+        },
+        "pinout_summary": (
+            "BCM GPIO (40-Pin): ENA=12 | Y1(17,27) | Y2(22,23) | X(24,25) | LED=18 | KW11(5,6,13,19,26)"
+        ),
+        "cad_group_name": "HIDE_SHOW_01_HopDauQuet_Raspberry_Pi3",
+    },
+    "luckfox_rv1106": {
+        "chip_id": "luckfox_rv1106",
+        "display_name": "Rockchip Luckfox RV1106",
+        "board_model": "Luckfox Pico Pro / Max RV1106G3 (72×21 mm)",
+        "soc_arch": "Rockchip RV1106 Cortex-A7 1.2GHz + 1.0 TOPS NPU + Hardware ISP",
+        "gpio_driver": "linux_sysfs",
+        "camera_model": "SC3336 3MP MIPI CSI-2 ISP (2304×1296)",
+        "cam_w": 640,
+        "cam_h": 360,
+        "fov_x_mm": 118.0,
+        "fov_y_mm": 66.4,
+        "mm_per_pixel_x": 0.184,
+        "mm_per_pixel_y": 0.184,
+        "pins": {
+            "pin_ena": 55,           # GPIO1_C7
+            "pin_y1_step": 54,       # GPIO1_C6
+            "pin_y1_dir": 53,        # GPIO1_C5
+            "pin_y2_step": 52,       # GPIO1_C4
+            "pin_y2_dir": 57,        # GPIO1_D1
+            "pin_x_step": 56,         # GPIO1_D0
+            "pin_x_dir": 58,         # GPIO1_D2
+            "pin_led_relay": 59,     # GPIO1_D3
+            "pin_kw11_y1_home": 64,  # GPIO2_A0
+            "pin_kw11_y2_home": 65,  # GPIO2_A1
+            "pin_kw11_y_max": 66,    # GPIO2_A2
+            "pin_kw11_x_home": 67,   # GPIO2_A3
+            "pin_kw11_x_max": 68,    # GPIO2_A4
+        },
+        "pinout_summary": (
+            "RV1106 (26-Pin): ENA=GPIO1_C7(55) | Y1=C6/C5(54,53) | Y2=C4/D1(52,57) | X=D0/D2(56,58) | LED=D3(59) | KW11=GPIO2_A0..A4(64..68)"
+        ),
+        "cad_group_name": "HIDE_SHOW_02_HopDauQuet_Luckfox_RV1106",
+    },
+    "raspberry_pi_4": {
+        "chip_id": "raspberry_pi_4",
+        "display_name": "Raspberry Pi 4B (BCM2711)",
+        "board_model": "Raspberry Pi 4 Model B (85×56 mm)",
+        "soc_arch": "Broadcom BCM2711 Quad-Core Cortex-A72 1.5GHz",
+        "gpio_driver": "rpi_gpio",
+        "camera_model": "OV5647 5MP CSI (2592×1944)",
+        "cam_w": 640,
+        "cam_h": 480,
+        "fov_x_mm": 112.6,
+        "fov_y_mm": 84.5,
+        "mm_per_pixel_x": 0.176,
+        "mm_per_pixel_y": 0.176,
+        "pins": {
+            "pin_ena": 12,
+            "pin_y1_step": 17,
+            "pin_y1_dir": 27,
+            "pin_y2_step": 22,
+            "pin_y2_dir": 23,
+            "pin_x_step": 24,
+            "pin_x_dir": 25,
+            "pin_led_relay": 18,
+            "pin_kw11_y1_home": 5,
+            "pin_kw11_y2_home": 6,
+            "pin_kw11_y_max": 13,
+            "pin_kw11_x_home": 19,
+            "pin_kw11_x_max": 26,
+        },
+        "pinout_summary": (
+            "BCM GPIO (40-Pin): ENA=12 | Y1(17,27) | Y2(22,23) | X(24,25) | LED=18 | KW11(5,6,13,19,26)"
+        ),
+        "cad_group_name": "HIDE_SHOW_01_HopDauQuet_Raspberry_Pi3",
+    },
+}
+
 
 @dataclass
 class LAKMachineConfig:
     machine_name: str = "LAK-2010 Full-2020 Optical CNC Digitizer"
-    # BCM GPIO Pinout -> ULN2803A Buffer -> 3x A4988 Breakout Boards
+    controller_chip: str = "raspberry_pi_3"  # 'raspberry_pi_3' | 'luckfox_rv1106' | 'raspberry_pi_4'
+    camera_model: str = "OV5647 5MP CSI (2592×1944)"
+    # GPIO Pinout -> ULN2803A Buffer -> 3x A4988 Breakout Boards
     pin_ena: int = 12
     pin_y1_step: int = 17
     pin_y1_dir: int = 27
@@ -73,6 +178,26 @@ class LAKMachineConfig:
 
     # Optional external DWG binary converter path (ODAFileConverter.exe or dxf2dwg)
     dwg_converter_path: str = ""
+
+    def get_chip_profile(self) -> Dict[str, Any]:
+        return LAK_CHIP_PROFILES.get(self.controller_chip, LAK_CHIP_PROFILES["raspberry_pi_3"])
+
+    def apply_chip_profile(self, chip_id: str) -> Dict[str, Any]:
+        if chip_id not in LAK_CHIP_PROFILES:
+            raise ValueError(f"Chip không hợp lệ: {chip_id}")
+        prof = LAK_CHIP_PROFILES[chip_id]
+        self.controller_chip = chip_id
+        self.camera_model = prof["camera_model"]
+        self.cam_w = int(prof["cam_w"])
+        self.cam_h = int(prof["cam_h"])
+        self.fov_x_mm = float(prof["fov_x_mm"])
+        self.fov_y_mm = float(prof["fov_y_mm"])
+        self.mm_per_pixel_x = float(prof["mm_per_pixel_x"])
+        self.mm_per_pixel_y = float(prof["mm_per_pixel_y"])
+        for pk, pv in prof["pins"].items():
+            if hasattr(self, pk):
+                setattr(self, pk, int(pv))
+        return prof
 
     def save(self, path: str = LAK_SETTINGS_PATH) -> None:
         with open(path, "w", encoding="utf-8") as f:

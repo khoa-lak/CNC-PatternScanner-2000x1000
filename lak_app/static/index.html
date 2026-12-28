@@ -39,10 +39,24 @@
     </div>
 
     <div class="lak-top-actions">
+      <div class="lak-pill-group">
+        <span class="lak-lbl">CHIP</span>
+        <select id="selTopChip" class="lak-select-xs" onchange="lakSelectChip(this.value)" title="Chọn bo mạch điều khiển đầu quét (Pi 3 hoặc Rockchip Luckfox RV1106)">
+          <option value="raspberry_pi_3">Raspberry Pi 3 (BCM2837)</option>
+          <option value="luckfox_rv1106">Rockchip Luckfox RV1106</option>
+          <option value="raspberry_pi_4">Raspberry Pi 4B (BCM2711)</option>
+        </select>
+      </div>
+      <div class="lak-pill-group">
+        <span class="lak-lbl">VIEW</span>
+        <button id="btnPaneLeft" class="lak-btn btn-xs active-toggle" onclick="lakToggleWebPane('left')" title="Ẩn/Hiện cột Cổng Trục">◧ Gantry</button>
+        <button id="btnPaneFocus" class="lak-btn btn-xs btn-outline" onclick="lakToggleWebPane('focus')" title="Thu gọn 2 cột bên để mở rộng tối đa bàn quét">⛶ Mở Rộng Bàn</button>
+        <button id="btnPaneRight" class="lak-btn btn-xs active-toggle" onclick="lakToggleWebPane('right')" title="Ẩn/Hiện cột Quét & Xuất CAD">◨ Quét Rập</button>
+      </div>
       <button id="btnToggleLed" class="lak-btn btn-outline" title="Bật/Tắt Relay Vòng Đèn LED Đồng Trục Ø66mm (GPIO18)">
-        💡 LED Ø66: <strong id="txtLedState">TẮT</strong>
+        💡 LED: <strong id="txtLedState">TẮT</strong>
       </button>
-      <button id="btnToggleMotors" class="lak-btn btn-outline" title="Khóa / Nhả giữ tải 3 động cơ Step 42 (ENA GPIO12)">
+      <button id="btnToggleMotors" class="lak-btn btn-outline" style="display:none;">
         🔒 Step42: <strong id="txtMotorState">KHÓA</strong>
       </button>
       <button id="btnOpenSettings" class="lak-btn btn-outline" title="Cài đặt thông số máy LAK & đường dẫn bộ chuyển DWG">
@@ -57,10 +71,10 @@
     </div>
   </header>
 
-  <!-- ======================== 3-COLUMN WORKBENCH ======================== -->
-  <main class="lak-workbench">
+  <!-- ======================== RESIZABLE 3-COLUMN WORKBENCH ======================== -->
+  <main class="lak-workbench" id="lakWorkbench">
     <!-- ==================== LEFT: FULL GANTRY CONTROLLER ==================== -->
-    <section class="lak-col lak-col-left">
+    <section class="lak-col lak-col-left" id="colLeftPane">
       <!-- 1. Digital Readout (DRO) -->
       <div class="lak-card">
         <div class="lak-card-hdr">
@@ -154,11 +168,12 @@
         </div>
       </div>
 
-      <!-- 3. Go-To, Parking Waypoints & MDI Console -->
-      <div class="lak-card flex-grow-card">
-        <div class="lak-card-hdr">
-          <span>⌨ DI CHUYỂN TỌA ĐỘ & MDI G-CODE</span>
-        </div>
+      <!-- 3. Collapsible Advanced Go-To, Parking Waypoints & MDI Console -->
+      <details class="lak-card lak-details-card">
+        <summary class="lak-card-hdr" style="cursor:pointer; margin-bottom:0;">
+          <span>▸ Nâng cao (Đi tới X,Y • MDI G-Code • Nhật ký)</span>
+        </summary>
+        <div class="mt-6">
         <div class="lak-goto-row">
           <input type="number" id="inpGotoX" placeholder="X (mm)" value="250" step="5" />
           <input type="number" id="inpGotoY" placeholder="Y (mm)" value="600" step="5" />
@@ -181,11 +196,14 @@
           </div>
           <div id="boxConsoleLog" class="lak-console-log"></div>
         </div>
-      </div>
+        </div>
+      </details>
     </section>
 
+    <div class="lak-splitter" id="splitterLeft" title="Kéo để thay đổi độ rộng cột Cổng Trục"></div>
+
     <!-- ==================== CENTER: REALTIME 2000x1000 BED CANVAS ==================== -->
-    <section class="lak-col lak-col-center">
+    <section class="lak-col lak-col-center" id="colCenterPane">
       <div class="lak-canvas-toolbar">
         <div class="toolbar-left">
           <span class="canvas-title">🗺 BÀN QUÉT LAK 2000 × 1000 mm (REALTIME 1:1)</span>
@@ -211,8 +229,10 @@
       </div>
     </section>
 
+    <div class="lak-splitter" id="splitterRight" title="Kéo để thay đổi độ rộng cột Quét & Xuất CAD"></div>
+
     <!-- ==================== RIGHT: ENVELOPE SETUP -> LIVE CAM -> CHECK OK & EXPORT ==================== -->
-    <section class="lak-col lak-col-right">
+    <section class="lak-col lak-col-right" id="colRightPane">
       <!-- STEP 1: Setup Nhập Khổ Rập & Dự Đoán Khung Bao -->
       <div class="lak-card">
         <div class="lak-card-hdr">
@@ -403,6 +423,15 @@
         <button class="lak-btn btn-xs btn-outline" onclick="lakCloseSettings()">✕ Đóng</button>
       </div>
       <div class="lak-modal-body">
+        <div class="form-field" style="margin-bottom:10px;">
+          <label>🖥 Bo Mạch & Chip Điều Khiển Đầu Quét</label>
+          <select id="cfgControllerChip" onchange="lakPreviewChipModal(this.value)">
+            <option value="raspberry_pi_3">Raspberry Pi 3 (BCM2837 • Cam 5MP OV5647)</option>
+            <option value="luckfox_rv1106">Rockchip Luckfox RV1106 (Pico Pro/Max • Cam 3MP SC3336 ISP)</option>
+            <option value="raspberry_pi_4">Raspberry Pi 4B (BCM2711 • Cam 5MP OV5647)</option>
+          </select>
+          <small id="txtChipPinoutHint" class="lak-hint"></small>
+        </div>
         <div class="lak-form-grid">
           <div class="form-field">
             <label>Hành trình tối đa X (mm)</label>

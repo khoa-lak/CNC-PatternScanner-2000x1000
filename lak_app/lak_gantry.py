@@ -8,18 +8,70 @@ Supports:
     Feedrate Override (25..200%), Soft/Hard Limits, Dry-Run Envelope Trace, MDI G-Code Console, Feed Hold, Resume & E-Stop!
 """
 
+import os
+import sys
 import time
 import math
 import threading
 from typing import Tuple, Dict, Any, List, Optional, Callable
 
-from .lak_config import LAKMachineConfig
+from .lak_config import LAKMachineConfig, LAK_CHIP_PROFILES
 
 try:
     import RPi.GPIO as GPIO
     HAS_RPI_GPIO = True
 except ImportError:
     HAS_RPI_GPIO = False
+
+
+class _LinuxSysfsGpioBackend:
+    """Lightweight Linux sysfs GPIO driver (`/sys/class/gpio`) for Rockchip Luckfox RV1106 Buildroot/Ubuntu."""
+    LOW = 0
+    HIGH = 1
+    OUT = "out"
+    IN = "in"
+    BCM = "sysfs"
+    PUD_UP = "up"
+
+    @staticmethod
+    def is_available() -> bool:
+        return sys.platform.startswith("linux") and os.path.isdir("/sys/class/gpio")
+
+    def setmode(self, _mode: Any) -> None:
+        pass
+
+    def setwarnings(self, _flag: bool) -> None:
+        pass
+
+    def setup(self, pin: int, direction: str, initial: int = 0, pull_up_down: Any = None) -> None:
+        pdir = f"/sys/class/gpio/gpio{pin}"
+        if not os.path.exists(pdir):
+            try:
+                with open("/sys/class/gpio/export", "w", encoding="utf-8") as f:
+                    f.write(str(pin))
+            except OSError:
+                return
+        try:
+            with open(f"{pdir}/direction", "w", encoding="utf-8") as f:
+                f.write("out" if direction == self.OUT else "in")
+            if direction == self.OUT:
+                self.output(pin, initial)
+        except OSError:
+            pass
+
+    def output(self, pin: int, val: int) -> None:
+        try:
+            with open(f"/sys/class/gpio/gpio{pin}/value", "w", encoding="utf-8") as f:
+                f.write("1" if val else "0")
+        except OSError:
+            pass
+
+    def input(self, pin: int) -> int:
+        try:
+            with open(f"/sys/class/gpio/gpio{pin}/value", "r", encoding="utf-8") as f:
+                return 1 if f.read().strip() == "1" else 0
+        except OSError:
+            return 0
 
 
 class LAKGantryController:
@@ -30,7 +82,9 @@ class LAKGantryController:
         on_telemetry: Optional[Callable[[Dict[str, Any]], None]] = None,
     ):
         self.cfg = cfg
-        self.simulate = (not HAS_RPI_GPIO) if simulate is None else bool(simulate or not HAS_RPI_GPIO)
+        self._sysfs_gpio = _LinuxSysfsGpioBackend()
+        self._gpio = self._select_gpio_backend(cfg.controller_chip)
+        self.simulate = (self._gpio is None) if simulate is None else bool(simulate or (self._gpio is None))
         self.on_telemetry = on_telemetry
         self._lock = threading.RLock()
 
@@ -71,24 +125,50 @@ class LAKGantryController:
 
         if not self.simulate:
             self._init_hardware_gpio()
+        prof = self.cfg.get_chip_profile()
         self.log(
-            f"Khởi động bộ điều khiển LAK Gantry ({'CHẾ ĐỘ MÔ PHỎNG DIGITAL TWIN' if self.simulate else 'PHẦN CỨNG RASPBERRY PI GPIO'})."
+            f"Khởi động LAK Gantry [{prof['display_name']} • {prof['camera_model']}] "
+            f"({'MÔ PHỎNG DIGITAL TWIN' if self.simulate else 'PHẦN CỨNG GPIO THỰC'})."
         )
 
+    def _select_gpio_backend(self, chip_id: str) -> Any:
+        if chip_id == "luckfox_rv1106":
+            return self._sysfs_gpio if self._sysfs_gpio.is_available() else None
+        return GPIO if HAS_RPI_GPIO else None
+
+    def switch_controller_chip(self, chip_id: str) -> Dict[str, Any]:
+        """Switches active controller SoC (`raspberry_pi_3` | `luckfox_rv1106` | `raspberry_pi_4`) when IDLE."""
+        with self._lock:
+            if self.is_busy():
+                raise RuntimeError("Không thể đổi chip điều khiển khi cổng trục đang chạy! Vui lòng dừng máy trước.")
+            prof = self.cfg.apply_chip_profile(chip_id)
+            self.cfg.save()
+            self._gpio = self._select_gpio_backend(chip_id)
+            self.simulate = self._gpio is None
+            if not self.simulate:
+                self._init_hardware_gpio()
+        self.log(
+            f"Đã chuyển bo điều khiển sang [{prof['display_name']}] — {prof['board_model']} | {prof['pinout_summary']}"
+        )
+        return prof
+
     def _init_hardware_gpio(self) -> None:
-        GPIO.setmode(GPIO.BCM)
-        GPIO.setwarnings(False)
+        g = self._gpio
+        if g is None:
+            return
+        g.setmode(g.BCM)
+        g.setwarnings(False)
         for p in (
             self.cfg.pin_ena, self.cfg.pin_y1_step, self.cfg.pin_y1_dir,
             self.cfg.pin_y2_step, self.cfg.pin_y2_dir, self.cfg.pin_x_step, self.cfg.pin_x_dir,
             self.cfg.pin_led_relay,
         ):
-            GPIO.setup(p, GPIO.OUT, initial=GPIO.LOW)
+            g.setup(p, g.OUT, initial=g.LOW)
         for s in (
             self.cfg.pin_kw11_y1_home, self.cfg.pin_kw11_y2_home, self.cfg.pin_kw11_y_max,
             self.cfg.pin_kw11_x_home, self.cfg.pin_kw11_x_max,
         ):
-            GPIO.setup(s, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+            g.setup(s, g.IN, pull_up_down=g.PUD_UP)
         self.set_motors_enabled(True)
         self.set_ring_led(False)
 
@@ -132,25 +212,31 @@ class LAKGantryController:
         }
 
     def _hw_switch_triggered(self, pin: int, debounce: bool = True) -> bool:
-        if self.simulate:
+        if self.simulate or self._gpio is None:
             return False
-        first = GPIO.input(pin) == self.cfg.kw11_trigger_level
+        g = self._gpio
+        first = g.input(pin) == self.cfg.kw11_trigger_level
         if not first or not debounce:
             return first
         for _ in range(self.cfg.kw11_debounce_samples - 1):
             time.sleep(self.cfg.kw11_debounce_us * 1e-6)
-            if GPIO.input(pin) != self.cfg.kw11_trigger_level:
+            if g.input(pin) != self.cfg.kw11_trigger_level:
                 return False
         return True
 
     def get_status(self) -> Dict[str, Any]:
         mx, my = self.mpos_mm
         wx, wy = self.wpos_mm
+        prof = self.cfg.get_chip_profile()
         with self._lock:
             return {
                 "state": self.state,
                 "alarm_reason": self.alarm_reason,
                 "simulate": self.simulate,
+                "controller_chip": self.cfg.controller_chip,
+                "chip_display_name": prof["display_name"],
+                "camera_model": prof["camera_model"],
+                "pinout_summary": prof["pinout_summary"],
                 "is_homed": self.is_homed,
                 "y_squared_offset_mm": round(self.y_squared_offset_mm, 3),
                 "mpos": {"x": round(mx, 2), "y": round(my, 2)},
@@ -180,19 +266,21 @@ class LAKGantryController:
     def set_motors_enabled(self, enabled: bool) -> None:
         with self._lock:
             self.motors_enabled = bool(enabled)
-        if not self.simulate:
-            ena_on = GPIO.HIGH if self.cfg.uln_inverts_enable else GPIO.LOW
-            ena_off = GPIO.LOW if self.cfg.uln_inverts_enable else GPIO.HIGH
-            GPIO.output(self.cfg.pin_ena, ena_on if enabled else ena_off)
+        if not self.simulate and self._gpio is not None:
+            g = self._gpio
+            ena_on = g.HIGH if self.cfg.uln_inverts_enable else g.LOW
+            ena_off = g.LOW if self.cfg.uln_inverts_enable else g.HIGH
+            g.output(self.cfg.pin_ena, ena_on if enabled else ena_off)
         self.log(f"Động cơ Step 42 (Y1, Y2, X): {'ĐÃ KHÓA GIỮ TẢI (ENABLED)' if enabled else 'ĐÃ NHẢ TỰ DO (UNLOCKED)'}")
 
     def set_ring_led(self, enabled: bool) -> None:
         with self._lock:
             self.ring_led_on = bool(enabled)
-        if not self.simulate:
-            on_lvl = GPIO.HIGH if self.cfg.led_relay_active_high else GPIO.LOW
-            off_lvl = GPIO.LOW if self.cfg.led_relay_active_high else GPIO.HIGH
-            GPIO.output(self.cfg.pin_led_relay, on_lvl if enabled else off_lvl)
+        if not self.simulate and self._gpio is not None:
+            g = self._gpio
+            on_lvl = g.HIGH if self.cfg.led_relay_active_high else g.LOW
+            off_lvl = g.LOW if self.cfg.led_relay_active_high else g.HIGH
+            g.output(self.cfg.pin_led_relay, on_lvl if enabled else off_lvl)
         self.log(f"Relay Đèn Vòng LED Đồng Trục Ø66mm (GPIO{self.cfg.pin_led_relay}): {'BẬT SÁNG' if enabled else 'TẮT'}")
 
     def set_feed_override(self, pct: float) -> None:
@@ -339,16 +427,19 @@ class LAKGantryController:
                 time.sleep(max(0.004, step_d / eff_spd))
             return True
 
-        # Real Raspberry Pi GPIO Bresenham pulse generator through ULN2803A -> 3x A4988
+        # Real Embedded GPIO (Raspberry Pi 3 BCM / Rockchip Luckfox RV1106 sysfs) Bresenham pulse generator -> ULN2803A -> 3x A4988
+        g = self._gpio
+        if g is None:
+            return False
         nx = int(round(target_x_mm * self.cfg.steps_per_mm_x)) - self.x_steps
         ny = int(round(target_y_mm * self.cfg.steps_per_mm_y)) - self.y_steps
         total = max(abs(nx), abs(ny))
         if total == 0:
             return True
 
-        GPIO.output(self.cfg.pin_x_dir, GPIO.HIGH if nx >= 0 else GPIO.LOW)
-        GPIO.output(self.cfg.pin_y1_dir, GPIO.HIGH if ny >= 0 else GPIO.LOW)
-        GPIO.output(self.cfg.pin_y2_dir, GPIO.HIGH if ny >= 0 else GPIO.LOW)
+        g.output(self.cfg.pin_x_dir, g.HIGH if nx >= 0 else g.LOW)
+        g.output(self.cfg.pin_y1_dir, g.HIGH if ny >= 0 else g.LOW)
+        g.output(self.cfg.pin_y2_dir, g.HIGH if ny >= 0 else g.LOW)
 
         ov = (self.feed_override_pct / 100.0) if apply_override else 1.0
         eff_spd = max(2.0, min(self.cfg.max_feed_mm_s, speed_mm_s * ov))
@@ -383,20 +474,20 @@ class LAKGantryController:
             do_y = acc_y >= total
             if do_x:
                 acc_x -= total
-                GPIO.output(self.cfg.pin_x_step, GPIO.HIGH)
+                g.output(self.cfg.pin_x_step, g.HIGH)
                 self.x_steps += sx_sign
             if do_y:
                 acc_y -= total
-                GPIO.output(self.cfg.pin_y1_step, GPIO.HIGH)
-                GPIO.output(self.cfg.pin_y2_step, GPIO.HIGH)
+                g.output(self.cfg.pin_y1_step, g.HIGH)
+                g.output(self.cfg.pin_y2_step, g.HIGH)
                 self.y_steps += sy_sign
 
             time.sleep(0.000005)
             if do_x:
-                GPIO.output(self.cfg.pin_x_step, GPIO.LOW)
+                g.output(self.cfg.pin_x_step, g.LOW)
             if do_y:
-                GPIO.output(self.cfg.pin_y1_step, GPIO.LOW)
-                GPIO.output(self.cfg.pin_y2_step, GPIO.LOW)
+                g.output(self.cfg.pin_y1_step, g.LOW)
+                g.output(self.cfg.pin_y2_step, g.LOW)
             time.sleep(max(0.0, dt - 0.000005))
 
             now = time.perf_counter()

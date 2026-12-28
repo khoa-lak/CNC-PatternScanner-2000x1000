@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from .lak_config import LAKMachineConfig, LAK_APP_DIR, LAK_EXPORT_DIR
+from .lak_config import LAKMachineConfig, LAK_CHIP_PROFILES, LAK_APP_DIR, LAK_EXPORT_DIR
 from .lak_gantry import LAKGantryController
 from .lak_scanner import LAKRealtimeScannerEngine
 from .lak_cad_exporter import LAKCadExporter
@@ -87,6 +87,10 @@ class LAKApproveRequest(BaseModel):
     approved: bool
 
 
+class LAKChipSelectRequest(BaseModel):
+    controller_chip: str
+
+
 class LAKExportRequest(BaseModel):
     format: str = "dxf"  # 'dxf' or 'dwg'
     normalize_origin: bool = True
@@ -120,6 +124,8 @@ class LAKStudioHub:
             "camera": self.scanner.get_camera_viewport_snapshot(),
             "scan": self.scanner.get_scan_snapshot(),
             "dwg_backends": self.exporter.detect_dwg_backends(),
+            "chip_profiles": LAK_CHIP_PROFILES,
+            "active_chip": self.cfg.get_chip_profile(),
             "config": asdict(self.cfg),
         }
 
@@ -406,9 +412,23 @@ async def download_exported_file(filename: str):
     return FileResponse(fpath, media_type=media, filename=safe_name)
 
 
+@app.post("/api/lak/chip")
+async def select_controller_chip(req: LAKChipSelectRequest):
+    try:
+        prof = hub.gantry.switch_controller_chip(req.controller_chip)
+        hub._dirty_flag = True
+        return {"ok": True, "active_chip": prof, "config": asdict(hub.cfg)}
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
 @app.post("/api/lak/config")
 async def update_machine_config(data: Dict[str, Any]):
+    if "controller_chip" in data and data["controller_chip"] != hub.cfg.controller_chip:
+        hub.gantry.switch_controller_chip(str(data["controller_chip"]))
     for k, v in data.items():
+        if k == "controller_chip":
+            continue
         if hasattr(hub.cfg, k):
             ft = type(getattr(hub.cfg, k))
             if ft is bool:

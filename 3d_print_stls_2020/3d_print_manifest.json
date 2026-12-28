@@ -45,15 +45,15 @@
     "file": "03B_Y_Drag_Chain_Moving_Bracket_2020_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
-    "num_faces": 37,
-    "bed_contact_area_mm2": 832.2,
+    "num_faces": 27,
+    "bed_contact_area_mm2": 889.6,
     "size_mm": [
       65.0,
       22.1,
       18.0
     ],
-    "volume_cm3": 14.22,
-    "description": "In 1 cái - Part rời gá đầu động máng xích Y (kẹp 2 ốc M5 chống xoay)"
+    "volume_cm3": 14.5,
+    "description": "In 1 cái - Part rời gá đầu động máng xích Y (kẹp 2 ốc M5 + lỗ taro M3 đáy phẳng)"
   },
   {
     "file": "04A_X_Wheel_Carriage_2020_Plate_x1.stl",
@@ -74,31 +74,31 @@
     "qty": 1,
     "is_valid_solid": true,
     "num_faces": 63,
-    "bed_contact_area_mm2": 605.6,
+    "bed_contact_area_mm2": 580.7,
     "size_mm": [
       49.0,
-      20.0,
+      18.6,
       37.5
     ],
-    "volume_cm3": 16.02,
+    "volume_cm3": 15.34,
     "description": "In 1 cái - Gá trung gian tinh chỉnh góc vuông góc 2 trục (Roll & Pitch ±5°)"
   },
   {
-    "file": "04B_Pi_Cam5MP_Enclosure_Pad_x1.stl",
+    "file": "04B_Pi3_Cam5MP_Enclosure_Pad_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
-    "num_faces": 172,
+    "num_faces": 171,
     "bed_contact_area_mm2": 8119.9,
     "size_mm": [
       108.0,
       115.5,
       52.0
     ],
-    "volume_cm3": 215.0,
-    "description": "In 1 cái - Hộp Pi 4B + Cam 5MP + Mini 5V + Relay (rãnh cung chỉnh Pitch)"
+    "volume_cm3": 214.99,
+    "description": "In 1 cái (Tùy chọn Pi 3) - Hộp Raspberry Pi 3B + Cam 5MP + Mini 5V + Relay"
   },
   {
-    "file": "04C_Pi_Cam_Cover_With_4010_Fan_Mount_x1.stl",
+    "file": "04C_Pi3_Cam_Cover_With_4010_Fan_Mount_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
     "num_faces": 98,
@@ -109,35 +109,63 @@
       13.5
     ],
     "volume_cm3": 75.91,
-    "description": "In 1 cái - Nắp Cover Quạt 4010 + Hốc thước thủy tròn Ø15mm căn góc 90°"
+    "description": "In 1 cái (Tùy chọn Pi 3) - Nắp Cover Quạt 4010 + Hốc thước thủy tròn Ø15mm"
+  },
+  {
+    "file": "04E_Luckfox_RV1106_Enclosure_Pad_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 170,
+    "bed_contact_area_mm2": 6182.7,
+    "size_mm": [
+      100.0,
+      107.5,
+      47.0
+    ],
+    "volume_cm3": 175.76,
+    "description": "In 1 cái (Tùy chọn RV1106) - Hộp gọn Rockchip Luckfox RV1106 + Cam SC3336 + Mini 5V + Relay"
+  },
+  {
+    "file": "04F_Luckfox_RV1106_Cover_With_3010_Fan_Mount_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 82,
+    "bed_contact_area_mm2": 8038.5,
+    "size_mm": [
+      100.0,
+      90.0,
+      12.5
+    ],
+    "volume_cm3": 61.76,
+    "description": "In 1 cái (Tùy chọn RV1106) - Nắp Cover gọn Quạt 3010 + Hốc thước thủy Ø15mm"
   },
   {
     "file": "05_Step42_Motor_Mount_2020_SolidBlock_x3.stl",
     "qty": 3,
     "is_valid_solid": true,
-    "num_faces": 39,
-    "bed_contact_area_mm2": 4619.0,
+    "num_faces": 36,
+    "bed_contact_area_mm2": 3636.6,
     "size_mm": [
-      68.0,
-      80.0,
+      62.7,
+      71.2,
       34.0
     ],
-    "volume_cm3": 96.31,
-    "description": "In 3 cái - Gá Step 42 KHỐI ĐẶC hệ 2020 (ôm vuông góc 2 mặt nhôm 20x20)"
+    "volume_cm3": 74.15,
+    "description": "In 3 cái - Gá Step 42 KHỐI ĐẶC dời motor sát mép (0 thịt mỏng, ôm 2 mặt 20x20)"
   },
   {
     "file": "06_GT2_Idler_Roller_2020_SolidBlock_x3.stl",
     "qty": 3,
     "is_valid_solid": true,
-    "num_faces": 30,
+    "num_faces": 28,
     "bed_contact_area_mm2": 3176.0,
     "size_mm": [
       56.0,
       64.0,
       52.0
     ],
-    "volume_cm3": 128.9,
-    "description": "In 3 cái - Gá con lăn tì GT2 KHỐI ĐẶC hệ 2020 (ôm đủ 2 mặt 20x20, 4 ốc M5)"
+    "volume_cm3": 133.72,
+    "description": "In 3 cái - Gá con lăn GT2 KHỐI ĐẶC lỗ taro ren M5x0.8 trực tiếp (0 khấc đai ốc)"
   },
   {
     "file": "07_KW11_3Z2_Inline_Switch_Mount_2020_x5.stl",

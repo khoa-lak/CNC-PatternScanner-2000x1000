@@ -1,5 +1,7 @@
 {
   "machine_name": "LAK-2010 Full-2020 Optical CNC Digitizer",
+  "controller_chip": "raspberry_pi_3",
+  "camera_model": "OV5647 5MP CSI (2592×1944)",
   "pin_ena": 12,
   "pin_y1_step": 17,
   "pin_y1_dir": 27,

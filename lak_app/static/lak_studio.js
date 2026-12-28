@@ -27,11 +27,75 @@ let redrawPending = false;
 // ============================================================================
 window.addEventListener("DOMContentLoaded", () => {
   initControls();
+  initResizableSplitters();
   initBedCanvasInteractions();
   connectLakWebSocket();
   refreshExportsList();
   setTimeout(lakZoomFitBed, 180);
 });
+
+const webPaneState = { left: true, right: true };
+
+function lakToggleWebPane(which) {
+  const colL = document.getElementById("colLeftPane");
+  const spL = document.getElementById("splitterLeft");
+  const colR = document.getElementById("colRightPane");
+  const spR = document.getElementById("splitterRight");
+
+  if (which === "left") {
+    webPaneState.left = !webPaneState.left;
+  } else if (which === "right") {
+    webPaneState.right = !webPaneState.right;
+  } else if (which === "focus") {
+    const anyOpen = webPaneState.left || webPaneState.right;
+    webPaneState.left = !anyOpen;
+    webPaneState.right = !anyOpen;
+  }
+
+  colL.style.display = webPaneState.left ? "flex" : "none";
+  spL.style.display = webPaneState.left ? "flex" : "none";
+  colR.style.display = webPaneState.right ? "flex" : "none";
+  spR.style.display = webPaneState.right ? "flex" : "none";
+
+  document.getElementById("btnPaneLeft")?.classList.toggle("active-toggle", webPaneState.left);
+  document.getElementById("btnPaneRight")?.classList.toggle("active-toggle", webPaneState.right);
+  const focusOn = !webPaneState.left && !webPaneState.right;
+  const fBtn = document.getElementById("btnPaneFocus");
+  if (fBtn) {
+    fBtn.classList.toggle("active-toggle", focusOn);
+    fBtn.textContent = focusOn ? "⛶ Hiện 2 Cột" : "⛶ Mở Rộng Bàn";
+  }
+  setTimeout(() => {
+    resizeBedCanvas();
+    lakZoomFitBed();
+  }, 40);
+}
+
+function initResizableSplitters() {
+  const spL = document.getElementById("splitterLeft");
+  const spR = document.getElementById("splitterRight");
+  const colL = document.getElementById("colLeftPane");
+  const colR = document.getElementById("colRightPane");
+  let activeSide = null;
+
+  spL?.addEventListener("mousedown", (e) => { e.preventDefault(); activeSide = "left"; });
+  spR?.addEventListener("mousedown", (e) => { e.preventDefault(); activeSide = "right"; });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!activeSide) return;
+    if (activeSide === "left") {
+      const w = Math.max(220, Math.min(540, e.clientX - 6));
+      colL.style.width = `${w}px`;
+    } else if (activeSide === "right") {
+      const w = Math.max(250, Math.min(600, window.innerWidth - e.clientX - 6));
+      colR.style.width = `${w}px`;
+    }
+    resizeBedCanvas();
+    lakRequestRedraw();
+  });
+
+  window.addEventListener("mouseup", () => { activeSide = null; });
+}
 
 function initControls() {
   document.querySelectorAll(".step-pill").forEach((btn) => {
@@ -371,7 +435,13 @@ function renderUiFromState(st) {
   stBadge.textContent = g.state;
   stBadge.className = `lak-state-badge state-${g.state.toLowerCase()}`;
 
-  document.getElementById("badgeHwMode").textContent = g.simulate ? "DIGITAL TWIN SIM" : "RASPBERRY PI GPIO";
+  document.getElementById("badgeHwMode").textContent = g.simulate
+    ? `SIM (${g.chip_display_name || "Pi 3"})`
+    : `${g.chip_display_name || "GPIO"}`;
+  const selTop = document.getElementById("selTopChip");
+  if (selTop && g.controller_chip && document.activeElement !== selTop) {
+    selTop.value = g.controller_chip;
+  }
   document.getElementById("btnResetAlarm").style.display = g.state === "ALARM" ? "inline-flex" : "none";
 
   // Limit switches
@@ -1107,12 +1177,32 @@ function drawCoaxialCameraCanvas(cam) {
   }
 }
 
+async function lakSelectChip(chipId) {
+  const res = await lakApiPost("/api/lak/chip", { controller_chip: chipId });
+  if (res && res.active_chip) {
+    showToast(`🖥 Đã chuyển sang chip: ${res.active_chip.display_name} (${res.active_chip.camera_model})`);
+  }
+}
+
+function lakPreviewChipModal(chipId) {
+  const prof = lakState?.chip_profiles?.[chipId];
+  const el = document.getElementById("txtChipPinoutHint");
+  if (el && prof) {
+    el.textContent = `${prof.board_model} | ${prof.pinout_summary} | FreeCAD: ${prof.cad_group_name}`;
+  }
+}
+
 // ============================================================================
 // 7. SETTINGS MODAL
 // ============================================================================
 function lakOpenSettings() {
   if (lakState?.config) {
     const c = lakState.config;
+    const chipSel = document.getElementById("cfgControllerChip");
+    if (chipSel) {
+      chipSel.value = c.controller_chip || "raspberry_pi_3";
+      lakPreviewChipModal(chipSel.value);
+    }
     document.getElementById("cfgMaxX").value = c.max_travel_x_mm;
     document.getElementById("cfgMaxY").value = c.max_travel_y_mm;
     document.getElementById("cfgStepsX").value = c.steps_per_mm_x;
@@ -1137,6 +1227,7 @@ function lakCloseSettings() {
 
 async function lakSaveSettings() {
   const payload = {
+    controller_chip: document.getElementById("cfgControllerChip")?.value || "raspberry_pi_3",
     max_travel_x_mm: parseFloat(document.getElementById("cfgMaxX").value) || 850,
     max_travel_y_mm: parseFloat(document.getElementById("cfgMaxY").value) || 1850,
     steps_per_mm_x: parseFloat(document.getElementById("cfgStepsX").value) || 80,
