@@ -49,6 +49,8 @@ LAK_CHIP_PROFILES: Dict[str, Dict[str, Any]] = {
         "pinout_summary": (
             "BCM GPIO (40-Pin): ENA=12 | Y1(17,27) | Y2(22,23) | X(24,25) | LED=18 | KW11(5,6,13,19,26)"
         ),
+        "default_board_ip": "raspberrypi.local",
+        "default_camera_url": "http://raspberrypi.local:8090/snapshot.jpg",
         "cad_group_name": "HIDE_SHOW_01_HopDauQuet_Raspberry_Pi3",
     },
     "luckfox_rv1106": {
@@ -82,6 +84,8 @@ LAK_CHIP_PROFILES: Dict[str, Dict[str, Any]] = {
         "pinout_summary": (
             "RV1106 (26-Pin): ENA=GPIO1_C7(55) | Y1=C6/C5(54,53) | Y2=C4/D1(52,57) | X=D0/D2(56,58) | LED=D3(59) | KW11=GPIO2_A0..A4(64..68)"
         ),
+        "default_board_ip": "172.32.0.93",
+        "default_camera_url": "rtsp://172.32.0.93/live/0",
         "cad_group_name": "HIDE_SHOW_02_HopDauQuet_Luckfox_RV1106",
     },
     "raspberry_pi_4": {
@@ -115,6 +119,8 @@ LAK_CHIP_PROFILES: Dict[str, Dict[str, Any]] = {
         "pinout_summary": (
             "BCM GPIO (40-Pin): ENA=12 | Y1(17,27) | Y2(22,23) | X(24,25) | LED=18 | KW11(5,6,13,19,26)"
         ),
+        "default_board_ip": "raspberrypi.local",
+        "default_camera_url": "http://raspberrypi.local:8090/snapshot.jpg",
         "cad_group_name": "HIDE_SHOW_01_HopDauQuet_Raspberry_Pi3",
     },
 }
@@ -179,12 +185,36 @@ class LAKMachineConfig:
     # Optional external DWG binary converter path (ODAFileConverter.exe or dxf2dwg)
     dwg_converter_path: str = ""
 
+    # Embedded Board Connection (Local GPIO on board, Remote HTTP Agent over USB-RNDIS / LAN, or Digital-Twin Sim)
+    connection_mode: str = "auto"        # 'auto' | 'remote_board' | 'simulate'
+    board_ip: str = "172.32.0.93"        # 172.32.0.93 (Luckfox USB-C RNDIS) or raspberrypi.local / LAN IP
+    board_port: int = 8090
+
+    # Live Camera Viewer Settings (Toggleable ON / OFF directly in LAK Studio)
+    camera_source_mode: str = "auto"     # 'auto' | 'rtsp_or_http' | 'usb_uvc' | 'sim'
+    camera_url: str = ""                 # Blank = auto-derive from chip & board_ip (`rtsp://<ip>/live/0` on RV1106)
+    camera_usb_index: int = 0
+    camera_edge_overlay: bool = True
+    camera_reticle: bool = True
+    camera_flip_h: bool = False
+    camera_flip_v: bool = False
+
+    def get_effective_camera_url(self) -> str:
+        custom = self.camera_url.strip()
+        if custom:
+            return custom
+        host = (self.board_ip or "").strip() or self.get_chip_profile().get("default_board_ip", "172.32.0.93")
+        if self.controller_chip == "luckfox_rv1106":
+            return f"rtsp://{host}/live/0"
+        return f"http://{host}:{self.board_port}/snapshot.jpg"
+
     def get_chip_profile(self) -> Dict[str, Any]:
         return LAK_CHIP_PROFILES.get(self.controller_chip, LAK_CHIP_PROFILES["raspberry_pi_3"])
 
     def apply_chip_profile(self, chip_id: str) -> Dict[str, Any]:
         if chip_id not in LAK_CHIP_PROFILES:
             raise ValueError(f"Chip không hợp lệ: {chip_id}")
+        old_prof = self.get_chip_profile()
         prof = LAK_CHIP_PROFILES[chip_id]
         self.controller_chip = chip_id
         self.camera_model = prof["camera_model"]
@@ -197,6 +227,15 @@ class LAKMachineConfig:
         for pk, pv in prof["pins"].items():
             if hasattr(self, pk):
                 setattr(self, pk, int(pv))
+        known_defaults = {"172.32.0.93", "raspberrypi.local", "", old_prof.get("default_board_ip", "")}
+        if self.board_ip.strip() in known_defaults:
+            self.board_ip = prof.get("default_board_ip", "172.32.0.93")
+        known_cam_urls = {
+            "", "rtsp://172.32.0.93/live/0", "http://raspberrypi.local:8090/snapshot.jpg",
+            old_prof.get("default_camera_url", ""),
+        }
+        if self.camera_url.strip() in known_cam_urls:
+            self.camera_url = ""
         return prof
 
     def save(self, path: str = LAK_SETTINGS_PATH) -> None:

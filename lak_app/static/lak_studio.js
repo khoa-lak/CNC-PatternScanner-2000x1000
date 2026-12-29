@@ -174,6 +174,7 @@ function connectLakWebSocket() {
         lakState = msg;
         if (firstLoad) syncSetupInputsFromState(msg);
         renderUiFromState(msg);
+        if (msg.live_camera) syncWebLiveCamUi(msg.live_camera);
         lakRequestRedraw();
       }
     } catch (err) {
@@ -1174,6 +1175,53 @@ function drawCoaxialCameraCanvas(cam) {
     ctx.beginPath();
     ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
     ctx.stroke();
+  }
+}
+
+let webCamTimer = null;
+
+async function lakToggleWebLiveCam(forceVal) {
+  const cur = lakState?.live_camera?.enabled || false;
+  const next = typeof forceVal === "boolean" ? forceVal : !cur;
+  const res = await lakApiPost("/api/lak/camera/toggle", { enabled: next });
+  if (res && res.live_camera) {
+    syncWebLiveCamUi(res.live_camera);
+  }
+}
+
+async function lakApplyWebCamOptions() {
+  const payload = {
+    source_mode: document.getElementById("selWebCamSrc")?.value || "auto",
+    show_edge_overlay: !!document.getElementById("chkWebCamEdge")?.checked,
+    show_reticle: !!document.getElementById("chkWebCamRet")?.checked,
+  };
+  await lakApiPost("/api/lak/camera/options", payload);
+}
+
+function syncWebLiveCamUi(lc) {
+  if (!lc) return;
+  const on = !!lc.enabled;
+  const dock = document.getElementById("webLiveCamDock");
+  const stTxt = document.getElementById("txtLiveCamState");
+  const btn = document.getElementById("btnToggleLiveCam");
+  const badge = document.getElementById("txtWebCamBackend");
+  if (stTxt) stTxt.textContent = on ? "ĐANG MỞ" : "TẮT";
+  if (btn) btn.classList.toggle("active-toggle", on);
+  if (dock) dock.style.display = on ? "block" : "none";
+  if (badge) badge.textContent = `${lc.active_backend || "CAM"} • ${lc.fps || 0} FPS`;
+
+  if (on && !webCamTimer) {
+    webCamTimer = setInterval(() => {
+      const img = document.getElementById("imgWebLiveCam");
+      if (img && dock && dock.style.display !== "none") {
+        img.src = `/api/lak/camera/frame.jpg?t=${Date.now()}`;
+      }
+    }, 80);
+    setTimeout(resizeBedCanvas, 60);
+  } else if (!on && webCamTimer) {
+    clearInterval(webCamTimer);
+    webCamTimer = null;
+    setTimeout(resizeBedCanvas, 60);
   }
 }
 

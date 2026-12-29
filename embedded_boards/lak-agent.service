@@ -1,0 +1,14 @@
+[Unit]
+Description=LAK CNC Gantry & Optical Camera Agent (Raspberry Pi 3 / Luckfox Ubuntu)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /opt/lak/lak_board_agent.py --board raspberry_pi_3 --port 8090
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

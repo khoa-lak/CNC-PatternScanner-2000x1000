@@ -20,6 +20,13 @@ from .lak_config import LAKMachineConfig, LAK_CHIP_PROFILES, LAK_EXPORT_DIR
 from .lak_gantry import LAKGantryController
 from .lak_scanner import LAKRealtimeScannerEngine
 from .lak_cad_exporter import LAKCadExporter
+from .lak_camera import LAKLiveCameraManager
+
+try:
+    from PIL import Image, ImageTk
+    HAS_PIL_TK = True
+except ImportError:
+    HAS_PIL_TK = False
 
 if sys.platform == "win32":
     try:
@@ -146,6 +153,27 @@ class LAKDesktopStudioApp:
         self.gantry = LAKGantryController(self.cfg)
         self.scanner = LAKRealtimeScannerEngine(self.cfg, self.gantry)
         self.exporter = LAKCadExporter(self.cfg)
+        self.camera_mgr = LAKLiveCameraManager(self.cfg, self.gantry, self.scanner)
+
+        # Live Camera Dock UI State (ON/OFF Toggle + Fullscreen Cam Focus)
+        self.cam_fullscreen_only = False
+        self._live_cam_photo = None
+        self._thumb_cam_photo = None
+        self._cam_src_label_to_code = {
+            "Tự động theo Chip (auto)": "auto",
+            "Stream Bo RTSP/HTTP (rtsp_or_http)": "rtsp_or_http",
+            "USB Webcam / OTG #0 (usb_uvc)": "usb_uvc",
+            "Mô phỏng Quang học (sim)": "sim",
+        }
+        self._cam_src_code_to_label = {v: k for k, v in self._cam_src_label_to_code.items()}
+        self.var_cam_source = tk.StringVar(
+            value=self._cam_src_code_to_label.get(self.cfg.camera_source_mode, "Tự động theo Chip (auto)")
+        )
+        self.var_cam_url = tk.StringVar(value=self.cfg.get_effective_camera_url())
+        self.var_cam_edge = tk.BooleanVar(value=self.cfg.camera_edge_overlay)
+        self.var_cam_reticle = tk.BooleanVar(value=self.cfg.camera_reticle)
+        self.var_cam_fliph = tk.BooleanVar(value=self.cfg.camera_flip_h)
+        self.var_cam_flipv = tk.BooleanVar(value=self.cfg.camera_flip_v)
 
         # Chip Selector Mapping (`Raspberry Pi 3` vs `Rockchip Luckfox RV1106` vs `Raspberry Pi 4B`)
         self._chip_label_to_id: Dict[str, str] = {
@@ -328,6 +356,11 @@ class LAKDesktopStudioApp:
         self._make_btn(act, "⚙ Cài Đặt", self.open_settings_dialog, bg="#17253d", font_sz=8).pack(side="right", padx=3)
         self.btn_led = self._make_btn(act, "💡 LED: TẮT", self.on_toggle_led, bg="#17253d", font_sz=8)
         self.btn_led.pack(side="right", padx=3)
+        self.btn_live_cam = self._make_btn(
+            act, "📷 Xem Cam: TẮT", self.on_toggle_live_camera,
+            bg="#17253d", fg="#67e8f9", font_sz=9, padx=10, pady=4
+        )
+        self.btn_live_cam.pack(side="right", padx=4)
 
         # ---------------- DRAG-RESIZABLE 3-PANE WORKBENCH ----------------
         # Users can grab the vertical splitter bars (`sashwidth=7`) to stretch or shrink ANY pane freely!
@@ -547,10 +580,72 @@ class LAKDesktopStudioApp:
         self.txt_console.pack(fill="x", pady=(2, 0))
 
     # --------------------------------------------------------------------------
-    # CENTER PANEL: SPACIOUS 2D BED VIEW + ZOOM BUTTONS & MEASURE TOOL
+    # CENTER PANEL: VERTICAL SPLIT -> [TOGGLEABLE LIVE CAMERA] + [2D BED VIEW]
     # --------------------------------------------------------------------------
     def _build_center_bed_panel(self, parent: tk.Frame) -> None:
-        tb = tk.Frame(parent, bg="#131f33", padx=8, pady=5)
+        self.center_vpaned = tk.PanedWindow(
+            parent,
+            orient="vertical",
+            bg=C_SASH,
+            sashwidth=7,
+            sashrelief="raised",
+            opaqueresize=True,
+            bd=0,
+        )
+        self.center_vpaned.pack(fill="both", expand=True)
+
+        # ---- A. TOGGLEABLE LIVE CAMERA DOCK (Hidden when Xem Cam = OFF) ----
+        self.live_cam_dock = tk.Frame(self.center_vpaned, bg="#0b1320", highlightbackground=C_CYAN, highlightthickness=1)
+
+        cam_tb1 = tk.Frame(self.live_cam_dock, bg="#122138", padx=8, pady=4)
+        cam_tb1.pack(fill="x")
+        tk.Label(cam_tb1, text="📷 XEM CAMERA ĐẦU QUÉT", bg="#122138", fg="#67e8f9", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 6))
+        self.lbl_live_cam_badge = tk.Label(
+            cam_tb1, text="ĐANG KẾT NỐI...", bg="#064e3b", fg="#34d399",
+            font=("Consolas", 8, "bold"), padx=7, pady=1
+        )
+        self.lbl_live_cam_badge.pack(side="left", padx=(0, 6))
+
+        self._make_btn(cam_tb1, "✕ Tắt Cam", lambda: self.set_live_camera_view(False), bg="#7f1d1d", fg="#fca5a5", font_sz=8, padx=8, pady=2).pack(side="right", padx=(4, 0))
+        self.btn_cam_full = self._make_btn(cam_tb1, "⛶ Toàn Khung Cam", self.toggle_cam_fullscreen_only, bg="#1e3a8a", fg="#fff", font_sz=8, padx=8, pady=2)
+        self.btn_cam_full.pack(side="right", padx=3)
+        self._make_btn(cam_tb1, "📸 Chụp Ảnh", self.on_capture_cam_snapshot, bg=C_EMER_BTN, fg="#fff", font_sz=8, padx=8, pady=2).pack(side="right", padx=3)
+
+        cam_tb2 = tk.Frame(self.live_cam_dock, bg="#0e192b", padx=8, pady=3)
+        cam_tb2.pack(fill="x")
+        tk.Label(cam_tb2, text="Nguồn:", bg="#0e192b", fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(side="left")
+        cb_csrc = ttk.Combobox(
+            cam_tb2, textvariable=self.var_cam_source, state="readonly", width=25,
+            values=list(self._cam_src_label_to_code.keys())
+        )
+        cb_csrc.pack(side="left", padx=(3, 6))
+        cb_csrc.bind("<<ComboboxSelected>>", self.on_apply_cam_options)
+
+        tk.Label(cam_tb2, text="Stream/IP:", bg="#0e192b", fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(side="left")
+        e_curl = self._make_entry(cam_tb2, self.var_cam_url, width=26)
+        e_curl.pack(side="left", padx=3)
+        e_curl.bind("<Return>", self.on_apply_cam_options)
+        self._make_btn(cam_tb2, "↻ Kết Nối", self.on_reconnect_cam, bg=C_CYAN_BTN, fg="#fff", font_sz=8, padx=7, pady=1).pack(side="left", padx=(2, 8))
+
+        for txt_ck, var_ck in [
+            ("Viền Dò Biên", self.var_cam_edge),
+            ("Thước Tâm mm", self.var_cam_reticle),
+            ("Lật Ngang", self.var_cam_fliph),
+            ("Lật Dọc", self.var_cam_flipv),
+        ]:
+            tk.Checkbutton(
+                cam_tb2, text=txt_ck, variable=var_ck, command=self.on_apply_cam_options,
+                bg="#0e192b", fg=C_TXT_MUTED, selectcolor=C_BG_INPUT, activebackground="#0e192b", font=("Segoe UI", 8)
+            ).pack(side="left", padx=3)
+
+        self.live_cam_canvas = tk.Canvas(self.live_cam_dock, bg="#05080f", highlightthickness=0, height=270)
+        self.live_cam_canvas.pack(fill="both", expand=True)
+
+        # ---- B. 2D BED WORKSPACE PANEL ----
+        self.bed_panel_frame = tk.Frame(self.center_vpaned, bg=C_BG_PANEL)
+        self.center_vpaned.add(self.bed_panel_frame, minsize=200, stretch="always")
+
+        tb = tk.Frame(self.bed_panel_frame, bg="#131f33", padx=8, pady=5)
         tb.pack(fill="x")
 
         tk.Label(tb, text="🗺 BÀN QUÉT 2000×1000 mm", bg="#131f33", fg="#e2eeff", font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 8))
@@ -568,12 +663,12 @@ class LAKDesktopStudioApp:
                 selectcolor=C_BG_INPUT, activebackground="#131f33", font=("Segoe UI", 8)
             ).pack(side="right", padx=3)
 
-        self.bed_canvas = tk.Canvas(parent, bg="#070c14", highlightthickness=0, cursor="fleur")
+        self.bed_canvas = tk.Canvas(self.bed_panel_frame, bg="#070c14", highlightthickness=0, cursor="fleur")
         self.bed_canvas.pack(fill="both", expand=True)
 
         self.lbl_canvas_footer = tk.Label(
-            parent,
-            text="Kéo thanh chia dọc 2 bên để co giãn khung • Lăn chuột: Thu/Phóng • Kéo chuột: Di chuyển • Nhấp đúp: Chạy Gantry tới điểm chọn",
+            self.bed_panel_frame,
+            text="Bấm '📷 Xem Cam' trên thanh đầu trang để Bật/Tắt hình camera trực tiếp • Lăn chuột: Thu/Phóng • Nhấp đúp: Chạy Gantry tới điểm chọn",
             bg="#0b1322", fg="#8aa4c7", font=("Segoe UI", 8), anchor="w", padx=8, pady=3
         )
         self.lbl_canvas_footer.pack(fill="x", side="bottom")
@@ -694,11 +789,20 @@ class LAKDesktopStudioApp:
 
         cam_r = tk.Frame(self.cam_sec.body, bg=C_BG_CARD)
         cam_r.pack(fill="x")
-        self.cam_canvas = tk.Canvas(cam_r, width=148, height=102, bg="#070d16", highlightbackground="#274066", highlightthickness=1)
+        self.cam_canvas = tk.Canvas(
+            cam_r, width=148, height=102, bg="#070d16",
+            highlightbackground="#274066", highlightthickness=1, cursor="hand2"
+        )
         self.cam_canvas.pack(side="left", padx=(0, 7))
+        self.cam_canvas.bind("<Button-1>", lambda _e: self.on_toggle_live_camera())
         c_inf = tk.Frame(cam_r, bg=C_BG_CARD)
         c_inf.pack(side="left", fill="both", expand=True)
-        self.lbl_cam_info = tk.Label(c_inf, text="Cam\nCách mép: -- mm", bg=C_BG_CARD, fg=C_TXT_MUTED, font=("Consolas", 8), justify="left", anchor="w")
+        self.btn_side_cam_toggle = self._make_btn(
+            c_inf, "📷 Mở Xem Cam", self.on_toggle_live_camera,
+            bg=C_CYAN_BTN, fg="#fff", font_sz=8, padx=6, pady=2
+        )
+        self.btn_side_cam_toggle.pack(fill="x", pady=(0, 3))
+        self.lbl_cam_info = tk.Label(c_inf, text="Cam đang TẮT\nCách mép: -- mm", bg=C_BG_CARD, fg=C_TXT_MUTED, font=("Consolas", 8), justify="left", anchor="w")
         self.lbl_cam_info.pack(fill="x")
         tk.Label(c_inf, text="Làm trơn biên (RDP mm):", bg=C_BG_CARD, fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(anchor="w", pady=(4, 0))
         tk.Scale(
@@ -778,6 +882,102 @@ class LAKDesktopStudioApp:
         self.root.bind("<Left>", lambda e: self._on_key_jog(e, -1, 0))
         self.root.bind("<Right>", lambda e: self._on_key_jog(e, 1, 0))
         self.root.bind("<Escape>", lambda _e: self.gantry.stop_jog_or_motion())
+        self.root.protocol("WM_DELETE_WINDOW", self._on_close_window)
+
+    def _on_close_window(self) -> None:
+        try:
+            self.camera_mgr.set_enabled(False)
+        except Exception:
+            pass
+        self.root.destroy()
+
+    # --------------------------------------------------------------------------
+    # LIVE CAMERA ON / OFF & FULLSCREEN HANDLERS
+    # --------------------------------------------------------------------------
+    def on_toggle_live_camera(self) -> None:
+        self.set_live_camera_view(not self.camera_mgr.enabled)
+
+    def set_live_camera_view(self, turn_on: bool) -> None:
+        if turn_on:
+            self.var_cam_url.set(self.cfg.get_effective_camera_url())
+            self.camera_mgr.set_enabled(True)
+            panes = list(self.center_vpaned.panes())
+            if str(self.live_cam_dock) not in panes:
+                total_h = max(460, self.center_pane.winfo_height())
+                cam_h = max(250, int(total_h * 0.50))
+                if str(self.bed_panel_frame) in panes:
+                    self.center_vpaned.add(self.live_cam_dock, before=self.bed_panel_frame, minsize=180, height=cam_h, stretch="always")
+                else:
+                    self.center_vpaned.add(self.live_cam_dock, minsize=180, height=cam_h, stretch="always")
+            self.root.after(90, self.zoom_fit_bed)
+        else:
+            self.camera_mgr.set_enabled(False)
+            self.cam_fullscreen_only = False
+            panes = list(self.center_vpaned.panes())
+            if str(self.live_cam_dock) in panes:
+                self.center_vpaned.forget(self.live_cam_dock)
+            if str(self.bed_panel_frame) not in list(self.center_vpaned.panes()):
+                self.center_vpaned.add(self.bed_panel_frame, minsize=200, stretch="always")
+            self.btn_cam_full.configure(text="⛶ Toàn Khung Cam", bg="#1e3a8a")
+            self.root.after(90, self.zoom_fit_bed)
+        self._refresh_cam_toggle_buttons()
+
+    def toggle_cam_fullscreen_only(self) -> None:
+        if not self.camera_mgr.enabled:
+            self.set_live_camera_view(True)
+        self.cam_fullscreen_only = not self.cam_fullscreen_only
+        panes = list(self.center_vpaned.panes())
+        if self.cam_fullscreen_only:
+            if str(self.bed_panel_frame) in panes:
+                self.center_vpaned.forget(self.bed_panel_frame)
+            self.btn_cam_full.configure(text="🗺 Hiện Kèm Bàn Máy", bg=C_EMER_BTN)
+        else:
+            if str(self.bed_panel_frame) not in panes:
+                self.center_vpaned.add(self.bed_panel_frame, minsize=180, stretch="always")
+            self.btn_cam_full.configure(text="⛶ Toàn Khung Cam", bg="#1e3a8a")
+            self.root.after(90, self.zoom_fit_bed)
+
+    def _refresh_cam_toggle_buttons(self) -> None:
+        is_on = self.camera_mgr.enabled
+        self.btn_live_cam.configure(
+            text="📷 Xem Cam: ĐANG MỞ" if is_on else "📷 Xem Cam: TẮT",
+            bg=C_EMER_BTN if is_on else "#17253d",
+            fg="#ffffff" if is_on else "#67e8f9",
+        )
+        self.btn_side_cam_toggle.configure(
+            text="✕ Tắt Xem Cam" if is_on else "📷 Mở Xem Cam",
+            bg="#7f1d1d" if is_on else C_CYAN_BTN,
+            fg="#fca5a5" if is_on else "#ffffff",
+        )
+
+    def on_apply_cam_options(self, _ev=None) -> None:
+        src_code = self._cam_src_label_to_code.get(self.var_cam_source.get(), "auto")
+        raw_url = self.var_cam_url.get().strip()
+        default_auto = (
+            f"rtsp://{self.cfg.board_ip}/live/0"
+            if self.cfg.controller_chip == "luckfox_rv1106"
+            else f"http://{self.cfg.board_ip}:{self.cfg.board_port}/snapshot.jpg"
+        )
+        custom_url = "" if raw_url == default_auto else raw_url
+        self.camera_mgr.update_camera_options(
+            source_mode=src_code,
+            camera_url=custom_url,
+            show_edge_overlay=self.var_cam_edge.get(),
+            show_reticle=self.var_cam_reticle.get(),
+            flip_h=self.var_cam_fliph.get(),
+            flip_v=self.var_cam_flipv.get(),
+        )
+
+    def on_reconnect_cam(self) -> None:
+        self.on_apply_cam_options()
+        self.camera_mgr.reconnect()
+
+    def on_capture_cam_snapshot(self) -> None:
+        try:
+            saved = self.camera_mgr.save_snapshot_png()
+            messagebox.showinfo("Đã Chụp Ảnh Camera", f"Đã lưu ảnh kiểm tra camera tại:\n{saved}")
+        except Exception as exc:
+            messagebox.showwarning("Chụp Ảnh Camera", str(exc))
 
     def _on_key_jog(self, _ev, sx: int, sy: int) -> None:
         if not self.key_jog_var.get():
@@ -825,6 +1025,9 @@ class LAKDesktopStudioApp:
             prof = self.gantry.switch_controller_chip(chip_id)
             self.cam_sec._title = f"Khung nhìn {prof['camera_model']} & Làm trơn biên"
             self.cam_sec.btn_toggle.configure(text=self.cam_sec._fmt_title())
+            self.var_cam_url.set(self.cfg.get_effective_camera_url())
+            if self.camera_mgr.enabled:
+                self.camera_mgr.reconnect()
             self._push_setup_to_engine()
         except Exception as exc:
             self.var_chip.set(self._chip_id_to_label.get(self.cfg.controller_chip, "Raspberry Pi 3 (BCM2837)"))
@@ -1130,10 +1333,25 @@ class LAKDesktopStudioApp:
         self.prog_bar["value"] = sc["progress_pct"]
         self.lbl_scan_status.configure(text=f"{sc['progress_pct']:.1f}% — {sc['substage'] or 'Sẵn sàng quét'}")
         short_chip = "RV1106" if self.cfg.controller_chip == "luckfox_rv1106" else ("Pi 4B" if self.cfg.controller_chip == "raspberry_pi_4" else "Pi 3")
-        self.lbl_cam_info.configure(
-            text=f"{short_chip} ({cam['fov_mm'][0]:.0f}×{cam['fov_mm'][1]:.0f}mm)\n"
-                 f"Mép: {cam['nearest_edge_dist_mm']:.1f} mm ({'BẮT MÉP' if cam['edge_locked'] else 'Chờ'})"
-        )
+        cst = self.camera_mgr.get_status()
+        self._refresh_cam_toggle_buttons()
+        if cst["enabled"]:
+            ei = cst["edge_info"]
+            d_txt = f"{ei['nearest_dist_mm']:.1f}mm" if ei["nearest_dist_mm"] < 900 else "--"
+            self.lbl_cam_info.configure(
+                text=f"{short_chip} ({cst['fps']:.0f} FPS)\nMép: {d_txt} ({'BẮT MÉP' if ei['edge_locked'] else 'Đang dò'})",
+                fg="#34d399" if cst["is_real_hardware"] else "#67e8f9",
+            )
+            self.lbl_live_cam_badge.configure(
+                text=f"{cst['active_backend']}  •  {cst['fps']:.1f} FPS  •  Mép: {d_txt}",
+                bg="#064e3b" if cst["is_real_hardware"] else "#164e63",
+                fg="#34d399" if cst["is_real_hardware"] else "#67e8f9",
+            )
+        else:
+            self.lbl_cam_info.configure(
+                text=f"{short_chip} (Cam đang TẮT)\nMép lý thuyết: {cam['nearest_edge_dist_mm']:.1f} mm",
+                fg=C_TXT_MUTED,
+            )
 
         m = sc["metrics"]
         has_contour = bool(sc["raw_outer_pts"] and len(sc["raw_outer_pts"]) >= 3 and m)
@@ -1301,49 +1519,84 @@ class LAKDesktopStudioApp:
             c.create_text(14, 19, anchor="w", text=msg_m, fill="#fff", font=("Consolas", 8, "bold"))
 
     def _draw_camera_canvas(self) -> None:
+        # 1) Draw large Live Camera Dock when Xem Cam = ON
+        if self.camera_mgr.enabled and self.live_cam_canvas.winfo_ismapped():
+            lc = self.live_cam_canvas
+            cw = max(160, lc.winfo_width())
+            ch = max(120, lc.winfo_height())
+            frame = self.camera_mgr.get_latest_rgb_frame()
+            lc.delete("all")
+            if frame is not None and HAS_PIL_TK:
+                fh, fw = frame.shape[:2]
+                scale = min(cw / float(fw), ch / float(fh))
+                nw = max(64, int(fw * scale))
+                nh = max(48, int(fh * scale))
+                pil_img = Image.fromarray(frame).resize((nw, nh), Image.Resampling.BILINEAR)
+                self._live_cam_photo = ImageTk.PhotoImage(pil_img)
+                lc.create_image(cw // 2, ch // 2, image=self._live_cam_photo, anchor="center")
+            else:
+                lc.create_text(
+                    cw // 2, ch // 2,
+                    text="Đang khởi tạo luồng hình ảnh Camera...",
+                    fill="#67e8f9", font=("Segoe UI", 10, "bold")
+                )
+
+        # 2) Draw compact side thumbnail in Step 2 (mirrors live frame when ON, or Standby notice when OFF)
         cc = self.cam_canvas
         if not cc.winfo_ismapped():
             return
         cc.delete("all")
         W, H = 148, 102
+        if not self.camera_mgr.enabled:
+            cc.configure(bg="#070d16")
+            cc.create_rectangle(3, 3, W - 3, H - 3, outline="#1e3250", dash=(3, 3))
+            cc.create_text(
+                W // 2, H // 2,
+                text="📷 CAM ĐANG TẮT\n(Click để Mở Xem Cam)",
+                fill="#64748b", font=("Segoe UI", 8, "bold"), justify="center"
+            )
+            return
+
+        frame = self.camera_mgr.get_latest_rgb_frame()
+        if frame is not None and HAS_PIL_TK:
+            fh, fw = frame.shape[:2]
+            scale = min(W / float(fw), H / float(fh))
+            nw, nh = max(32, int(fw * scale)), max(24, int(fh * scale))
+            pil_t = Image.fromarray(frame).resize((nw, nh), Image.Resampling.BILINEAR)
+            self._thumb_cam_photo = ImageTk.PhotoImage(pil_t)
+            cc.configure(bg="#05080f")
+            cc.create_image(W // 2, H // 2, image=self._thumb_cam_photo, anchor="center")
+            return
+
         cam = self.scanner.get_camera_viewport_snapshot()
         sx = W / max(1.0, cam["fov_mm"][0])
         sy = H / max(1.0, cam["fov_mm"][1])
         cc.configure(bg="#122b26" if cam["ring_led_on"] else "#081212")
-
-        if len(cam["template_outer_local"]) >= 3:
-            po = []
-            for dx, dy in cam["template_outer_local"]:
-                po.extend([W * 0.5 + dx * sx, H * 0.5 - dy * sy])
-            is_plas = "plastic" in cam["material"]
-            fc = ("#d8eefc" if cam["ring_led_on"] else "#6b8294") if is_plas else ("#c98b4b" if cam["ring_led_on"] else "#6e4b28")
-            cc.create_polygon(*po, fill=fc, outline="#22c55e", width=2)
-            for hl in cam["template_holes_local"]:
-                if len(hl) >= 3:
-                    ph = []
-                    for dx, dy in hl:
-                        ph.extend([W * 0.5 + dx * sx, H * 0.5 - dy * sy])
-                    cc.create_polygon(*ph, fill="#122b26" if cam["ring_led_on"] else "#081212", outline="#22c55e", width=1.6)
-
         cc.create_line(W * 0.5 - 10, H * 0.5, W * 0.5 + 10, H * 0.5, fill="#f87171")
         cc.create_line(W * 0.5, H * 0.5 - 10, W * 0.5, H * 0.5 + 10, fill="#f87171")
-        if cam["edge_locked"]:
-            ex = W * 0.5 + cam["nearest_edge_offset_mm"][0] * sx
-            ey = H * 0.5 - cam["nearest_edge_offset_mm"][1] * sy
-            cc.create_oval(ex - 4, ey - 4, ex + 4, ey + 4, outline="#fde047", width=1.6)
 
     # ==========================================================================
     # 6. SETTINGS DIALOG
     # ==========================================================================
     def open_settings_dialog(self) -> None:
         dlg = tk.Toplevel(self.root)
-        dlg.title("⚙ Cài Đặt Chip Điều Khiển (Pi 3 / Luckfox RV1106), Cổng Trục & DWG")
+        dlg.title("⚙ Cài Đặt Chip (Pi 3 / Luckfox RV1106), Kết Nối Bo Thực, Camera & DWG")
         dlg.configure(bg=C_BG_CARD, padx=14, pady=12)
-        dlg.geometry("580x440")
+        dlg.geometry("610x560")
         dlg.transient(self.root)
         dlg.grab_set()
 
         v_chip = tk.StringVar(value=self._chip_id_to_label.get(self.cfg.controller_chip, "Raspberry Pi 3 (BCM2837)"))
+        conn_map = {
+            "Tự động (GPIO nội bộ / Mô phỏng)": "auto",
+            "Kết nối Bo Thực qua USB-RNDIS / LAN (remote_board)": "remote_board",
+            "Luôn chạy Mô Phỏng Digital Twin (simulate)": "simulate",
+        }
+        conn_rev = {v: k for k, v in conn_map.items()}
+        v_conn = tk.StringVar(value=conn_rev.get(self.cfg.connection_mode, "Tự động (GPIO nội bộ / Mô phỏng)"))
+        v_bip = tk.StringVar(value=self.cfg.board_ip)
+        v_bport = tk.StringVar(value=str(self.cfg.board_port))
+        v_curl = tk.StringVar(value=self.cfg.camera_url)
         v_mx = tk.StringVar(value=str(self.cfg.max_travel_x_mm))
         v_my = tk.StringVar(value=str(self.cfg.max_travel_y_mm))
         v_sx = tk.StringVar(value=str(self.cfg.steps_per_mm_x))
@@ -1354,28 +1607,61 @@ class LAKDesktopStudioApp:
 
         # Controller SoC & Pinout Summary Box
         chip_box = tk.Frame(dlg, bg="#09111e", padx=10, pady=8, highlightbackground="#203656", highlightthickness=1)
-        chip_box.pack(fill="x", pady=(0, 10))
+        chip_box.pack(fill="x", pady=(0, 8))
         cr = tk.Frame(chip_box, bg="#09111e")
         cr.pack(fill="x", pady=(0, 5))
         tk.Label(cr, text="🖥 Bo Mạch & Chip Xử Lý Đầu Quét:", bg="#09111e", fg="#67e8f9", font=("Segoe UI", 9, "bold")).pack(side="left")
         cb_dlg_chip = ttk.Combobox(cr, textvariable=v_chip, state="readonly", width=28, values=list(self._chip_label_to_id.keys()))
         cb_dlg_chip.pack(side="right")
 
-        lbl_chip_detail = tk.Label(chip_box, text="", bg="#09111e", fg="#cbd5e1", font=("Consolas", 8), justify="left", anchor="w", wraplength=530)
+        lbl_chip_detail = tk.Label(chip_box, text="", bg="#09111e", fg="#cbd5e1", font=("Consolas", 8), justify="left", anchor="w", wraplength=560)
         lbl_chip_detail.pack(fill="x")
 
         def _refresh_chip_preview(*_):
             cid = self._chip_label_to_id.get(v_chip.get(), "raspberry_pi_3")
             pf = LAK_CHIP_PROFILES[cid]
+            if v_bip.get().strip() in ("172.32.0.93", "raspberrypi.local", ""):
+                v_bip.set(pf.get("default_board_ip", "172.32.0.93"))
             lbl_chip_detail.configure(
                 text=f"• Bo mạch: {pf['board_model']}  |  Camera: {pf['camera_model']}\n"
-                     f"• SoC: {pf['soc_arch']}\n"
+                     f"• IP mặc định: {pf.get('default_board_ip')}  |  Stream Cam: {pf.get('default_camera_url')}\n"
                      f"• Sơ đồ chân: {pf['pinout_summary']}\n"
                      f"• Cụm 3D FreeCAD (Hide/Show): {pf['cad_group_name']}"
             )
 
         cb_dlg_chip.bind("<<ComboboxSelected>>", _refresh_chip_preview)
         _refresh_chip_preview()
+
+        # Remote Embedded Board Connection & Camera URL Box
+        net_box = tk.Frame(dlg, bg="#0c1626", padx=10, pady=7, highlightbackground="#203656", highlightthickness=1)
+        net_box.pack(fill="x", pady=(0, 8))
+        nr1 = tk.Frame(net_box, bg="#0c1626")
+        nr1.pack(fill="x", pady=2)
+        tk.Label(nr1, text="🔌 Chế độ điều khiển:", bg="#0c1626", fg="#93c5fd", font=("Segoe UI", 8, "bold")).pack(side="left")
+        ttk.Combobox(nr1, textvariable=v_conn, state="readonly", width=44, values=list(conn_map.keys())).pack(side="right")
+
+        nr2 = tk.Frame(net_box, bg="#0c1626")
+        nr2.pack(fill="x", pady=2)
+        tk.Label(nr2, text="IP Bo (Luckfox=172.32.0.93 / Pi3):", bg="#0c1626", fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(side="left")
+        self._make_entry(nr2, v_bip, width=18).pack(side="left", padx=4)
+        tk.Label(nr2, text="Port:", bg="#0c1626", fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(side="left")
+        self._make_entry(nr2, v_bport, width=6).pack(side="left", padx=3)
+
+        def _test_probe():
+            self.cfg.board_ip = v_bip.get().strip() or "172.32.0.93"
+            self.cfg.board_port = int(v_bport.get() or 8090)
+            res = self.gantry.probe_remote_board(quiet=False)
+            if res.get("ok"):
+                messagebox.showinfo("Kết Nối Bo Thành Công", f"Đã kết nối bo thực tại {res['url']}!\nTrạng thái: {res['remote']}")
+            else:
+                messagebox.showwarning("Chưa Thấy Phản Hồi Từ Bo", f"Không kết nối được tới {res['url']}:\n{res.get('error')}\n\n(Hãy chắc chắn đã cắm cáp USB-C/LAN và chạy lak_board_agent / lak_rv1106_daemon trên bo)")
+
+        self._make_btn(nr2, "🔌 Test Kết Nối Bo", _test_probe, bg=C_CYAN_BTN, fg="#fff", font_sz=8, padx=7, pady=2).pack(side="right")
+
+        nr3 = tk.Frame(net_box, bg="#0c1626")
+        nr3.pack(fill="x", pady=2)
+        tk.Label(nr3, text="URL Camera tùy chỉnh (để trống = tự động):", bg="#0c1626", fg=C_TXT_MUTED, font=("Segoe UI", 8)).pack(side="left")
+        self._make_entry(nr3, v_curl, width=32).pack(side="right")
 
         grid = tk.Frame(dlg, bg=C_BG_CARD)
         grid.pack(fill="x")
@@ -1399,10 +1685,19 @@ class LAKDesktopStudioApp:
 
         def _save():
             try:
+                self.cfg.connection_mode = conn_map.get(v_conn.get(), "auto")
+                self.cfg.board_ip = v_bip.get().strip() or "172.32.0.93"
+                self.cfg.board_port = int(v_bport.get() or 8090)
+                self.cfg.camera_url = v_curl.get().strip()
                 sel_cid = self._chip_label_to_id.get(v_chip.get(), "raspberry_pi_3")
                 if sel_cid != self.cfg.controller_chip:
                     self.var_chip.set(v_chip.get())
                     self.on_select_chip()
+                elif self.cfg.connection_mode == "remote_board":
+                    self.gantry.probe_remote_board(quiet=False)
+                elif self.cfg.connection_mode == "simulate":
+                    self.gantry.remote_connected = False
+                    self.gantry.simulate = True
                 self.cfg.max_travel_x_mm = float(v_mx.get())
                 self.cfg.max_travel_y_mm = float(v_my.get())
                 self.cfg.steps_per_mm_x = float(v_sx.get())
@@ -1411,6 +1706,9 @@ class LAKDesktopStudioApp:
                 self.cfg.skew_tan_xy = float(v_sk.get())
                 self.cfg.dwg_converter_path = v_dwg.get().strip()
                 self.cfg.save()
+                self.var_cam_url.set(self.cfg.get_effective_camera_url())
+                if self.camera_mgr.enabled:
+                    self.camera_mgr.reconnect()
                 dlg.destroy()
             except Exception as exc:
                 messagebox.showwarning("Lỗi thông số", str(exc))

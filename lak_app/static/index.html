@@ -53,6 +53,9 @@
         <button id="btnPaneFocus" class="lak-btn btn-xs btn-outline" onclick="lakToggleWebPane('focus')" title="Thu gọn 2 cột bên để mở rộng tối đa bàn quét">⛶ Mở Rộng Bàn</button>
         <button id="btnPaneRight" class="lak-btn btn-xs active-toggle" onclick="lakToggleWebPane('right')" title="Ẩn/Hiện cột Quét & Xuất CAD">◨ Quét Rập</button>
       </div>
+      <button id="btnToggleLiveCam" class="lak-btn btn-outline" onclick="lakToggleWebLiveCam()" title="Bật/Tắt xem hình ảnh trực tiếp từ Camera đầu quét">
+        📷 Xem Cam: <strong id="txtLiveCamState">TẮT</strong>
+      </button>
       <button id="btnToggleLed" class="lak-btn btn-outline" title="Bật/Tắt Relay Vòng Đèn LED Đồng Trục Ø66mm (GPIO18)">
         💡 LED: <strong id="txtLedState">TẮT</strong>
       </button>
@@ -204,6 +207,29 @@
 
     <!-- ==================== CENTER: REALTIME 2000x1000 BED CANVAS ==================== -->
     <section class="lak-col lak-col-center" id="colCenterPane">
+      <div id="webLiveCamDock" style="display:none; background:#0b1320; border-bottom:2px solid #22d3ee; padding:6px 8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:#67e8f9; font-size:12px;">📷 XEM TRỰC TIẾP CAMERA ĐẦU QUÉT</strong>
+            <span id="txtWebCamBackend" class="lak-mini-tag tag-ok">LIVE</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <select id="selWebCamSrc" class="lak-select-xs" onchange="lakApplyWebCamOptions()">
+              <option value="auto">Tự động theo Chip</option>
+              <option value="rtsp_or_http">Stream Bo (RTSP/HTTP)</option>
+              <option value="usb_uvc">USB Webcam #0</option>
+              <option value="sim">Mô Phỏng Quang Học</option>
+            </select>
+            <label class="lak-chk-inline"><input type="checkbox" id="chkWebCamEdge" checked onchange="lakApplyWebCamOptions()" /> Viền Dò Biên</label>
+            <label class="lak-chk-inline"><input type="checkbox" id="chkWebCamRet" checked onchange="lakApplyWebCamOptions()" /> Thước Tâm mm</label>
+            <button class="lak-btn btn-xs btn-estop" onclick="lakToggleWebLiveCam(false)">✕ Tắt Cam</button>
+          </div>
+        </div>
+        <div style="text-align:center; background:#05080f; border-radius:4px; overflow:hidden;">
+          <img id="imgWebLiveCam" alt="LAK Live Camera" style="max-height:300px; max-width:100%; object-fit:contain;" />
+        </div>
+      </div>
+
       <div class="lak-canvas-toolbar">
         <div class="toolbar-left">
           <span class="canvas-title">🗺 BÀN QUÉT LAK 2000 × 1000 mm (REALTIME 1:1)</span>

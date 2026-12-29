@@ -11,7 +11,7 @@ from typing import Dict, Any, Set, Optional
 from dataclasses import asdict
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -19,6 +19,7 @@ from .lak_config import LAKMachineConfig, LAK_CHIP_PROFILES, LAK_APP_DIR, LAK_EX
 from .lak_gantry import LAKGantryController
 from .lak_scanner import LAKRealtimeScannerEngine
 from .lak_cad_exporter import LAKCadExporter
+from .lak_camera import LAKLiveCameraManager
 
 STATIC_DIR = os.path.join(LAK_APP_DIR, "static")
 os.makedirs(STATIC_DIR, exist_ok=True)
@@ -91,6 +92,16 @@ class LAKChipSelectRequest(BaseModel):
     controller_chip: str
 
 
+class LAKCameraOptionsRequest(BaseModel):
+    source_mode: Optional[str] = None
+    camera_url: Optional[str] = None
+    usb_index: Optional[int] = None
+    show_edge_overlay: Optional[bool] = None
+    show_reticle: Optional[bool] = None
+    flip_h: Optional[bool] = None
+    flip_v: Optional[bool] = None
+
+
 class LAKExportRequest(BaseModel):
     format: str = "dxf"  # 'dxf' or 'dwg'
     normalize_origin: bool = True
@@ -112,6 +123,7 @@ class LAKStudioHub:
         self.gantry = LAKGantryController(self.cfg, on_telemetry=self._on_engine_update)
         self.scanner = LAKRealtimeScannerEngine(self.cfg, self.gantry, on_scan_event=self._on_engine_update)
         self.exporter = LAKCadExporter(self.cfg)
+        self.camera_mgr = LAKLiveCameraManager(self.cfg, self.gantry, self.scanner)
 
     def _on_engine_update(self, _payload: Dict[str, Any]) -> None:
         self._dirty_flag = True
@@ -122,6 +134,7 @@ class LAKStudioHub:
             "timestamp": round(time.time(), 3),
             "gantry": self.gantry.get_status(),
             "camera": self.scanner.get_camera_viewport_snapshot(),
+            "live_camera": self.camera_mgr.get_status(),
             "scan": self.scanner.get_scan_snapshot(),
             "dwg_backends": self.exporter.detect_dwg_backends(),
             "chip_profiles": LAK_CHIP_PROFILES,
@@ -416,10 +429,51 @@ async def download_exported_file(filename: str):
 async def select_controller_chip(req: LAKChipSelectRequest):
     try:
         prof = hub.gantry.switch_controller_chip(req.controller_chip)
+        if hub.camera_mgr.enabled:
+            hub.camera_mgr.reconnect()
         hub._dirty_flag = True
-        return {"ok": True, "active_chip": prof, "config": asdict(hub.cfg)}
+        return {"ok": True, "active_chip": prof, "config": asdict(hub.cfg), "live_camera": hub.camera_mgr.get_status()}
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/lak/camera/toggle")
+async def toggle_live_camera(req: LAKToggleRequest):
+    st = hub.camera_mgr.set_enabled(req.enabled)
+    hub._dirty_flag = True
+    return {"ok": True, "live_camera": st}
+
+
+@app.post("/api/lak/camera/options")
+async def update_live_camera_options(req: LAKCameraOptionsRequest):
+    st = hub.camera_mgr.update_camera_options(
+        source_mode=req.source_mode,
+        camera_url=req.camera_url,
+        usb_index=req.usb_index,
+        show_edge_overlay=req.show_edge_overlay,
+        show_reticle=req.show_reticle,
+        flip_h=req.flip_h,
+        flip_v=req.flip_v,
+    )
+    hub._dirty_flag = True
+    return {"ok": True, "live_camera": st}
+
+
+@app.get("/api/lak/camera/frame.jpg")
+async def get_live_camera_frame():
+    if not hub.camera_mgr.enabled:
+        raise HTTPException(status_code=400, detail="Live camera is OFF")
+    jpg = hub.camera_mgr.get_latest_jpeg_bytes(quality=80)
+    if not jpg:
+        raise HTTPException(status_code=503, detail="Frame warming up")
+    return Response(content=jpg, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/lak/board/probe")
+async def probe_remote_board():
+    res = hub.gantry.probe_remote_board(quiet=False)
+    hub._dirty_flag = True
+    return res
 
 
 @app.post("/api/lak/config")

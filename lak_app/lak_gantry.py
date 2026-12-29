@@ -10,9 +10,11 @@ Supports:
 
 import os
 import sys
+import json
 import time
 import math
 import threading
+import urllib.request
 from typing import Tuple, Dict, Any, List, Optional, Callable
 
 from .lak_config import LAKMachineConfig, LAK_CHIP_PROFILES
@@ -84,6 +86,7 @@ class LAKGantryController:
         self.cfg = cfg
         self._sysfs_gpio = _LinuxSysfsGpioBackend()
         self._gpio = self._select_gpio_backend(cfg.controller_chip)
+        self.remote_connected: bool = False
         self.simulate = (self._gpio is None) if simulate is None else bool(simulate or (self._gpio is None))
         self.on_telemetry = on_telemetry
         self._lock = threading.RLock()
@@ -123,13 +126,59 @@ class LAKGantryController:
             "x_max": False,
         }
 
-        if not self.simulate:
+        if self.cfg.connection_mode == "remote_board":
+            self.probe_remote_board(quiet=True)
+        elif not self.simulate:
             self._init_hardware_gpio()
         prof = self.cfg.get_chip_profile()
-        self.log(
-            f"Khởi động LAK Gantry [{prof['display_name']} • {prof['camera_model']}] "
-            f"({'MÔ PHỎNG DIGITAL TWIN' if self.simulate else 'PHẦN CỨNG GPIO THỰC'})."
+        mode_str = (
+            f"KẾT NỐI BO THỰC ({self.cfg.board_ip}:{self.cfg.board_port})"
+            if self.remote_connected
+            else ("MÔ PHỎNG DIGITAL TWIN" if self.simulate else "PHẦN CỨNG GPIO NỘI BỘ")
         )
+        self.log(f"Khởi động LAK Gantry [{prof['display_name']} • {prof['camera_model']}] ({mode_str}).")
+
+    def _remote_base_url(self) -> str:
+        host = (self.cfg.board_ip or "").strip() or self.cfg.get_chip_profile().get("default_board_ip", "172.32.0.93")
+        return f"http://{host}:{int(self.cfg.board_port)}"
+
+    def _remote_request(self, method: str, path: str, payload: Optional[Dict[str, Any]] = None, timeout: float = 0.8) -> Dict[str, Any]:
+        url = self._remote_base_url() + path
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        headers = {"Content-Type": "application/json"} if data is not None else {}
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def probe_remote_board(self, quiet: bool = False) -> Dict[str, Any]:
+        """Tests live HTTP connection to `lak_rv1106_daemon` / `lak_board_agent.py` on Luckfox RV1106 or Pi 3."""
+        try:
+            st = self._remote_request("GET", "/api/status", timeout=0.9)
+            if st.get("ok"):
+                with self._lock:
+                    self.remote_connected = True
+                    self.simulate = False
+                    if "mpos" in st:
+                        self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
+                        self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
+                    self.is_homed = bool(st.get("is_homed", self.is_homed))
+                    self.motors_enabled = bool(st.get("motors_enabled", True))
+                    self.ring_led_on = bool(st.get("ring_led_on", False))
+                if not quiet:
+                    self.log(f"[BOARD] Đã kết nối thành công tới bo thực tại {self._remote_base_url()} ({st.get('board_id')})!")
+                return {"ok": True, "remote": st, "url": self._remote_base_url()}
+        except Exception as exc:
+            with self._lock:
+                self.remote_connected = False
+                if self._gpio is None:
+                    self.simulate = True
+            if not quiet:
+                self.log(
+                    f"[BOARD] Chưa phản hồi từ {self._remote_base_url()} ({exc}) -> Tạm chạy chế độ Mô Phỏng.",
+                    level="WARN",
+                )
+            return {"ok": False, "error": str(exc), "url": self._remote_base_url()}
+        return {"ok": False, "error": "Invalid board response", "url": self._remote_base_url()}
 
     def _select_gpio_backend(self, chip_id: str) -> Any:
         if chip_id == "luckfox_rv1106":
@@ -144,9 +193,15 @@ class LAKGantryController:
             prof = self.cfg.apply_chip_profile(chip_id)
             self.cfg.save()
             self._gpio = self._select_gpio_backend(chip_id)
-            self.simulate = self._gpio is None
-            if not self.simulate:
-                self._init_hardware_gpio()
+            self.remote_connected = False
+            if self.cfg.connection_mode == "simulate":
+                self.simulate = True
+            elif self.cfg.connection_mode == "remote_board":
+                self.probe_remote_board(quiet=True)
+            else:
+                self.simulate = self._gpio is None
+                if not self.simulate:
+                    self._init_hardware_gpio()
         self.log(
             f"Đã chuyển bo điều khiển sang [{prof['display_name']}] — {prof['board_model']} | {prof['pinout_summary']}"
         )
@@ -194,6 +249,8 @@ class LAKGantryController:
         return (mx - self.wcs_offset_x_mm, my - self.wcs_offset_y_mm)
 
     def read_limit_switches(self) -> Dict[str, bool]:
+        if self.remote_connected:
+            return dict(self._sim_switches)
         if self.simulate:
             mx, my = self.mpos_mm
             return {
@@ -233,6 +290,9 @@ class LAKGantryController:
                 "state": self.state,
                 "alarm_reason": self.alarm_reason,
                 "simulate": self.simulate,
+                "remote_connected": self.remote_connected,
+                "connection_mode": self.cfg.connection_mode,
+                "board_endpoint": f"{self.cfg.board_ip}:{self.cfg.board_port}",
                 "controller_chip": self.cfg.controller_chip,
                 "chip_display_name": prof["display_name"],
                 "camera_model": prof["camera_model"],
@@ -266,7 +326,12 @@ class LAKGantryController:
     def set_motors_enabled(self, enabled: bool) -> None:
         with self._lock:
             self.motors_enabled = bool(enabled)
-        if not self.simulate and self._gpio is not None:
+        if self.remote_connected:
+            try:
+                self._remote_request("POST", "/api/motors", {"enabled": bool(enabled)}, timeout=0.6)
+            except Exception:
+                pass
+        elif not self.simulate and self._gpio is not None:
             g = self._gpio
             ena_on = g.HIGH if self.cfg.uln_inverts_enable else g.LOW
             ena_off = g.LOW if self.cfg.uln_inverts_enable else g.HIGH
@@ -276,7 +341,12 @@ class LAKGantryController:
     def set_ring_led(self, enabled: bool) -> None:
         with self._lock:
             self.ring_led_on = bool(enabled)
-        if not self.simulate and self._gpio is not None:
+        if self.remote_connected:
+            try:
+                self._remote_request("POST", "/api/led", {"enabled": bool(enabled)}, timeout=0.6)
+            except Exception:
+                pass
+        elif not self.simulate and self._gpio is not None:
             g = self._gpio
             on_lvl = g.HIGH if self.cfg.led_relay_active_high else g.LOW
             off_lvl = g.LOW if self.cfg.led_relay_active_high else g.HIGH
@@ -335,6 +405,11 @@ class LAKGantryController:
     def stop_jog_or_motion(self) -> None:
         self._abort_flag.set()
         self._hold_flag.clear()
+        if self.remote_connected:
+            try:
+                self._remote_request("POST", "/api/stop", {}, timeout=0.5)
+            except Exception:
+                pass
         with self._lock:
             if self.state != "ALARM":
                 self.state = "IDLE"
@@ -397,6 +472,33 @@ class LAKGantryController:
         dist = math.hypot(dx, dy)
         if dist < 1e-3:
             return True
+
+        if self.remote_connected:
+            ov = (self.feed_override_pct / 100.0) if apply_override else 1.0
+            eff_spd = max(2.0, min(self.cfg.max_feed_mm_s, speed_mm_s * ov))
+            self.current_feed_mm_s = eff_spd
+            try:
+                self._remote_request("POST", "/api/move", {"x": target_x_mm, "y": target_y_mm, "speed": eff_spd}, timeout=0.8)
+                while not self._abort_flag.is_set():
+                    time.sleep(0.05)
+                    st = self._remote_request("GET", "/api/status", timeout=0.8)
+                    with self._lock:
+                        self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
+                        self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
+                        if "switches" in st:
+                            for sk, sv in st["switches"].items():
+                                self._sim_switches[sk] = bool(sv)
+                    self._emit_telemetry()
+                    if st.get("state") == "ALARM":
+                        self.emergency_stop(st.get("alarm_reason") or "Bo điều khiển báo chạm công tắc hành trình KW11-3Z-2!")
+                        return False
+                    if st.get("state") == "IDLE":
+                        return True
+                self._remote_request("POST", "/api/stop", {}, timeout=0.5)
+                return False
+            except Exception as exc:
+                self.log(f"[BOARD] Lỗi truyền lệnh tới bo thực ({exc})!", level="ERROR")
+                return False
 
         if self.simulate:
             # 50Hz Digital-Twin interpolated motion for silky-smooth UI tracking
@@ -506,6 +608,27 @@ class LAKGantryController:
 
         def _do_home():
             self.log(f"Bắt đầu quy trình Homing & Tự Căn Vuông Góc Dual-Y ({axes_u}) với công tắc [KW11-3Z-2]...")
+            if self.remote_connected:
+                try:
+                    self._remote_request("POST", "/api/home", {}, timeout=0.8)
+                    while not self._abort_flag.is_set():
+                        time.sleep(0.08)
+                        st = self._remote_request("GET", "/api/status", timeout=0.8)
+                        with self._lock:
+                            self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
+                            self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
+                            if "switches" in st:
+                                for sk, sv in st["switches"].items():
+                                    self._sim_switches[sk] = bool(sv)
+                        self._emit_telemetry()
+                        if st.get("state") == "IDLE":
+                            with self._lock:
+                                self.is_homed = True
+                            self.log("Homing trên bo thực hoàn tất 100%! Gốc máy MPos = (0.00, 0.00) mm.")
+                            return
+                except Exception as exc:
+                    self.log(f"[BOARD] Lỗi Homing trên bo thực: {exc}", level="ERROR")
+                return
             mx, my = self.mpos_mm
             if axes_u in ("ALL", "Y", "XY"):
                 # Stage 1 fast approach to Y=0
