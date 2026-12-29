@@ -241,8 +241,8 @@ class LAKLiveCameraManager:
         if not HAS_CV2 or mode == "sim":
             return None, "MÔ PHỎNG QUANG HỌC (DIGITAL TWIN)", False
 
-        # Low-latency FFmpeg options for Luckfox RV1106 `rkipc` RTSP H.264/H.265 stream
-        os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|fflags;nobuffer|flags;low_delay|stimeout;1200000"
+        # Low-latency TCP FFmpeg options for artifact-free Luckfox RV1106 `rkipc` HEVC/H.264 RTSP over WiFi/LAN
+        os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|fflags;nobuffer|flags;low_delay|stimeout;1500000"
 
         eff_url = self.cfg.get_effective_camera_url()
 
