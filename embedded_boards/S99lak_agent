@@ -1,34 +1,28 @@
 #!/bin/sh
-# /etc/init.d/S99lak_agent — Auto-start script for Rockchip Luckfox RV1106 (Buildroot)
-# Note: `rkipc` starts automatically in S21rkipc to stream SC3336 3MP RTSP at rtsp://172.32.0.93/live/0
+# Auto-Start Script for Rockchip Luckfox RV1106 CNC Agent (port 8090)
 
-DAEMON_C="/oem/usr/bin/lak_rv1106_daemon"
-AGENT_PY="/oem/usr/bin/lak_board_agent.py"
-PIDFILE="/var/run/lak_agent.pid"
+AGENT_PY="/userdata/lak_board_agent.py"
+[ ! -f "$AGENT_PY" ] && AGENT_PY="/oem/usr/bin/lak_board_agent.py"
+LOGFILE="/tmp/lak_agent.log"
 
 case "$1" in
   start)
-    echo "Starting LAK RV1106 CNC Agent on port 8090..."
-    if [ -x "$DAEMON_C" ]; then
-      start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON_C" -- 8090
-    elif command -v python3 >/dev/null 2>&1 && [ -f "$AGENT_PY" ]; then
-      start-stop-daemon -S -b -m -p "$PIDFILE" -x /usr/bin/python3 -- "$AGENT_PY" --board luckfox_rv1106 --port 8090
-    else
-      echo "[WARN] Neither $DAEMON_C nor python3 + $AGENT_PY found!"
+    if ps | grep -v grep | grep -q "lak_board_agent.py"; then
+      exit 0
+    fi
+    if [ -x /usr/bin/python3 ] && [ -f "$AGENT_PY" ]; then
+      setsid /usr/bin/python3 "$AGENT_PY" --board luckfox_rv1106 --port 8090 </dev/null >"$LOGFILE" 2>&1 &
     fi
     ;;
   stop)
-    echo "Stopping LAK RV1106 CNC Agent..."
-    start-stop-daemon -K -p "$PIDFILE" 2>/dev/null
-    rm -f "$PIDFILE"
+    for pid in $(ps | grep "lak_board_agent.py" | grep -v grep | awk '{print $1}'); do
+      kill "$pid" 2>/dev/null
+    done
     ;;
   restart)
     "$0" stop
     sleep 1
     "$0" start
     ;;
-  *)
-    echo "Usage: $0 {start|stop|restart}"
-    exit 1
 esac
 exit 0

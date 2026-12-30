@@ -620,13 +620,13 @@ def make_kw11_3z2_inline_headon(mount_origin, u_out_vec, u_tr_vec):
         Part.makeCylinder(0.84, 5.0, roller_c - u_out * 2.5, u_out)
     )
 
-    # 2x Horizontal M2.5x18 Mounting Bolts through fin (dx = 20.8 -> 6.32) + M2.5 Hex Nuts
+    # 2x Horizontal M2.5x20 Mounting Bolts from outside (+X=20.86 CBore -> captive nut @ X=2.5..4.4 inside inner_lip!)
     m25_hw = []
     for z_h in (10.25, 19.75):
         p_head = o + u_out * 20.86 + u_tr * 34.2 + u_z * z_h
-        p_nut = o + u_out * 6.26 + u_tr * 34.2 + u_z * z_h
+        p_nut = o + u_out * 4.45 + u_tr * 34.2 + u_z * z_h
         m25_hw.append(make_washer(p_head, u_out, od=5.0, id_bore=2.6, t=0.5))
-        m25_hw.append(make_socket_bolt(p_head + u_out * 0.55, -u_out, d_thread=2.4, l_thread=16.8, d_head=4.4, h_head=2.1))
+        m25_hw.append(make_socket_bolt(p_head + u_out * 0.55, -u_out, d_thread=2.4, l_thread=18.8, d_head=4.4, h_head=2.1))
         m25_hw.append(make_hex_nut(p_nut, -u_out, flat_to_flat=4.9, height=1.9, bore_d=2.45))
 
     p_com = o + u_out * 9.5 + u_tr * 26.6 + u_z * 8.0
@@ -1642,7 +1642,7 @@ def build_machine(enable_gui=True):
         add_obj(f"GaCongTac_TrucDien_{ktag}", km, grp_kw11, "printed_red", [0.88, 0.28, 0.24])
 
         sx_out = 1.0 if is_l else -1.0
-        for yh_kw in (5.5, 17.0):
+        for yh_kw in (6.5, 19.5):
             fasteners_y_kw11.extend(make_m5_tnut_bolt_joint(
                 (x_orig + sx_out * 8.0, y_orig + sy_tr * yh_kw, z0 + 10.0),
                 (-sx_out, 0, 0), (0, 1, 0), 8.1, h_head=1.5
@@ -1672,7 +1672,7 @@ def build_machine(enable_gui=True):
         kmx = kmx.translated(App.Vector(x_orig, gy - 10.1, xb_z0))
         add_obj(f"GaCongTac_TrucDien_{ktag}", kmx, grp_kw11, "printed_red", [0.88, 0.28, 0.24])
 
-        for xh_kw in (5.5, 17.0):
+        for xh_kw in (6.5, 19.5):
             fasteners_x_kw11.extend(make_m5_tnut_bolt_joint(
                 (x_orig + sx_tr * xh_kw, gy - 18.1, xb_z0 + 10.0),
                 (0, 1, 0), (1, 0, 0), 8.1, h_head=1.5

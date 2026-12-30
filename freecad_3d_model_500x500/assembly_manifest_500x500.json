@@ -1,0 +1,2600 @@
+{
+  "fcstd_path": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model_500x500\\xy_pattern_scanner_500x500.FCStd",
+  "step_path": "C:\\Users\\KhoaAnh\\OneDrive\\Desktop\\GitHub\\CNC-Machine\\CNC-PatternScanner-2000x1000\\freecad_3d_model_500x500\\xy_pattern_scanner_500x500.step",
+  "freecad_version": "1.1.3",
+  "gui_colors_baked": true,
+  "total_feature_objects": 115,
+  "static_clashes_count": 0,
+  "static_clashes": [],
+  "kinematic_swept_audit": {
+    "x_stations_tested": 7,
+    "x_range_mm": [
+      112.0,
+      388.0
+    ],
+    "x_unintended_clashes": [
+      {
+        "x_mm": 112.0,
+        "vol_mm3": 0.971,
+        "part_a": "X_Wheel_Carriage_In3D",
+        "part_b": "KW11_3Z2_Lever_X_Home"
+      },
+      {
+        "x_mm": 388.0,
+        "vol_mm3": 0.971,
+        "part_a": "X_Wheel_Carriage_In3D",
+        "part_b": "KW11_3Z2_Lever_X_Max"
+      }
+    ],
+    "x_limit_roller_contacts": [
+      {
+        "x_mm": 112.0,
+        "vol_mm3": 29.299,
+        "striker": "X_Wheel_Carriage_In3D",
+        "roller": "KW11_3Z2_Roller_X_Home"
+      },
+      {
+        "x_mm": 388.0,
+        "vol_mm3": 29.299,
+        "striker": "X_Wheel_Carriage_In3D",
+        "roller": "KW11_3Z2_Roller_X_Max"
+      }
+    ],
+    "y_stations_tested": 9,
+    "y_range_mm": [
+      94.0,
+      406.0
+    ],
+    "y_unintended_clashes": [
+      {
+        "y_mm": 94.0,
+        "vol_mm3": 0.971,
+        "part_a": "Y_Gantry_Carriage_Left_In3D",
+        "part_b": "KW11_3Z2_Lever_Y1_Left_Home"
+      },
+      {
+        "y_mm": 94.0,
+        "vol_mm3": 0.971,
+        "part_a": "Y_Gantry_Carriage_Right_In3D",
+        "part_b": "KW11_3Z2_Lever_Y2_Right_Home"
+      },
+      {
+        "y_mm": 406.0,
+        "vol_mm3": 0.971,
+        "part_a": "Y_Gantry_Carriage_Left_In3D",
+        "part_b": "KW11_3Z2_Lever_Y_Left_Max"
+      }
+    ],
+    "y_limit_roller_contacts": [
+      {
+        "y_mm": 94.0,
+        "vol_mm3": 29.299,
+        "striker": "Y_Gantry_Carriage_Left_In3D",
+        "roller": "KW11_3Z2_Roller_Y1_Left_Home"
+      },
+      {
+        "y_mm": 94.0,
+        "vol_mm3": 29.299,
+        "striker": "Y_Gantry_Carriage_Right_In3D",
+        "roller": "KW11_3Z2_Roller_Y2_Right_Home"
+      },
+      {
+        "y_mm": 406.0,
+        "vol_mm3": 29.299,
+        "striker": "Y_Gantry_Carriage_Left_In3D",
+        "roller": "KW11_3Z2_Roller_Y_Left_Max"
+      }
+    ]
+  },
+  "params": {
+    "variant_name": "DEMO_500x500_Full2020",
+    "frame_length_y": 500.0,
+    "frame_width_x": 500.0,
+    "prof_w": 20.0,
+    "prof_h": 20.0,
+    "y_rail_z0": 30.0,
+    "x_beam_z0": 117.0,
+    "gantry_pos_y": 250.0,
+    "x_carriage_pos_x": 250.0,
+    "y_travel_home": 94.0,
+    "y_travel_max": 406.0,
+    "x_travel_home": 112.0,
+    "x_travel_max": 388.0,
+    "optical_scan_area_x_mm": 376.0,
+    "optical_scan_area_y_mm": 412.0
+  },
+  "parts": [
+    {
+      "name": "Workbench_Contrast_Table_750x720",
+      "label": "Workbench_Contrast_Table_750x720",
+      "category": "table",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.2,
+        0.19
+      ],
+      "transparency": 12,
+      "bbox": [
+        -165.0,
+        -110.0,
+        -18.1,
+        585.0,
+        610.0,
+        -0.1
+      ]
+    },
+    {
+      "name": "Phoi_Demo_Go_2D_12mm",
+      "label": "Phoi_Demo_Go_2D_12mm",
+      "category": "wood",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.55,
+        0.31
+      ],
+      "transparency": 0,
+      "bbox": [
+        128.0,
+        165.0,
+        0.05,
+        244.0,
+        335.0,
+        12.05
+      ]
+    },
+    {
+      "name": "Phoi_Demo_Nhua_2D_5mm",
+      "label": "Phoi_Demo_Nhua_2D_5mm",
+      "category": "plastic_pattern",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.93,
+        0.98
+      ],
+      "transparency": 0,
+      "bbox": [
+        265.0,
+        175.0,
+        0.05,
+        372.0,
+        328.0,
+        5.05
+      ]
+    },
+    {
+      "name": "Alu2020_500mm_Y_Left",
+      "label": "Alu2020_500mm_Y_Left",
+      "category": "alu",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.77,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        30.0,
+        20.0,
+        500.0,
+        50.0
+      ]
+    },
+    {
+      "name": "Alu2020_500mm_Y_Right",
+      "label": "Alu2020_500mm_Y_Right",
+      "category": "alu",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.77,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        480.0,
+        0.0,
+        30.0,
+        500.0,
+        500.0,
+        50.0
+      ]
+    },
+    {
+      "name": "Alu2020_500mm_Front_Crossbar",
+      "label": "Alu2020_500mm_Front_Crossbar",
+      "category": "alu",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.75,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        -20.1,
+        30.0,
+        500.0,
+        -0.1,
+        50.0
+      ]
+    },
+    {
+      "name": "Alu2020_500mm_Rear_Crossbar",
+      "label": "Alu2020_500mm_Rear_Crossbar",
+      "category": "alu",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.75,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        500.1,
+        30.0,
+        500.0,
+        520.1,
+        50.0
+      ]
+    },
+    {
+      "name": "Alu2020_500mm_X_Gantry_Beam",
+      "label": "Alu2020_500mm_X_Gantry_Beam",
+      "category": "alu",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.8,
+        0.84,
+        0.88
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        240.0,
+        117.0,
+        500.0,
+        260.0,
+        137.0
+      ]
+    },
+    {
+      "name": "COTS_Cast_Gusset_2020_Front_Left",
+      "label": "COTS_Cast_Gusset_2020_Front_Left",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.8,
+        0.83,
+        0.87
+      ],
+      "transparency": 0,
+      "bbox": [
+        20.15,
+        0.15,
+        31.5,
+        48.15,
+        28.15,
+        48.5
+      ]
+    },
+    {
+      "name": "COTS_Bottom_L_Plate_Front_Left",
+      "label": "COTS_Bottom_L_Plate_Front_Left",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.22,
+        0.48,
+        0.82
+      ],
+      "transparency": 0,
+      "bbox": [
+        1.0,
+        -19.0,
+        25.9,
+        61.0,
+        41.0,
+        29.9
+      ]
+    },
+    {
+      "name": "COTS_Cast_Gusset_2020_Front_Right",
+      "label": "COTS_Cast_Gusset_2020_Front_Right",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.8,
+        0.83,
+        0.87
+      ],
+      "transparency": 0,
+      "bbox": [
+        451.85,
+        0.15,
+        31.5,
+        479.85,
+        28.15,
+        48.5
+      ]
+    },
+    {
+      "name": "COTS_Bottom_L_Plate_Front_Right",
+      "label": "COTS_Bottom_L_Plate_Front_Right",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.22,
+        0.48,
+        0.82
+      ],
+      "transparency": 0,
+      "bbox": [
+        439.0,
+        -19.0,
+        25.9,
+        499.0,
+        41.0,
+        29.9
+      ]
+    },
+    {
+      "name": "COTS_Cast_Gusset_2020_Rear_Left",
+      "label": "COTS_Cast_Gusset_2020_Rear_Left",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.8,
+        0.83,
+        0.87
+      ],
+      "transparency": 0,
+      "bbox": [
+        20.15,
+        471.85,
+        31.5,
+        48.15,
+        499.85,
+        48.5
+      ]
+    },
+    {
+      "name": "COTS_Bottom_L_Plate_Rear_Left",
+      "label": "COTS_Bottom_L_Plate_Rear_Left",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.22,
+        0.48,
+        0.82
+      ],
+      "transparency": 0,
+      "bbox": [
+        1.0,
+        459.0,
+        25.9,
+        61.0,
+        519.0,
+        29.9
+      ]
+    },
+    {
+      "name": "COTS_Cast_Gusset_2020_Rear_Right",
+      "label": "COTS_Cast_Gusset_2020_Rear_Right",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.8,
+        0.83,
+        0.87
+      ],
+      "transparency": 0,
+      "bbox": [
+        451.85,
+        471.85,
+        31.5,
+        479.85,
+        499.85,
+        48.5
+      ]
+    },
+    {
+      "name": "COTS_Bottom_L_Plate_Rear_Right",
+      "label": "COTS_Bottom_L_Plate_Rear_Right",
+      "category": "cots_pad",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.22,
+        0.48,
+        0.82
+      ],
+      "transparency": 0,
+      "bbox": [
+        439.0,
+        459.0,
+        25.9,
+        499.0,
+        519.0,
+        29.9
+      ]
+    },
+    {
+      "name": "SupportFoot_Solid_Left_1_Front",
+      "label": "SupportFoot_Solid_Left_1_Front",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        -36.1,
+        20.0,
+        0.05,
+        -0.1,
+        100.0,
+        50.05
+      ]
+    },
+    {
+      "name": "SupportFoot_Solid_Left_2_Mid",
+      "label": "SupportFoot_Solid_Left_2_Mid",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        -36.1,
+        144.0,
+        0.05,
+        -0.1,
+        224.0,
+        50.05
+      ]
+    },
+    {
+      "name": "SupportFoot_Solid_Right_1_Front",
+      "label": "SupportFoot_Solid_Right_1_Front",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        500.1,
+        20.0,
+        0.05,
+        536.1,
+        100.0,
+        50.05
+      ]
+    },
+    {
+      "name": "SupportFoot_Solid_Right_2_Rear",
+      "label": "SupportFoot_Solid_Right_2_Rear",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        500.1,
+        400.0,
+        0.05,
+        536.1,
+        480.0,
+        50.05
+      ]
+    },
+    {
+      "name": "MotorMount_Solid_Y1_Left",
+      "label": "MotorMount_Solid_Y1_Left",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        5.35,
+        500.1,
+        30.0,
+        68.0,
+        571.25,
+        64.0
+      ]
+    },
+    {
+      "name": "MotorMount_Solid_Y2_Right",
+      "label": "MotorMount_Solid_Y2_Right",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        432.0,
+        500.1,
+        30.0,
+        494.65,
+        571.25,
+        64.0
+      ]
+    },
+    {
+      "name": "MotorMount_Solid_X_Axis",
+      "label": "MotorMount_Solid_X_Axis",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        -46.0,
+        188.0,
+        137.2,
+        22.0,
+        260.0,
+        151.0
+      ]
+    },
+    {
+      "name": "Step42_Stator_Y1_Left",
+      "label": "Step42_Stator_Y1_Left",
+      "category": "motor_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.15,
+        0.16,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        5.67,
+        529.27,
+        19.39,
+        47.33,
+        570.93,
+        40.81
+      ]
+    },
+    {
+      "name": "Step42_EndCaps_Shaft_Y1_Left",
+      "label": "Step42_EndCaps_Shaft_Y1_Left",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.82,
+        0.85,
+        0.88
+      ],
+      "transparency": 0,
+      "bbox": [
+        5.35,
+        528.95,
+        10.85,
+        47.65,
+        571.25,
+        79.85
+      ]
+    },
+    {
+      "name": "Step42_Connector_Y1_Left",
+      "label": "Step42_Connector_Y1_Left",
+      "category": "white_jst",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.95,
+        0.95,
+        0.92
+      ],
+      "transparency": 0,
+      "bbox": [
+        19.5,
+        571.35,
+        14.85,
+        33.5,
+        576.55,
+        22.85
+      ]
+    },
+    {
+      "name": "GT2_20T_Pulley_Y1_Left",
+      "label": "GT2_20T_Pulley_Y1_Left",
+      "category": "brass",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.7,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        17.9,
+        541.5,
+        64.3,
+        35.1,
+        558.7,
+        72.7
+      ]
+    },
+    {
+      "name": "Step42_Stator_Y2_Right",
+      "label": "Step42_Stator_Y2_Right",
+      "category": "motor_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.15,
+        0.16,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        452.67,
+        529.27,
+        19.39,
+        494.33,
+        570.93,
+        40.81
+      ]
+    },
+    {
+      "name": "Step42_EndCaps_Shaft_Y2_Right",
+      "label": "Step42_EndCaps_Shaft_Y2_Right",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.82,
+        0.85,
+        0.88
+      ],
+      "transparency": 0,
+      "bbox": [
+        452.35,
+        528.95,
+        10.85,
+        494.65,
+        571.25,
+        79.85
+      ]
+    },
+    {
+      "name": "Step42_Connector_Y2_Right",
+      "label": "Step42_Connector_Y2_Right",
+      "category": "white_jst",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.95,
+        0.95,
+        0.92
+      ],
+      "transparency": 0,
+      "bbox": [
+        466.5,
+        571.35,
+        14.85,
+        480.5,
+        576.55,
+        22.85
+      ]
+    },
+    {
+      "name": "GT2_20T_Pulley_Y2_Right",
+      "label": "GT2_20T_Pulley_Y2_Right",
+      "category": "brass",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.7,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        464.9,
+        541.5,
+        64.3,
+        482.1,
+        558.7,
+        72.7
+      ]
+    },
+    {
+      "name": "Step42_Stator_X_Axis",
+      "label": "Step42_Stator_X_Axis",
+      "category": "motor_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.15,
+        0.16,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        -43.83,
+        189.17,
+        106.39,
+        -2.17,
+        230.83,
+        127.81
+      ]
+    },
+    {
+      "name": "Step42_EndCaps_Shaft_X_Axis",
+      "label": "Step42_EndCaps_Shaft_X_Axis",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.82,
+        0.85,
+        0.88
+      ],
+      "transparency": 0,
+      "bbox": [
+        -44.15,
+        188.85,
+        97.85,
+        -1.85,
+        231.15,
+        166.85
+      ]
+    },
+    {
+      "name": "Step42_Connector_X_Axis",
+      "label": "Step42_Connector_X_Axis",
+      "category": "white_jst",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.95,
+        0.95,
+        0.92
+      ],
+      "transparency": 0,
+      "bbox": [
+        -30.0,
+        183.55,
+        101.85,
+        -16.0,
+        188.75,
+        109.85
+      ]
+    },
+    {
+      "name": "GT2_20T_Pulley_X_Axis",
+      "label": "GT2_20T_Pulley_X_Axis",
+      "category": "brass",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.7,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        -31.6,
+        201.4,
+        151.3,
+        -14.4,
+        218.6,
+        159.7
+      ]
+    },
+    {
+      "name": "IdlerBlock_Solid_Y1_Left",
+      "label": "IdlerBlock_Solid_Y1_Left",
+      "category": "printed_gold",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.92,
+        0.72,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        16.0,
+        -64.1,
+        30.0,
+        68.0,
+        -0.1,
+        86.0
+      ]
+    },
+    {
+      "name": "IdlerBlock_Solid_Y2_Right",
+      "label": "IdlerBlock_Solid_Y2_Right",
+      "category": "printed_gold",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.92,
+        0.72,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        432.0,
+        -64.1,
+        30.0,
+        484.0,
+        -0.1,
+        86.0
+      ]
+    },
+    {
+      "name": "IdlerBlock_Solid_X_Axis",
+      "label": "IdlerBlock_Solid_X_Axis",
+      "category": "printed_gold",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.92,
+        0.72,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        480.0,
+        196.0,
+        137.0,
+        532.0,
+        260.0,
+        173.0
+      ]
+    },
+    {
+      "name": "GT2_Idler_Rollers_Y_x2",
+      "label": "GT2_Idler_Rollers_Y_x2",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.87,
+        0.9
+      ],
+      "transparency": 0,
+      "bbox": [
+        17.7,
+        -58.9,
+        65.1,
+        482.3,
+        -41.3,
+        72.7
+      ]
+    },
+    {
+      "name": "Bearings_F625ZZ_Flanged_Y_x4",
+      "label": "Bearings_F625ZZ_Flanged_Y_x4",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.7,
+        0.78,
+        0.86
+      ],
+      "transparency": 0,
+      "bbox": [
+        20.7,
+        -55.9,
+        64.06,
+        479.3,
+        -44.3,
+        77.38
+      ]
+    },
+    {
+      "name": "GT2_Idler_Roller_X_Axis",
+      "label": "GT2_Idler_Roller_X_Axis",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.85,
+        0.87,
+        0.9
+      ],
+      "transparency": 0,
+      "bbox": [
+        512.7,
+        201.2,
+        152.1,
+        530.3,
+        218.8,
+        159.7
+      ]
+    },
+    {
+      "name": "Bearings_F625ZZ_X_Axis",
+      "label": "Bearings_F625ZZ_X_Axis",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.7,
+        0.78,
+        0.86
+      ],
+      "transparency": 0,
+      "bbox": [
+        515.7,
+        204.2,
+        151.06,
+        527.3,
+        215.8,
+        164.38
+      ]
+    },
+    {
+      "name": "GT2_Belt_Y1_Left",
+      "label": "GT2_Belt_Y1_Left",
+      "category": "belt",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.13,
+        0.13,
+        0.15
+      ],
+      "transparency": 0,
+      "bbox": [
+        18.05,
+        -57.15,
+        66.0,
+        33.55,
+        557.15,
+        71.6
+      ]
+    },
+    {
+      "name": "GT2_Belt_Y2_Right",
+      "label": "GT2_Belt_Y2_Right",
+      "category": "belt",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.13,
+        0.13,
+        0.15
+      ],
+      "transparency": 0,
+      "bbox": [
+        466.45,
+        -57.15,
+        66.0,
+        481.95,
+        557.15,
+        71.6
+      ]
+    },
+    {
+      "name": "GT2_Belt_X_Axis",
+      "label": "GT2_Belt_X_Axis",
+      "category": "belt",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.13,
+        0.13,
+        0.15
+      ],
+      "transparency": 0,
+      "bbox": [
+        -30.05,
+        202.95,
+        153.0,
+        528.55,
+        217.05,
+        158.6
+      ]
+    },
+    {
+      "name": "Y_Gantry_Carriage_Left_In3D",
+      "label": "Y_Gantry_Carriage_Left_In3D",
+      "category": "printed_teal",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.12,
+        0.6,
+        0.64
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        192.0,
+        8.0,
+        32.2,
+        308.0,
+        137.0
+      ]
+    },
+    {
+      "name": "Y_Gantry_Carriage_Right_In3D",
+      "label": "Y_Gantry_Carriage_Right_In3D",
+      "category": "printed_teal",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.12,
+        0.6,
+        0.64
+      ],
+      "transparency": 0,
+      "bbox": [
+        467.8,
+        192.0,
+        8.0,
+        500.0,
+        308.0,
+        137.0
+      ]
+    },
+    {
+      "name": "DayRutNhua_KhoaDai_GT2_TrucY_x8",
+      "label": "DayRutNhua_KhoaDai_GT2_TrucY_x8",
+      "category": "ziptie_lime",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.96,
+        0.22
+      ],
+      "transparency": 0,
+      "bbox": [
+        14.5,
+        201.5,
+        62.5,
+        485.5,
+        298.5,
+        74.9
+      ]
+    },
+    {
+      "name": "X_Wheel_Carriage_In3D",
+      "label": "X_Wheel_Carriage_In3D",
+      "category": "printed_teal",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.12,
+        0.6,
+        0.64
+      ],
+      "transparency": 0,
+      "bbox": [
+        204.0,
+        212.0,
+        95.0,
+        296.0,
+        237.8,
+        172.0
+      ]
+    },
+    {
+      "name": "DayRutNhua_KhoaDai_GT2_TrucX_x4",
+      "label": "DayRutNhua_KhoaDai_GT2_TrucX_x4",
+      "category": "ziptie_lime",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.96,
+        0.22
+      ],
+      "transparency": 0,
+      "bbox": [
+        206.5,
+        209.8,
+        150.0,
+        293.5,
+        221.5,
+        162.1
+      ]
+    },
+    {
+      "name": "ConLan_VWheel_TrucY_x8",
+      "label": "ConLan_VWheel_TrucY_x8",
+      "category": "pom_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.16,
+        0.17,
+        0.19
+      ],
+      "transparency": 0,
+      "bbox": [
+        4.9,
+        204.6,
+        9.1,
+        495.1,
+        295.4,
+        70.9
+      ]
+    },
+    {
+      "name": "BacDan_625ZZ_TrucY_x16",
+      "label": "BacDan_625ZZ_TrucY_x16",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.84,
+        0.9
+      ],
+      "transparency": 0,
+      "bbox": [
+        4.95,
+        208.02,
+        12.52,
+        495.05,
+        291.98,
+        67.48
+      ]
+    },
+    {
+      "name": "TruCan_OcLechTam_TrucY_x8",
+      "label": "TruCan_OcLechTam_TrucY_x8",
+      "category": "brass",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.82,
+        0.72,
+        0.34
+      ],
+      "transparency": 0,
+      "bbox": [
+        15.12,
+        211.44,
+        16.55,
+        484.88,
+        288.56,
+        63.7
+      ]
+    },
+    {
+      "name": "BuLong_TrucConLan_TrucY_x8",
+      "label": "BuLong_TrucConLan_TrucY_x8",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        2.82,
+        211.25,
+        15.75,
+        497.18,
+        288.75,
+        64.25
+      ]
+    },
+    {
+      "name": "ConLan_VWheel_TrucX_x4",
+      "label": "ConLan_VWheel_TrucX_x4",
+      "category": "pom_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.16,
+        0.17,
+        0.19
+      ],
+      "transparency": 0,
+      "bbox": [
+        206.6,
+        244.9,
+        96.1,
+        293.4,
+        255.1,
+        157.9
+      ]
+    },
+    {
+      "name": "BacDan_625ZZ_TrucX_x8",
+      "label": "BacDan_625ZZ_TrucX_x8",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.84,
+        0.9
+      ],
+      "transparency": 0,
+      "bbox": [
+        210.02,
+        244.95,
+        99.52,
+        289.98,
+        255.05,
+        154.48
+      ]
+    },
+    {
+      "name": "TruCan_OcLechTam_TrucX_x4",
+      "label": "TruCan_OcLechTam_TrucX_x4",
+      "category": "brass",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.82,
+        0.72,
+        0.34
+      ],
+      "transparency": 0,
+      "bbox": [
+        213.44,
+        235.38,
+        103.55,
+        286.56,
+        244.88,
+        150.7
+      ]
+    },
+    {
+      "name": "BuLong_TrucConLan_TrucX_x4",
+      "label": "BuLong_TrucConLan_TrucX_x4",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        213.25,
+        222.58,
+        102.75,
+        286.75,
+        257.18,
+        151.25
+      ]
+    },
+    {
+      "name": "RV1106_Pad_Hop_Luckfox_Va_CamSC3336_In3D",
+      "label": "RV1106_Pad_Hop_Luckfox_Va_CamSC3336_In3D",
+      "category": "printed_purple",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.56,
+        0.36,
+        0.88
+      ],
+      "transparency": 0,
+      "bbox": [
+        208.0,
+        122.0,
+        114.0,
+        292.0,
+        228.8,
+        147.0
+      ]
+    },
+    {
+      "name": "RV1106_Camera_SC3336_3MP_MIPI_PCB",
+      "label": "RV1106_Camera_SC3336_3MP_MIPI_PCB",
+      "category": "pcb_dark",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.14,
+        0.16,
+        0.2
+      ],
+      "transparency": 0,
+      "bbox": [
+        238.0,
+        149.0,
+        123.8,
+        262.0,
+        173.0,
+        125.0
+      ]
+    },
+    {
+      "name": "RV1106_Camera_SC3336_OngKinh_M12_F20",
+      "label": "RV1106_Camera_SC3336_OngKinh_M12_F20",
+      "category": "dc_black",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.13,
+        0.14,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        245.4,
+        156.4,
+        113.95,
+        254.6,
+        165.6,
+        123.75
+      ]
+    },
+    {
+      "name": "RV1106_Camera_SC3336_ThauKinh_QuangHoc",
+      "label": "RV1106_Camera_SC3336_ThauKinh_QuangHoc",
+      "category": "heatsink_blue",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.16,
+        0.62,
+        0.96
+      ],
+      "transparency": 0,
+      "bbox": [
+        247.45,
+        158.45,
+        114.3,
+        252.55,
+        163.55,
+        115.1
+      ]
+    },
+    {
+      "name": "RV1106_Coaxial_Ring_LED_66mm",
+      "label": "RV1106_Coaxial_Ring_LED_66mm",
+      "category": "led_warm",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.99,
+        0.9,
+        0.45
+      ],
+      "transparency": 0,
+      "bbox": [
+        217.09,
+        128.02,
+        117.0,
+        283.0,
+        193.98,
+        119.6
+      ]
+    },
+    {
+      "name": "RV1106_TamTanSang_ChongLoa_LED_Diffuser",
+      "label": "RV1106_TamTanSang_ChongLoa_LED_Diffuser",
+      "category": "diffuser_white",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.94,
+        0.97,
+        1.0
+      ],
+      "transparency": 38,
+      "bbox": [
+        216.49,
+        127.42,
+        114.6,
+        283.6,
+        194.58,
+        116.4
+      ]
+    },
+    {
+      "name": "RV1106_Luckfox_Pico_ProMax_PCB_Den_72x21",
+      "label": "RV1106_Luckfox_Pico_ProMax_PCB_Den_72x21",
+      "category": "pcb_dark",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.11,
+        0.12,
+        0.15
+      ],
+      "transparency": 0,
+      "bbox": [
+        214.0,
+        165.7,
+        131.6,
+        286.0,
+        186.7,
+        133.2
+      ]
+    },
+    {
+      "name": "RV1106_Cong_RJ45_USBC",
+      "label": "RV1106_Cong_RJ45_USBC",
+      "category": "alu_bright",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "transparency": 0,
+      "bbox": [
+        213.8,
+        170.3,
+        133.26,
+        286.0,
+        182.1,
+        144.26
+      ]
+    },
+    {
+      "name": "RV1106_Chip_TanNhietVang",
+      "label": "RV1106_Chip_TanNhietVang",
+      "category": "printed_gold",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.9,
+        0.7,
+        0.2
+      ],
+      "transparency": 0,
+      "bbox": [
+        245.5,
+        170.7,
+        133.26,
+        256.5,
+        181.7,
+        138.86
+      ]
+    },
+    {
+      "name": "RV1106_Cover_Quat3010_Va_ThuocThuy_In3D",
+      "label": "RV1106_Cover_Quat3010_Va_ThuocThuy_In3D",
+      "category": "printed_cover_clear",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.38,
+        0.84,
+        0.78
+      ],
+      "transparency": 50,
+      "bbox": [
+        208.0,
+        122.0,
+        147.1,
+        292.0,
+        200.0,
+        157.1
+      ]
+    },
+    {
+      "name": "RV1106_Quat_TanNhiet_3010_5V",
+      "label": "RV1106_Quat_TanNhiet_3010_5V",
+      "category": "fan_black",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.15,
+        0.16,
+        0.19
+      ],
+      "transparency": 0,
+      "bbox": [
+        229.0,
+        146.0,
+        147.2,
+        259.0,
+        176.0,
+        153.4
+      ]
+    },
+    {
+      "name": "RV1106_ThuocThuyTron_CanVuongGoc_90Do",
+      "label": "RV1106_ThuocThuyTron_CanVuongGoc_90Do",
+      "category": "ziptie_lime",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.45,
+        0.96,
+        0.28
+      ],
+      "transparency": 25,
+      "bbox": [
+        266.5,
+        153.5,
+        154.9,
+        281.5,
+        168.5,
+        157.3
+      ]
+    },
+    {
+      "name": "RV1106_OcVit_HopDauQuet_Luckfox",
+      "label": "RV1106_OcVit_HopDauQuet_Luckfox",
+      "category": "stainless",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        213.3,
+        127.3,
+        120.68,
+        286.7,
+        194.7,
+        157.2
+      ]
+    },
+    {
+      "name": "GaCongTac_TrucDien_Y1_Left_Home",
+      "label": "GaCongTac_TrucDien_Y1_Left_Home",
+      "category": "printed_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.88,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        2.0,
+        50.0,
+        22.0,
+        38.0,
+        56.0
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Body_Y1_Left_Home",
+      "label": "KW11_3Z2_Body_Y1_Left_Home",
+      "category": "kw11_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.15,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        23.0,
+        56.0,
+        20.0,
+        38.9,
+        62.4
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Lever_Y1_Left_Home",
+      "label": "KW11_3Z2_Lever_Y1_Left_Home",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.86,
+        0.89,
+        0.93
+      ],
+      "transparency": 0,
+      "bbox": [
+        1.0,
+        37.6,
+        56.8,
+        25.7,
+        44.3,
+        62.6
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Roller_Y1_Left_Home",
+      "label": "KW11_3Z2_Roller_Y1_Left_Home",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.94,
+        0.22,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        22.55,
+        41.05,
+        56.95,
+        27.45,
+        45.95,
+        61.35
+      ]
+    },
+    {
+      "name": "GaCongTac_TrucDien_Y2_Right_Home",
+      "label": "GaCongTac_TrucDien_Y2_Right_Home",
+      "category": "printed_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.88,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        478.0,
+        2.0,
+        50.0,
+        500.0,
+        38.0,
+        56.0
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Body_Y2_Right_Home",
+      "label": "KW11_3Z2_Body_Y2_Right_Home",
+      "category": "kw11_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.15,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        480.0,
+        23.0,
+        56.0,
+        500.0,
+        38.9,
+        62.4
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Lever_Y2_Right_Home",
+      "label": "KW11_3Z2_Lever_Y2_Right_Home",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.86,
+        0.89,
+        0.93
+      ],
+      "transparency": 0,
+      "bbox": [
+        474.3,
+        37.6,
+        56.8,
+        499.0,
+        44.3,
+        62.6
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Roller_Y2_Right_Home",
+      "label": "KW11_3Z2_Roller_Y2_Right_Home",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.94,
+        0.22,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        472.55,
+        41.05,
+        56.95,
+        477.45,
+        45.95,
+        61.35
+      ]
+    },
+    {
+      "name": "GaCongTac_TrucDien_Y_Left_Max",
+      "label": "GaCongTac_TrucDien_Y_Left_Max",
+      "category": "printed_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.88,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        462.0,
+        50.0,
+        22.0,
+        498.0,
+        56.0
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Body_Y_Left_Max",
+      "label": "KW11_3Z2_Body_Y_Left_Max",
+      "category": "kw11_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.15,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        0.0,
+        461.1,
+        56.0,
+        20.0,
+        477.0,
+        62.4
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Lever_Y_Left_Max",
+      "label": "KW11_3Z2_Lever_Y_Left_Max",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.86,
+        0.89,
+        0.93
+      ],
+      "transparency": 0,
+      "bbox": [
+        1.0,
+        455.7,
+        56.8,
+        25.7,
+        462.4,
+        62.6
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Roller_Y_Left_Max",
+      "label": "KW11_3Z2_Roller_Y_Left_Max",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.94,
+        0.22,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        22.55,
+        454.05,
+        56.95,
+        27.45,
+        458.95,
+        61.35
+      ]
+    },
+    {
+      "name": "GaCongTac_TrucDien_X_Home",
+      "label": "GaCongTac_TrucDien_X_Home",
+      "category": "printed_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.88,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        24.0,
+        238.0,
+        137.0,
+        60.0,
+        260.0,
+        143.0
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Body_X_Home",
+      "label": "KW11_3Z2_Body_X_Home",
+      "category": "kw11_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.15,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        45.0,
+        240.0,
+        143.0,
+        60.9,
+        260.0,
+        149.4
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Lever_X_Home",
+      "label": "KW11_3Z2_Lever_X_Home",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.86,
+        0.89,
+        0.93
+      ],
+      "transparency": 0,
+      "bbox": [
+        59.6,
+        234.3,
+        143.8,
+        66.3,
+        259.0,
+        149.6
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Roller_X_Home",
+      "label": "KW11_3Z2_Roller_X_Home",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.94,
+        0.22,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        63.05,
+        232.55,
+        143.95,
+        67.95,
+        237.45,
+        148.35
+      ]
+    },
+    {
+      "name": "GaCongTac_TrucDien_X_Max",
+      "label": "GaCongTac_TrucDien_X_Max",
+      "category": "printed_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.88,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        440.0,
+        238.0,
+        137.0,
+        476.0,
+        260.0,
+        143.0
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Body_X_Max",
+      "label": "KW11_3Z2_Body_X_Max",
+      "category": "kw11_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.15,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        439.1,
+        240.0,
+        143.0,
+        455.0,
+        260.0,
+        149.4
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Lever_X_Max",
+      "label": "KW11_3Z2_Lever_X_Max",
+      "category": "chrome",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.86,
+        0.89,
+        0.93
+      ],
+      "transparency": 0,
+      "bbox": [
+        433.7,
+        234.3,
+        143.8,
+        440.4,
+        259.0,
+        149.6
+      ]
+    },
+    {
+      "name": "KW11_3Z2_Roller_X_Max",
+      "label": "KW11_3Z2_Roller_X_Max",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.94,
+        0.22,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        432.05,
+        232.55,
+        143.95,
+        436.95,
+        237.45,
+        148.35
+      ]
+    },
+    {
+      "name": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
+      "label": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
+      "category": "printed_box",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.24,
+        0.3,
+        0.38
+      ],
+      "transparency": 0,
+      "bbox": [
+        -148.1,
+        270.0,
+        0.05,
+        -0.1,
+        498.0,
+        56.05
+      ]
+    },
+    {
+      "name": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
+      "label": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
+      "category": "printed_lid_clear",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.86,
+        0.96
+      ],
+      "transparency": 72,
+      "bbox": [
+        -148.1,
+        270.0,
+        56.15,
+        -20.1,
+        498.0,
+        60.15
+      ]
+    },
+    {
+      "name": "NguonToOng_12V_10A_VoNhomLoToOng",
+      "label": "NguonToOng_12V_10A_VoNhomLoToOng",
+      "category": "alu_bright",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.83,
+        0.86,
+        0.9
+      ],
+      "transparency": 0,
+      "bbox": [
+        -135.1,
+        393.0,
+        4.75,
+        -33.1,
+        487.0,
+        35.75
+      ]
+    },
+    {
+      "name": "MachGiamAp_LM2576_12V_Xuong_5V_PCB",
+      "label": "MachGiamAp_LM2576_12V_Xuong_5V_PCB",
+      "category": "heatsink_blue",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.11,
+        0.4,
+        0.8
+      ],
+      "transparency": 0,
+      "bbox": [
+        -134.1,
+        284.0,
+        7.65,
+        -90.1,
+        314.0,
+        9.25
+      ]
+    },
+    {
+      "name": "MachChuyenMuc_DemXung_ULN2803_PCB",
+      "label": "MachChuyenMuc_DemXung_ULN2803_PCB",
+      "category": "pcb_dark",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.34,
+        0.14,
+        0.48
+      ],
+      "transparency": 0,
+      "bbox": [
+        -82.1,
+        284.0,
+        7.65,
+        -44.1,
+        314.0,
+        9.25
+      ]
+    },
+    {
+      "name": "MachDe_RaChan_Driver_A4988_x3",
+      "label": "MachDe_RaChan_Driver_A4988_x3",
+      "category": "dc_black",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.13,
+        0.14,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        -138.1,
+        330.0,
+        7.65,
+        -28.1,
+        372.0,
+        9.25
+      ]
+    },
+    {
+      "name": "Driver_Step42_A4988_DoTham_x3",
+      "label": "Driver_Step42_A4988_DoTham_x3",
+      "category": "kw11_red",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.68,
+        0.14,
+        0.18
+      ],
+      "transparency": 0,
+      "bbox": [
+        -128.7,
+        340.8,
+        17.9,
+        -37.5,
+        361.2,
+        25.2
+      ]
+    },
+    {
+      "name": "CauDauDay_Domino_5CongTac_KW11",
+      "label": "CauDauDay_Domino_5CongTac_KW11",
+      "category": "pcb_green",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.68,
+        0.34
+      ],
+      "transparency": 0,
+      "bbox": [
+        -22.1,
+        316.0,
+        4.75,
+        -10.1,
+        368.0,
+        15.75
+      ]
+    },
+    {
+      "name": "KepRuotGa_Phi12_TrucY_x4",
+      "label": "KepRuotGa_Phi12_TrucY_x4",
+      "category": "pcb_green",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.18,
+        0.78,
+        0.46
+      ],
+      "transparency": 0,
+      "bbox": [
+        -26.41,
+        112.0,
+        32.0,
+        526.41,
+        370.0,
+        49.5
+      ]
+    },
+    {
+      "name": "TayDanHuong_RuotGa_TrucY_x1",
+      "label": "TayDanHuong_RuotGa_TrucY_x1",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.98,
+        0.68,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        -30.6,
+        229.0,
+        30.0,
+        -0.1,
+        267.0,
+        60.08
+      ]
+    },
+    {
+      "name": "KepRuotGa_Phi12_TrucX_x2",
+      "label": "KepRuotGa_Phi12_TrucX_x2",
+      "category": "pcb_green",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.18,
+        0.78,
+        0.46
+      ],
+      "transparency": 0,
+      "bbox": [
+        130.0,
+        258.5,
+        119.0,
+        370.0,
+        286.41,
+        136.5
+      ]
+    },
+    {
+      "name": "TayDanHuong_RuotGa_TrucX_x1",
+      "label": "TayDanHuong_RuotGa_TrucX_x1",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.98,
+        0.68,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        49.0,
+        260.1,
+        117.0,
+        87.0,
+        290.6,
+        147.08
+      ]
+    },
+    {
+      "name": "OngRuotGa_Phi12_TrucY_Va_TrucX",
+      "label": "OngRuotGa_Phi12_TrucY_Va_TrucX",
+      "category": "drag_chain",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.16,
+        0.17,
+        0.2
+      ],
+      "transparency": 0,
+      "bbox": [
+        -49.88,
+        179.97,
+        34.0,
+        528.0,
+        528.16,
+        175.44
+      ]
+    },
+    {
+      "name": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
+      "label": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
+      "category": "wire_blue",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.44,
+        0.92
+      ],
+      "transparency": 0,
+      "bbox": [
+        -117.52,
+        366.35,
+        17.62,
+        474.6,
+        592.67,
+        45.21
+      ]
+    },
+    {
+      "name": "OcVit_Khung_KeGoc_M5_TNut",
+      "label": "OcVit_Khung_KeGoc_M5_TNut",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        5.25,
+        -24.52,
+        21.49,
+        494.75,
+        524.52,
+        44.75
+      ]
+    },
+    {
+      "name": "OcVit_ChanDe_KhoiDac_x4",
+      "label": "OcVit_ChanDe_KhoiDac_x4",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        -26.9,
+        31.0,
+        -7.05,
+        526.9,
+        469.0,
+        44.75
+      ]
+    },
+    {
+      "name": "OcVit_Step42_Va_Idler_TrucY",
+      "label": "OcVit_Step42_Va_Idler_TrucY",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        8.05,
+        -54.9,
+        35.25,
+        491.95,
+        568.55,
+        90.42
+      ]
+    },
+    {
+      "name": "OcVit_Step42_Va_Idler_TrucX",
+      "label": "OcVit_Step42_Va_Idler_TrucX",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        -41.45,
+        191.55,
+        132.05,
+        526.3,
+        254.75,
+        177.42
+      ]
+    },
+    {
+      "name": "OcVit_KepDamX_6OcM5_TNut",
+      "label": "OcVit_KepDamX_6OcM5_TNut",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        -32.7,
+        245.25,
+        103.59,
+        496.5,
+        282.66,
+        134.75
+      ]
+    },
+    {
+      "name": "OcVit_CongTac_KW11_TrucY",
+      "label": "OcVit_CongTac_KW11_TrucY",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        2.8,
+        2.5,
+        44.95,
+        497.2,
+        497.5,
+        64.6
+      ]
+    },
+    {
+      "name": "OcVit_CongTac_KW11_TrucX",
+      "label": "OcVit_CongTac_KW11_TrucX",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.78,
+        0.81,
+        0.85
+      ],
+      "transparency": 0,
+      "bbox": [
+        24.5,
+        242.8,
+        131.95,
+        475.5,
+        257.2,
+        151.6
+      ]
+    },
+    {
+      "name": "OcVit_GaChinhGoc_04D_TrenXeX",
+      "label": "OcVit_GaChinhGoc_04D_TrenXeX",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        230.94,
+        193.8,
+        123.3,
+        269.06,
+        237.8,
+        140.7
+      ]
+    },
+    {
+      "name": "OcVit_RuotGa_TrucX",
+      "label": "OcVit_RuotGa_TrucX",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        54.0,
+        255.05,
+        122.25,
+        365.0,
+        273.51,
+        131.75
+      ]
+    },
+    {
+      "name": "OcVit_HopDien_MangDay_CoDinh",
+      "label": "OcVit_HopDien_MangDay_CoDinh",
+      "category": "stainless",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.76,
+        0.79,
+        0.83
+      ],
+      "transparency": 0,
+      "bbox": [
+        -142.8,
+        117.0,
+        35.25,
+        509.01,
+        496.0,
+        60.55
+      ]
+    }
+  ],
+  "stl_bom_500x500": [
+    {
+      "file": "01_Support_Foot_2020_SolidBlock_x8.stl",
+      "qty_500x500": 4,
+      "note": "4 góc"
+    },
+    {
+      "file": "02_Y_Gantry_Carriage_2020_Left_x1.stl",
+      "qty_500x500": 1,
+      "note": "Má trượt Y trái"
+    },
+    {
+      "file": "03_Y_Gantry_Carriage_2020_Right_x1.stl",
+      "qty_500x500": 1,
+      "note": "Má trượt Y phải"
+    },
+    {
+      "file": "04A_X_Wheel_Carriage_Direct_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "Xe trượt X gọn (bắt thẳng 4 ốc M3, bỏ 04D)"
+    },
+    {
+      "file": "04E_Luckfox_Compact_Direct_x1.stl",
+      "qty_500x500": 1,
+      "note": "Hộp Luckfox RV1106 gọn 84x78x33mm (-47% thể tích)"
+    },
+    {
+      "file": "04F_Luckfox_Compact_Lid_3010_x1.stl",
+      "qty_500x500": 1,
+      "note": "Nắp quạt 3010 mỏng 10mm"
+    },
+    {
+      "file": "05_Step42_Motor_Mount_2020_SolidBlock_x3.stl",
+      "qty_500x500": 2,
+      "note": "2x trục Y (ngoài biên Y=500)"
+    },
+    {
+      "file": "05B_Step42_Outboard_X_Mount_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "1x trục X ngoài biên (X=-46..22, tăng hành trình X)"
+    },
+    {
+      "file": "06_GT2_Idler_Roller_2020_SolidBlock_x3.stl",
+      "qty_500x500": 2,
+      "note": "2x trục Y (ngoài biên Y=0)"
+    },
+    {
+      "file": "06B_GT2_Outboard_X_Idler_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "1x trục X ngoài biên (X=480..532, tăng hành trình X)"
+    },
+    {
+      "file": "07_KW11_Compact_MaxTravel_2020_x5.stl",
+      "qty_500x500": 5,
+      "note": "Gá công tắc KW11 sát biên tăng tối đa hành trình"
+    },
+    {
+      "file": "10A_Enclosed_Driver_And_12V_PSU_Box_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "Hộp kín nguồn tổ ong 12V & driver"
+    },
+    {
+      "file": "10B_Full_Driver_And_12V_PSU_Vent_Lid_x1.stl",
+      "qty_500x500": 1,
+      "note": "Nắp che khe gió hộp điện"
+    },
+    {
+      "file": "11_KepRuotGa_Phi12_2020_x6.stl",
+      "qty_500x500": 6,
+      "note": "Kẹp chữ C ruột gà Ø12mm"
+    },
+    {
+      "file": "12_TayDanHuong_RuotGa_Cong_2020_x2.stl",
+      "qty_500x500": 2,
+      "note": "Tay đỡ cong ruột gà Ø12mm"
+    }
+  ]
+}

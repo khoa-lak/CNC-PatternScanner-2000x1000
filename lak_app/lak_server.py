@@ -124,6 +124,7 @@ class LAKStudioHub:
         self.scanner = LAKRealtimeScannerEngine(self.cfg, self.gantry, on_scan_event=self._on_engine_update)
         self.exporter = LAKCadExporter(self.cfg)
         self.camera_mgr = LAKLiveCameraManager(self.cfg, self.gantry, self.scanner)
+        self.scanner.attach_camera_manager(self.camera_mgr)
 
     def _on_engine_update(self, _payload: Dict[str, Any]) -> None:
         self._dirty_flag = True

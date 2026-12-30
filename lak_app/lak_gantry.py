@@ -142,42 +142,65 @@ class LAKGantryController:
         host = (self.cfg.board_ip or "").strip() or self.cfg.get_chip_profile().get("default_board_ip", "172.32.0.93")
         return f"http://{host}:{int(self.cfg.board_port)}"
 
-    def _remote_request(self, method: str, path: str, payload: Optional[Dict[str, Any]] = None, timeout: float = 0.8) -> Dict[str, Any]:
+    def _remote_request(
+        self,
+        method: str,
+        path: str,
+        payload: Optional[Dict[str, Any]] = None,
+        timeout: float = 2.2,
+        retries: int = 3,
+    ) -> Dict[str, Any]:
         url = self._remote_base_url() + path
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
         headers = {"Content-Type": "application/json"} if data is not None else {}
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        last_exc: Optional[Exception] = None
+        for attempt in range(max(1, retries)):
+            try:
+                req = urllib.request.Request(url, data=data, headers=headers, method=method)
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except Exception as exc:
+                last_exc = exc
+                if attempt + 1 < retries:
+                    time.sleep(0.08 * (attempt + 1))
+        raise last_exc if last_exc is not None else RuntimeError("Remote board request failed")
 
     def probe_remote_board(self, quiet: bool = False) -> Dict[str, Any]:
-        """Tests live HTTP connection to `lak_rv1106_daemon` / `lak_board_agent.py` on Luckfox RV1106 or Pi 3."""
-        try:
-            st = self._remote_request("GET", "/api/status", timeout=0.9)
-            if st.get("ok"):
+        """Tests live HTTP connection to `lak_board_agent.py` on Luckfox RV1106 or Pi 3 (with automatic LAN DHCP IP discovery!)."""
+        for attempt_idx in range(2):
+            try:
+                st = self._remote_request("GET", "/api/status", timeout=1.2, retries=1)
+                if st.get("ok"):
+                    with self._lock:
+                        self.remote_connected = True
+                        self.simulate = False
+                        if "mpos" in st:
+                            self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
+                            self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
+                        self.is_homed = bool(st.get("is_homed", self.is_homed))
+                        self.motors_enabled = bool(st.get("motors_enabled", True))
+                        self.ring_led_on = bool(st.get("ring_led_on", False))
+                    self.sync_remote_machine_config(quiet=True)
+                    if not quiet:
+                        self.log(f"[BOARD] Đã kết nối thành công tới bo thực tại {self._remote_base_url()} ({st.get('board_id')})!")
+                    return {"ok": True, "remote": st, "url": self._remote_base_url()}
+            except Exception as exc:
+                if attempt_idx == 0:
+                    old_ip = self.cfg.board_ip
+                    new_ip = self.cfg.auto_discover_board_ip()
+                    if new_ip and new_ip != old_ip:
+                        self.log(f"[AUTO-IP] Phát hiện bo đổi IP DHCP mới: {old_ip} -> {new_ip} (Đã tự động cập nhật!).")
+                        continue
                 with self._lock:
-                    self.remote_connected = True
-                    self.simulate = False
-                    if "mpos" in st:
-                        self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
-                        self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
-                    self.is_homed = bool(st.get("is_homed", self.is_homed))
-                    self.motors_enabled = bool(st.get("motors_enabled", True))
-                    self.ring_led_on = bool(st.get("ring_led_on", False))
+                    self.remote_connected = False
+                    if self._gpio is None:
+                        self.simulate = True
                 if not quiet:
-                    self.log(f"[BOARD] Đã kết nối thành công tới bo thực tại {self._remote_base_url()} ({st.get('board_id')})!")
-                return {"ok": True, "remote": st, "url": self._remote_base_url()}
-        except Exception as exc:
-            with self._lock:
-                self.remote_connected = False
-                if self._gpio is None:
-                    self.simulate = True
-            if not quiet:
-                self.log(
-                    f"[BOARD] Chưa phản hồi từ {self._remote_base_url()} ({exc}) -> Tạm chạy chế độ Mô Phỏng.",
-                    level="WARN",
-                )
-            return {"ok": False, "error": str(exc), "url": self._remote_base_url()}
+                    self.log(
+                        f"[BOARD] Chưa phản hồi từ {self._remote_base_url()} ({exc}) -> Tạm chạy chế độ Mô Phỏng.",
+                        level="WARN",
+                    )
+                return {"ok": False, "error": str(exc), "url": self._remote_base_url()}
         return {"ok": False, "error": "Invalid board response", "url": self._remote_base_url()}
 
     def _select_gpio_backend(self, chip_id: str) -> Any:
@@ -206,6 +229,48 @@ class LAKGantryController:
             f"Đã chuyển bo điều khiển sang [{prof['display_name']}] — {prof['board_model']} | {prof['pinout_summary']}"
         )
         return prof
+
+    def sync_remote_machine_config(self, quiet: bool = True) -> None:
+        """Pushes declared machine travel limits, steps/mm, per-axis DIR inversion & limit flags to `/api/config`."""
+        if not self.remote_connected:
+            return
+        try:
+            self._remote_request(
+                "POST",
+                "/api/config",
+                {
+                    "max_x_mm": float(self.cfg.max_travel_x_mm),
+                    "max_y_mm": float(self.cfg.max_travel_y_mm),
+                    "steps_per_mm_x": float(self.cfg.steps_per_mm_x),
+                    "steps_per_mm_y": float(self.cfg.steps_per_mm_y),
+                    "hard_limits_enabled": bool(self.cfg.hard_limits_enabled),
+                    "invert_dir_x": bool(self.cfg.invert_dir_x),
+                    "invert_dir_y1": bool(self.cfg.invert_dir_y1),
+                    "invert_dir_y2": bool(self.cfg.invert_dir_y2),
+                },
+                timeout=1.0,
+                retries=1,
+            )
+        except Exception as exc:
+            if not quiet:
+                self.log(f"[BOARD] Bo chưa hỗ trợ đồng bộ nóng /api/config ({exc}).", level="WARN")
+
+    def on_machine_dimensions_changed(self) -> None:
+        """Safely clamps simulated gantry position inside newly declared machine travel & syncs remote board."""
+        with self._lock:
+            mx, my = self.mpos_mm
+            if self.simulate:
+                cx = max(0.0, min(self.cfg.max_travel_x_mm, mx))
+                cy = max(0.0, min(self.cfg.max_travel_y_mm, my))
+                self.x_steps = int(round(cx * self.cfg.steps_per_mm_x))
+                self.y_steps = int(round(cy * self.cfg.steps_per_mm_y))
+            self.wcs_offset_x_mm = max(0.0, min(self.cfg.max_travel_x_mm, self.wcs_offset_x_mm))
+            self.wcs_offset_y_mm = max(0.0, min(self.cfg.max_travel_y_mm, self.wcs_offset_y_mm))
+        self.sync_remote_machine_config(quiet=True)
+        self.log(
+            f"[KHỔ MÁY] Đã áp dụng [{self.cfg.machine_name}] — Khổ bàn: {self.cfg.bed_width_x_mm:g}×{self.cfg.bed_length_y_mm:g} mm | "
+            f"Hành trình thực: X={self.cfg.max_travel_x_mm:g} × Y={self.cfg.max_travel_y_mm:g} mm."
+        )
 
     def _init_hardware_gpio(self) -> None:
         g = self._gpio
@@ -457,12 +522,14 @@ class LAKGantryController:
         speed_mm_s: float,
         ignore_soft_limits: bool = False,
         apply_override: bool = True,
+        y_axis_mode: str = "both",
     ) -> bool:
         """
         Smooth linear move to absolute machine coordinates `(target_x_mm, target_y_mm)`.
-        Returns True if completed, False if aborted.
+        Note: Soft-limits `[0 .. max_travel]` ONLY clamp AFTER Homing (`self.is_homed == True`),
+        so before Homing the operator can freely jog `X-`, `X+`, `Y-`, `Y+` in any direction!
         """
-        if not ignore_soft_limits and self.cfg.soft_limits_enabled:
+        if (not ignore_soft_limits) and self.cfg.soft_limits_enabled and self.is_homed:
             target_x_mm = max(0.0, min(self.cfg.max_travel_x_mm, target_x_mm))
             target_y_mm = max(0.0, min(self.cfg.max_travel_y_mm, target_y_mm))
 
@@ -473,15 +540,32 @@ class LAKGantryController:
         if dist < 1e-3:
             return True
 
+        if self.cfg.connection_mode == "remote_board" and not self.remote_connected:
+            self.probe_remote_board(quiet=True)
+
         if self.remote_connected:
             ov = (self.feed_override_pct / 100.0) if apply_override else 1.0
             eff_spd = max(2.0, min(self.cfg.max_feed_mm_s, speed_mm_s * ov))
             self.current_feed_mm_s = eff_spd
             try:
-                self._remote_request("POST", "/api/move", {"x": target_x_mm, "y": target_y_mm, "speed": eff_spd}, timeout=0.8)
+                self._remote_request(
+                    "POST",
+                    "/api/move",
+                    {"x": target_x_mm, "y": target_y_mm, "speed": eff_spd, "y_axis_mode": y_axis_mode},
+                    timeout=2.5,
+                    retries=3,
+                )
+                consec_poll_err = 0
                 while not self._abort_flag.is_set():
-                    time.sleep(0.05)
-                    st = self._remote_request("GET", "/api/status", timeout=0.8)
+                    time.sleep(0.075)
+                    try:
+                        st = self._remote_request("GET", "/api/status", timeout=2.2, retries=2)
+                        consec_poll_err = 0
+                    except Exception as poll_exc:
+                        consec_poll_err += 1
+                        if consec_poll_err >= 5:
+                            raise poll_exc
+                        continue
                     with self._lock:
                         self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
                         self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
@@ -494,7 +578,7 @@ class LAKGantryController:
                         return False
                     if st.get("state") == "IDLE":
                         return True
-                self._remote_request("POST", "/api/stop", {}, timeout=0.5)
+                self._remote_request("POST", "/api/stop", {}, timeout=1.2, retries=2)
                 return False
             except Exception as exc:
                 self.log(f"[BOARD] Lỗi truyền lệnh tới bo thực ({exc})!", level="ERROR")
@@ -607,13 +691,15 @@ class LAKGantryController:
         axes_u = axes.upper()
 
         def _do_home():
-            self.log(f"Bắt đầu quy trình Homing & Tự Căn Vuông Góc Dual-Y ({axes_u}) với công tắc [KW11-3Z-2]...")
+            self.log(f"Bắt đầu quy trình Homing trục [{axes_u}] với công tắc [KW11-3Z-2]...")
+            if self.cfg.connection_mode == "remote_board" and not self.remote_connected:
+                self.probe_remote_board(quiet=True)
             if self.remote_connected:
                 try:
-                    self._remote_request("POST", "/api/home", {}, timeout=0.8)
+                    self._remote_request("POST", "/api/home", {"axes": axes_u}, timeout=1.2)
                     while not self._abort_flag.is_set():
                         time.sleep(0.08)
-                        st = self._remote_request("GET", "/api/status", timeout=0.8)
+                        st = self._remote_request("GET", "/api/status", timeout=1.5)
                         with self._lock:
                             self.x_steps = int(round(float(st["mpos"]["x"]) * self.cfg.steps_per_mm_x))
                             self.y_steps = int(round(float(st["mpos"]["y"]) * self.cfg.steps_per_mm_y))
@@ -623,14 +709,16 @@ class LAKGantryController:
                         self._emit_telemetry()
                         if st.get("state") == "IDLE":
                             with self._lock:
-                                self.is_homed = True
-                            self.log("Homing trên bo thực hoàn tất 100%! Gốc máy MPos = (0.00, 0.00) mm.")
+                                if axes_u in ("ALL", "XY"):
+                                    self.is_homed = bool(st.get("is_homed", True))
+                            mx_h, my_h = self.mpos_mm
+                            self.log(f"Homing trục [{axes_u}] trên bo thực hoàn tất! MPos = ({mx_h:.2f}, {my_h:.2f}) mm.")
                             return
                 except Exception as exc:
-                    self.log(f"[BOARD] Lỗi Homing trên bo thực: {exc}", level="ERROR")
+                    self.log(f"[BOARD] Lỗi Homing trục [{axes_u}] trên bo thực: {exc}", level="ERROR")
                 return
             mx, my = self.mpos_mm
-            if axes_u in ("ALL", "Y", "XY"):
+            if axes_u in ("ALL", "Y", "XY", "Y1", "Y2"):
                 # Stage 1 fast approach to Y=0
                 if not self.move_linear_blocking(mx, 0.0, self.cfg.homing_fast_mm_s * 2.2, ignore_soft_limits=True, apply_override=False):
                     return
@@ -666,21 +754,52 @@ class LAKGantryController:
                 self.log("X-Axis Homing hoàn tất trên KW11_X_HOME -> X = 0.00 mm.")
 
             with self._lock:
-                self.is_homed = True
-            self.log("Homing hoàn tất 100%! Gốc máy MPos = (0.00, 0.00) mm.")
+                if axes_u in ("ALL", "XY"):
+                    self.is_homed = True
+            mx_f, my_f = self.mpos_mm
+            self.log(f"Homing trục [{axes_u}] hoàn tất! MPos = ({mx_f:.2f}, {my_f:.2f}) mm.")
 
         self._launch_background_motion(_do_home, "HOMING")
 
-    def jog_async(self, dx_mm: float, dy_mm: float, speed_mm_s: Optional[float] = None) -> None:
+    def jog_async(self, dx_mm: float, dy_mm: float, speed_mm_s: Optional[float] = None, y_axis_mode: str = "both") -> None:
         spd = float(speed_mm_s or self.cfg.default_jog_mm_s)
         mx, my = self.mpos_mm
         tx = mx + float(dx_mm)
         ty = my + float(dy_mm)
 
         def _do_jog():
-            self.move_linear_blocking(tx, ty, spd, ignore_soft_limits=False, apply_override=True)
+            if y_axis_mode in ("y1", "y2") and abs(dy_mm) > 1e-6:
+                self.log(f"[TRỤC LẺ {y_axis_mode.upper()}] Jog riêng motor {y_axis_mode.upper()} ΔY={dy_mm:+.2f} mm...")
+            self.move_linear_blocking(tx, ty, spd, ignore_soft_limits=False, apply_override=True, y_axis_mode=y_axis_mode)
 
         self._launch_background_motion(_do_jog, "JOG")
+
+    def goto_axis_async(
+        self,
+        axis: str,
+        target_mm: float,
+        use_work_coords: bool = False,
+        speed_mm_s: Optional[float] = None,
+        y_axis_mode: str = "both",
+    ) -> None:
+        """Moves ONLY X-axis or ONLY Y-axis (Y1+Y2, Y1, or Y2) independently without disturbing the other axis!"""
+        spd = float(speed_mm_s or self.cfg.default_jog_mm_s)
+        mx, my = self.mpos_mm
+        ax_u = axis.upper()
+        tx, ty = mx, my
+        if ax_u == "X":
+            tx = float(target_mm) + (self.wcs_offset_x_mm if use_work_coords else 0.0)
+        elif ax_u in ("Y", "Y1", "Y2"):
+            ty = float(target_mm) + (self.wcs_offset_y_mm if use_work_coords else 0.0)
+            if ax_u in ("Y1", "Y2"):
+                y_axis_mode = ax_u.lower()
+
+        def _do_single_goto():
+            coord_tag = "WPos" if use_work_coords else "MPos"
+            self.log(f"[TRỤC {ax_u}] Di chuyển riêng trục {ax_u} tới {coord_tag} = {target_mm:.2f} mm @ {spd:.0f} mm/s...")
+            self.move_linear_blocking(tx, ty, spd, y_axis_mode=y_axis_mode)
+
+        self._launch_background_motion(_do_single_goto, "RUN")
 
     def goto_async(self, x_mm: float, y_mm: float, use_work_coords: bool = False, speed_mm_s: Optional[float] = None) -> None:
         spd = float(speed_mm_s or self.cfg.default_jog_mm_s)

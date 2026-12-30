@@ -138,6 +138,10 @@ class BoardController:
         self.steps_per_mm_y = 80.0
         self.max_x_mm = 850.0
         self.max_y_mm = 1850.0
+        self.hard_limits_enabled = True
+        self.invert_dir_x = False
+        self.invert_dir_y1 = False
+        self.invert_dir_y2 = False
 
         self._lock = threading.RLock()
         self._abort = threading.Event()
@@ -215,9 +219,19 @@ class BoardController:
             if self.state != "ALARM":
                 self.state = "IDLE"
 
-    def move_blocking(self, target_x_mm: float, target_y_mm: float, speed_mm_s: float, ignore_limits: bool = False) -> bool:
+    def move_blocking(
+        self,
+        target_x_mm: float,
+        target_y_mm: float,
+        speed_mm_s: float,
+        ignore_limits: bool = False,
+        y_axis_mode: str = "both",
+    ) -> bool:
         nx = int(round(target_x_mm * self.steps_per_mm_x)) - self.x_steps
         ny = int(round(target_y_mm * self.steps_per_mm_y)) - self.y_steps
+        ymode = (y_axis_mode or "both").lower()
+        drive_y1 = ymode in ("both", "y1")
+        drive_y2 = ymode in ("both", "y2")
         total = max(abs(nx), abs(ny))
         if total == 0:
             return True
@@ -226,22 +240,27 @@ class BoardController:
         spd = max(2.0, min(150.0, float(speed_mm_s)))
         dt = (dist / spd) / total
 
-        self._write_pin(self.pins["pin_x_dir"], 1 if nx >= 0 else 0)
-        self._write_pin(self.pins["pin_y1_dir"], 1 if ny >= 0 else 0)
-        self._write_pin(self.pins["pin_y2_dir"], 1 if ny >= 0 else 0)
+        dir_x_val = (1 if nx >= 0 else 0) ^ (1 if self.invert_dir_x else 0)
+        dir_y1_val = (1 if ny >= 0 else 0) ^ (1 if self.invert_dir_y1 else 0)
+        dir_y2_val = (1 if ny >= 0 else 0) ^ (1 if self.invert_dir_y2 else 0)
+        self._write_pin(self.pins["pin_x_dir"], dir_x_val)
+        self._write_pin(self.pins["pin_y1_dir"], dir_y1_val)
+        self._write_pin(self.pins["pin_y2_dir"], dir_y2_val)
 
         acc_x, acc_y = 0, 0
         ax, ay = abs(nx), abs(ny)
         sx = 1 if nx >= 0 else -1
         sy = 1 if ny >= 0 else -1
+        t_start = time.perf_counter()
+        chk_lim = (not ignore_limits) and self.hard_limits_enabled and self.hw_ready
 
         for i in range(total):
             if self._abort.is_set():
                 return False
-            if not ignore_limits and (i & 15 == 0) and self.hw_ready:
+            if chk_lim and (i & 31 == 0):
                 sw = self.read_switches()
                 if (nx > 0 and sw["x_max"]) or (nx < 0 and sw["x_home"]) or \
-                   (ny > 0 and sw["y_max"]) or (ny < 0 and sw["y1_home"]):
+                   (ny > 0 and sw["y_max"]) or (ny < 0 and ((drive_y1 and sw["y1_home"]) or (drive_y2 and sw["y2_home"]))):
                     self.state = "ALARM"
                     self.alarm_reason = "KW11-3Z-2 Limit Switch Triggered!"
                     return False
@@ -256,90 +275,132 @@ class BoardController:
                 self.x_steps += sx
             if do_y:
                 acc_y -= total
-                self._write_pin(self.pins["pin_y1_step"], 1)
-                self._write_pin(self.pins["pin_y2_step"], 1)
+                if drive_y1:
+                    self._write_pin(self.pins["pin_y1_step"], 1)
+                if drive_y2:
+                    self._write_pin(self.pins["pin_y2_step"], 1)
                 self.y_steps += sy
 
-            time.sleep(0.000005)
+            # Linux sysfs write syscall already provides ~10 us HIGH pulse (> 1.0 us A4988 spec) without timer slack!
             if do_x:
                 self._write_pin(self.pins["pin_x_step"], 0)
             if do_y:
-                self._write_pin(self.pins["pin_y1_step"], 0)
-                self._write_pin(self.pins["pin_y2_step"], 0)
-            time.sleep(max(0.0, dt - 0.000005))
+                if drive_y1:
+                    self._write_pin(self.pins["pin_y1_step"], 0)
+                if drive_y2:
+                    self._write_pin(self.pins["pin_y2_step"], 0)
+
+            target_t = t_start + (i + 1) * dt
+            rem = target_t - time.perf_counter()
+            if rem > 0.0012:
+                time.sleep(rem - 0.0005)
+            elif rem > 0.0:
+                while time.perf_counter() < target_t:
+                    pass
         return True
 
-    def start_move_async(self, target_x_mm: float, target_y_mm: float, speed_mm_s: float) -> None:
+    def start_move_async(self, target_x_mm: float, target_y_mm: float, speed_mm_s: float, y_axis_mode: str = "both") -> None:
         self._abort.clear()
         self.set_motors(True)
         self.state = "RUN"
 
         def _run():
             try:
-                self.move_blocking(target_x_mm, target_y_mm, speed_mm_s, False)
+                self.move_blocking(target_x_mm, target_y_mm, speed_mm_s, False, y_axis_mode=y_axis_mode)
             finally:
                 if self.state != "ALARM":
                     self.state = "IDLE"
 
         threading.Thread(target=_run, daemon=True).start()
 
-    def start_home_async(self) -> None:
+    def start_home_async(self, axes: str = "ALL") -> None:
         self._abort.clear()
         self.set_motors(True)
         self.state = "HOMING"
+        ax_u = (axes or "ALL").upper()
 
         def _home():
             try:
+                do_y1 = ax_u in ("ALL", "XY", "Y", "Y1")
+                do_y2 = ax_u in ("ALL", "XY", "Y", "Y2")
+                do_x = ax_u in ("ALL", "XY", "X")
                 if not self.hw_ready:
-                    time.sleep(0.4)
-                    self.x_steps = 0
-                    self.y_steps = 0
-                    self.is_homed = True
+                    time.sleep(0.3)
+                    if do_x:
+                        self.x_steps = 0
+                    if do_y1 or do_y2:
+                        self.y_steps = 0
+                    if do_x and (do_y1 or do_y2):
+                        self.is_homed = True
                     return
-                # Dual-Y independent auto-squaring onto KW11_Y1_HOME & KW11_Y2_HOME
-                for spd, backoff in [(40.0, 6.0), (6.0, 0.0)]:
-                    self._write_pin(self.pins["pin_y1_dir"], 0)
-                    self._write_pin(self.pins["pin_y2_dir"], 0)
-                    dt = 1.0 / (spd * self.steps_per_mm_y)
-                    y1_ok, y2_ok = False, False
-                    for _ in range(int(self.max_y_mm * self.steps_per_mm_y * 1.1)):
-                        if self._abort.is_set():
-                            return
-                        if not y1_ok and self._read_pin(self.pins["pin_kw11_y1_home"]) == 1:
-                            y1_ok = True
-                        if not y2_ok and self._read_pin(self.pins["pin_kw11_y2_home"]) == 1:
-                            y2_ok = True
-                        if y1_ok and y2_ok:
-                            break
-                        if not y1_ok:
-                            self._write_pin(self.pins["pin_y1_step"], 1)
-                        if not y2_ok:
-                            self._write_pin(self.pins["pin_y2_step"], 1)
-                        time.sleep(0.000005)
-                        self._write_pin(self.pins["pin_y1_step"], 0)
-                        self._write_pin(self.pins["pin_y2_step"], 0)
-                        time.sleep(max(0.0, dt - 0.000005))
-                    self.y_steps = 0
-                    if backoff > 0:
-                        self.move_blocking(self.x_steps / self.steps_per_mm_x, backoff, 20.0, True)
+
+                # Per-axis or Dual-Y independent auto-squaring onto KW11_Y1_HOME & KW11_Y2_HOME
+                if do_y1 or do_y2:
+                    ym_bo = "both" if (do_y1 and do_y2) else ("y1" if do_y1 else "y2")
+                    for spd, backoff in [(40.0, 6.0), (6.0, 0.0)]:
+                        self._write_pin(self.pins["pin_y1_dir"], 1 if self.invert_dir_y1 else 0)
+                        self._write_pin(self.pins["pin_y2_dir"], 1 if self.invert_dir_y2 else 0)
+                        dt = 1.0 / (spd * self.steps_per_mm_y)
+                        y1_ok = not do_y1
+                        y2_ok = not do_y2
+                        t_h0 = time.perf_counter()
+                        max_y_steps = int(self.max_y_mm * self.steps_per_mm_y * 1.1)
+                        for si in range(max_y_steps):
+                            if self._abort.is_set():
+                                return
+                            if not y1_ok and self._read_pin(self.pins["pin_kw11_y1_home"]) == 1:
+                                y1_ok = True
+                            if not y2_ok and self._read_pin(self.pins["pin_kw11_y2_home"]) == 1:
+                                y2_ok = True
+                            if y1_ok and y2_ok:
+                                break
+                            if not y1_ok:
+                                self._write_pin(self.pins["pin_y1_step"], 1)
+                            if not y2_ok:
+                                self._write_pin(self.pins["pin_y2_step"], 1)
+                            if not y1_ok:
+                                self._write_pin(self.pins["pin_y1_step"], 0)
+                            if not y2_ok:
+                                self._write_pin(self.pins["pin_y2_step"], 0)
+                            target_t = t_h0 + (si + 1) * dt
+                            rem = target_t - time.perf_counter()
+                            if rem > 0.0012:
+                                time.sleep(rem - 0.0005)
+                            elif rem > 0.0:
+                                while time.perf_counter() < target_t:
+                                    pass
+                        self.y_steps = 0
+                        if backoff > 0:
+                            self.move_blocking(self.x_steps / self.steps_per_mm_x, backoff, 20.0, True, y_axis_mode=ym_bo)
 
                 # X-axis homing onto KW11_X_HOME
-                for spd, backoff in [(40.0, 6.0), (6.0, 0.0)]:
-                    self._write_pin(self.pins["pin_x_dir"], 0)
-                    dt = 1.0 / (spd * self.steps_per_mm_x)
-                    for _ in range(int(self.max_x_mm * self.steps_per_mm_x * 1.1)):
-                        if self._abort.is_set():
-                            return
-                        if self._read_pin(self.pins["pin_kw11_x_home"]) == 1:
-                            break
-                        self._write_pin(self.pins["pin_x_step"], 1)
-                        time.sleep(0.000005)
-                        self._write_pin(self.pins["pin_x_step"], 0)
-                        time.sleep(max(0.0, dt - 0.000005))
-                    self.x_steps = 0
-                    if backoff > 0:
-                        self.move_blocking(backoff, 0.0, 20.0, True)
-                self.is_homed = True
+                if do_x:
+                    for spd, backoff in [(40.0, 6.0), (6.0, 0.0)]:
+                        self._write_pin(self.pins["pin_x_dir"], 1 if self.invert_dir_x else 0)
+                        dt = 1.0 / (spd * self.steps_per_mm_x)
+                        t_hx = time.perf_counter()
+                        max_x_steps = int(self.max_x_mm * self.steps_per_mm_x * 1.1)
+                        for si in range(max_x_steps):
+                            if self._abort.is_set():
+                                return
+                            if self._read_pin(self.pins["pin_kw11_x_home"]) == 1:
+                                break
+                            self._write_pin(self.pins["pin_x_step"], 1)
+                            self._write_pin(self.pins["pin_x_step"], 0)
+                            target_t = t_hx + (si + 1) * dt
+                            rem = target_t - time.perf_counter()
+                            if rem > 0.0012:
+                                time.sleep(rem - 0.0005)
+                            elif rem > 0.0:
+                                while time.perf_counter() < target_t:
+                                    pass
+                        self.x_steps = 0
+                        if backoff > 0:
+                            cur_y_mm = self.y_steps / self.steps_per_mm_y
+                            self.move_blocking(backoff, cur_y_mm, 20.0, True)
+
+                if do_x and (do_y1 or do_y2):
+                    self.is_homed = True
             finally:
                 if self.state != "ALARM":
                     self.state = "IDLE"
@@ -423,10 +484,15 @@ class LAKAgentHTTPHandler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(ln).decode("utf-8") or "{}") if ln > 0 else {}
 
         if self.path == "/api/move":
-            CTRL.start_move_async(float(body.get("x", 0.0)), float(body.get("y", 0.0)), float(body.get("speed", 75.0)))
+            CTRL.start_move_async(
+                float(body.get("x", 0.0)),
+                float(body.get("y", 0.0)),
+                float(body.get("speed", 75.0)),
+                str(body.get("y_axis_mode", "both")),
+            )
             self._send_json(CTRL.status_dict())
         elif self.path == "/api/home":
-            CTRL.start_home_async()
+            CTRL.start_home_async(str(body.get("axes", "ALL")))
             self._send_json(CTRL.status_dict())
         elif self.path == "/api/stop":
             CTRL.stop()
@@ -441,6 +507,35 @@ class LAKAgentHTTPHandler(BaseHTTPRequestHandler):
             self._send_json(CTRL.status_dict())
         elif self.path == "/api/motors":
             CTRL.set_motors(bool(body.get("enabled", True)))
+            self._send_json(CTRL.status_dict())
+        elif self.path == "/api/config":
+            with CTRL._lock:
+                if "max_x_mm" in body:
+                    CTRL.max_x_mm = max(50.0, float(body["max_x_mm"]))
+                if "max_y_mm" in body:
+                    CTRL.max_y_mm = max(50.0, float(body["max_y_mm"]))
+                if "steps_per_mm_x" in body:
+                    old_spx = CTRL.steps_per_mm_x
+                    new_spx = max(1.0, float(body["steps_per_mm_x"]))
+                    if abs(new_spx - old_spx) > 1e-6:
+                        cur_x = CTRL.x_steps / old_spx
+                        CTRL.steps_per_mm_x = new_spx
+                        CTRL.x_steps = int(round(cur_x * new_spx))
+                if "steps_per_mm_y" in body:
+                    old_spy = CTRL.steps_per_mm_y
+                    new_spy = max(1.0, float(body["steps_per_mm_y"]))
+                    if abs(new_spy - old_spy) > 1e-6:
+                        cur_y = CTRL.y_steps / old_spy
+                        CTRL.steps_per_mm_y = new_spy
+                        CTRL.y_steps = int(round(cur_y * new_spy))
+                if "hard_limits_enabled" in body:
+                    CTRL.hard_limits_enabled = bool(body["hard_limits_enabled"])
+                if "invert_dir_x" in body:
+                    CTRL.invert_dir_x = bool(body["invert_dir_x"])
+                if "invert_dir_y1" in body:
+                    CTRL.invert_dir_y1 = bool(body["invert_dir_y1"])
+                if "invert_dir_y2" in body:
+                    CTRL.invert_dir_y2 = bool(body["invert_dir_y2"])
             self._send_json(CTRL.status_dict())
         else:
             self.send_error(404, "Unknown endpoint")
