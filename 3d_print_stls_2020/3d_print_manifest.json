@@ -284,13 +284,13 @@
     "qty": 1,
     "is_valid_solid": true,
     "num_faces": 144,
-    "bed_contact_area_mm2": 4756.0,
+    "bed_contact_area_mm2": 4755.6,
     "size_mm": [
-      88.0,
+      84.0,
       88.0,
       33.0
     ],
-    "volume_cm3": 79.61,
+    "volume_cm3": 79.5,
     "description": "Demo 500 - Hộp Luckfox gọn + khoang Relay + 4 lỗ M3 giữ COB60mm"
   },
   {
@@ -312,28 +312,14 @@
     "qty": 1,
     "is_valid_solid": true,
     "num_faces": 41,
-    "bed_contact_area_mm2": 5191.3,
+    "bed_contact_area_mm2": 4911.3,
     "size_mm": [
-      76.0,
+      72.0,
       70.0,
       18.3
     ],
-    "volume_cm3": 61.73,
-    "description": "Demo 500 - Ray trượt chỉnh cao tay ±20mm (40mm hành trình)"
-  },
-  {
-    "file": "04J_Thumb_Knob_M3_x2.stl",
-    "qty": 2,
-    "is_valid_solid": true,
-    "num_faces": 34,
-    "bed_contact_area_mm2": 226.6,
-    "size_mm": [
-      17.9,
-      17.9,
-      7.5
-    ],
-    "volume_cm3": 1.63,
-    "description": "Demo 500 - Núm vặn tay khía Ø18mm khóa M3 chỉnh cao"
+    "volume_cm3": 58.93,
+    "description": "Demo 500 - Ray trượt đứng 72mm chỉnh cao ±20mm (ốc lục giác M3x14 âm)"
   },
   {
     "file": "04F_Luckfox_Compact_Lid_3010_x1.stl",

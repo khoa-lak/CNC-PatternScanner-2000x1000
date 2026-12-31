@@ -982,9 +982,10 @@ def make_part_04e_luckfox_compact_direct():
       - Dedicated FRONT `1-Ch 5V Relay` bay + `COB 60mm` pocket w/ `4x M3` screw-down retainer ring `04G`.
     """
     box = Part.makeBox(84.0, 78.0, 33.0, App.Vector(-42.0, -107.5, 114.0))
-    # 2x full-height side Z-guide clamping flanges wrapping `04H_Z_Rail` (`X = ±38.0`, 0.30mm smooth slip fit!)
-    flange_l = Part.makeBox(5.7, 10.1, 33.0, App.Vector(-44.0, -29.6, 114.0))
-    flange_r = Part.makeBox(5.7, 10.1, 33.0, App.Vector(38.3, -29.6, 114.0))
+    # 2x **100% FLUSH** rear Z-guide flanges (coplanar with outer walls X = ±42.0 -> ZERO stepped bumps!).
+    # Inner face sits at X = ±36.3 (0.30mm smooth slip fit over narrowed 72.0mm `04H_Z_Rail`!).
+    flange_l = Part.makeBox(5.7, 10.1, 33.0, App.Vector(-42.0, -29.6, 114.0))
+    flange_r = Part.makeBox(5.7, 10.1, 33.0, App.Vector(36.3, -29.6, 114.0))
     box = box.fuse(flange_l).fuse(flange_r)
     # Inner cavity: X = -38..+38 (76mm), Y = -103.5..-33.5 (70mm), Z = 122.0..149.0
     box = box.cut(Part.makeBox(76.0, 70.0, 28.0, App.Vector(-38.0, -103.5, 122.0)))
@@ -1040,10 +1041,13 @@ def make_part_04e_luckfox_compact_direct():
             rst = Part.makeCylinder(2.8, 10.0, App.Vector(dx_rv, rv_cy + dy_rv, 121.5))
             box = box.fuse(rst).cut(Part.makeCylinder(R_M2, 13.0, App.Vector(dx_rv, rv_cy + dy_rv, 120.5)))
 
-    # 2x Horizontal M3 Hand-Knob Locking Bores through side Z-guide flanges (`Y = -24.5, Z = 136.0`)
-    # Aligns 100% with `04H_Z_Rail`'s vertical 46mm slots when `04E` is placed at `dy = -10.0 mm`!
-    box = box.cut(Part.makeCylinder(R_M3, 10.0, App.Vector(-46.0, -24.5, 136.0), App.Vector(1, 0, 0)))
-    box = box.cut(Part.makeCylinder(R_M3, 10.0, App.Vector(36.0, -24.5, 136.0), App.Vector(1, 0, 0)))
+    # 2x Recessed Flush M3 Allen Socket Locking Bores through side Z-guide flanges (`Y = -24.5, Z = 136.0`)
+    # Counterbored 2.2mm deep so `M3x14` socket heads sit **100% FLUSH** inside `X = ±42.0` (0 protruding knobs,
+    # 0 clash with `02B`/`03`/`KW11` even at full Z = -20mm down-travel!).
+    box = box.cut(Part.makeCylinder(R_M3, 10.0, App.Vector(-44.0, -24.5, 136.0), App.Vector(1, 0, 0)))
+    box = box.cut(Part.makeCylinder(R_M3_CB, 2.3, App.Vector(-42.1, -24.5, 136.0), App.Vector(1, 0, 0)))
+    box = box.cut(Part.makeCylinder(R_M3, 10.0, App.Vector(34.0, -24.5, 136.0), App.Vector(1, 0, 0)))
+    box = box.cut(Part.makeCylinder(R_M3_CB, 2.3, App.Vector(39.8, -24.5, 136.0), App.Vector(1, 0, 0)))
 
     # Side Windows: +X RJ45, -X USB-C, +Y Top Conduit Cable Notch
     box = box.cut(Part.makeBox(8.0, 16.0, 13.0, App.Vector(36.0, rv_cy - 8.0, 132.5)))
@@ -1062,16 +1066,16 @@ def make_part_04e_luckfox_compact_direct():
 def make_part_04h_z_rail_plate():
     """
     04H_Z_Rail_Plate_x1.stl
-    Rigid Manual Z-Height Rail (`76.0 x 18.25 x 70.0 mm`, `Z = 98.0..168.0`, **`±20 mm = 40.0 mm` vertical travel**):
+    Slimmer Flush-Fit Manual Z-Height Rail (`72.0 x 18.25 x 70.0 mm`, `Z = 98.0..168.0`, **`±20 mm = 40.0 mm` travel**):
+      - Narrowed to **`72.0 mm` (`X = -36..+36`)** so `04E`'s side clamping walls stay **100% FLUSH** at `X = ±42.0`
+        (zero stepped bumps, zero protruding knobs -> `0.000 mm3` clash at Z = -20 / 0 / +20 mm across full X travel!).
       - Bolts directly onto `04A_Direct`'s 4 existing `M3` holes (`X = ±16.0, Z = 126.0 & 138.0`) with
-        4x recessed `M3x14` socket bolts (flush behind `04E`'s flat rear wall `Y = -39.5`!).
-      - Rear spacer (`X = -25..+25`) stays `2.2 mm` clear of ALL 4 X-carriage V-wheel nuts (`X = ±27.2`).
-      - Front rail cheeks (`X = ±38.0, Y = -39.5..-29.5`) hold **2x `46 mm` vertical `M3` clamp slots** (`Z = 112..158`)
-        with internal non-rotating **`M3` hex-nut tracks** (`drop-in` from top!).
+        4x recessed `M3x20` socket bolts (flush behind `04E`'s flat rear wall `Y = -39.5`!).
+      - Left & Right `46 mm` vertical `M3` slots (`Z = 112..158`) with drop-in non-rotating **`M3` hex-nut tracks**.
       - Prints 100% flat on `Y = -39.5` face with ZERO supports!
     """
     spacer = Part.makeBox(50.0, 8.25, 34.0, App.Vector(-25.0, -29.5, 115.0))
-    rail = Part.makeBox(76.0, 10.0, 70.0, App.Vector(-38.0, -39.5, 98.0))
+    rail = Part.makeBox(72.0, 10.0, 70.0, App.Vector(-36.0, -39.5, 98.0))
     solid = spacer.fuse(rail)
 
     # 4x Flush Counterbored M3 mounting bolts aligned to `04A` (`X = ±16.0, Z = 126.0 & 138.0`)
@@ -1081,11 +1085,10 @@ def make_part_04h_z_rail_plate():
             solid = solid.cut(Part.makeCylinder(R_M3_CB, 7.5, App.Vector(xm, -40.5, zm), App.Vector(0, 1, 0)))
 
     # Left & Right 46mm Vertical M3 Clamp Slots (`Z = 112..158`, `Y = -36.2..-32.8`) + captive M3 hex-nut tracks!
-    # Nuts drop cleanly straight down from open top (`Z = 169.0 -> 112.0`), zero wobble!
     for sx in (-1.0, 1.0):
-        x_slot0 = 28.0 if sx > 0 else -39.0
+        x_slot0 = 26.0 if sx > 0 else -37.0
         solid = solid.cut(Part.makeBox(11.0, 3.4, 46.0, App.Vector(x_slot0, -36.2, 112.0)))
-        x_nut0 = 27.6 if sx > 0 else -30.4
+        x_nut0 = 25.6 if sx > 0 else -28.4
         solid = solid.cut(Part.makeBox(2.8, 5.8, 58.0, App.Vector(x_nut0, -37.4, 111.0)))
 
     return solid.removeSplitter()

@@ -668,17 +668,10 @@ def build_demo_500x500(enable_gui=True):
             fasteners_x_head.append(base.make_socket_bolt((cx_pos + xm, gy - 33.0, zm), (0, 1, 0), 2.85, 20.8, 5.4, 2.2))
             fasteners_x_head.append(base.make_hex_nut((cx_pos + xm, gy - 12.2, zm), (0, -1, 0), 5.3, 2.1, 2.95))
 
-    # 2x Ergonomic Ø18mm Knurled Thumb-Knobs + M3x18 bolts + captive hex nuts inside `04H` tracks!
-    knob_proto = lib.make_part_04j_thumb_knob_m3()
-    knobs_z = []
+    # 2x Recessed Flush M3x14 Allen Socket Bolts clamping `04E` seamlessly onto `04H` (NO protruding knobs!)
     for sx in (-1.0, 1.0):
-        kn = knob_proto.copy()
-        kn.rotate(App.Vector(0, 0, 0), App.Vector(0, 1, 0), 90.0 if sx > 0 else -90.0)
-        kn.translate(App.Vector(cx_pos + sx * 44.1, gy - 34.5, 136.0))
-        knobs_z.append(kn)
-        fasteners_x_head.append(base.make_socket_bolt((cx_pos + sx * 48.0, gy - 34.5, 136.0), (-sx, 0, 0), 2.85, 19.5, 5.2, 2.2))
-        fasteners_x_head.append(base.make_hex_nut((cx_pos + sx * 29.0, gy - 34.5, 136.0), (sx, 0, 0), 5.4, 2.3, 2.95))
-    add_obj("RV1106_NumVanTay_KhoaCaoZ_04J_x2_In3D", Part.makeCompound(knobs_z), grp_head_rv, "printed_red", [0.90, 0.28, 0.24], visible=True)
+        fasteners_x_head.append(base.make_socket_bolt((cx_pos + sx * 39.8, gy - 34.5, 136.0), (-sx, 0, 0), 2.85, 14.0, 5.2, 2.0))
+        fasteners_x_head.append(base.make_hex_nut((cx_pos + sx * 27.0, gy - 34.5, 136.0), (sx, 0, 0), 5.4, 2.3, 2.95))
 
     rv_vis = True
     fasteners_head_rv = []
@@ -1080,9 +1073,8 @@ def build_demo_500x500(enable_gui=True):
             {"file": "02B_Y_Gantry_Carriage_Unified_Left_x1.stl",            "qty_500x500": 1, "note": "Má trượt Y trái 1 khối thống nhất không bậc"},
             {"file": "03_Y_Gantry_Carriage_Right_WithXMax_x1.stl",           "qty_500x500": 1, "note": "Má trượt Y phải 1 khối thống nhất + đế KW11 X_Max quay ngang"},
             {"file": "04A_X_Wheel_Carriage_Direct_2020_x1.stl",              "qty_500x500": 1, "note": "Xe trượt X gọn (bắt thẳng 4 ốc M3, bỏ 04D)"},
-            {"file": "04E_Luckfox_Compact_Direct_x1.stl",                    "qty_500x500": 1, "note": "Hộp Luckfox RV1106 gọn + khoang Relay trước + 4 lỗ M3 giữ COB60mm + tai trượt Z"},
-            {"file": "04H_Z_Rail_Plate_x1.stl",                              "qty_500x500": 1, "note": "Ray chỉnh độ cao tay ±20mm (40mm hành trình) bắt 4 ốc M3 lên 04A"},
-            {"file": "04J_Thumb_Knob_M3_x2.stl",                             "qty_500x500": 2, "note": "2x núm vặn tay khía rãnh Ø18mm khóa M3 chỉnh độ cao không cần dụng cụ"},
+            {"file": "04E_Luckfox_Compact_Direct_x1.stl",                    "qty_500x500": 1, "note": "Hộp Luckfox RV1106 vách phẳng liền mạch (ngàm trượt âm) + khoang Relay + COB60"},
+            {"file": "04H_Z_Rail_Plate_x1.stl",                              "qty_500x500": 1, "note": "Ray trượt đứng 72mm chỉnh cao Z ±20mm (40mm hành trình) siết 2 ốc lục giác M3x14 âm"},
             {"file": "04G_COB60_Retainer_Ring_4xM3_x1.stl",                  "qty_500x500": 1, "note": "Vòng kẹp COB 60mm bắt 4 ốc M3x8 (không keo, không gờ dễ gãy)"},
             {"file": "04F_Luckfox_Compact_Lid_3010_x1.stl",                  "qty_500x500": 1, "note": "Nắp quạt 3010 mỏng 10mm"},
             {"file": "05C_Step57_Y_Motor_Mount_Left_x1.stl",                 "qty_500x500": 1, "note": "Gá Step 57 trục Y1 Trái khối đặc"},
