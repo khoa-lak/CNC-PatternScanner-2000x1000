@@ -220,7 +220,7 @@
       228.0,
       56.0
     ],
-    "volume_cm3": 441.35,
+    "volume_cm3": 441.7,
     "description": "In 1 cái - Hộp kín bảo vệ Nguồn tổ ong 12V & 3 đế A4988 bắt ray 2020"
   },
   {
@@ -269,29 +269,71 @@
     "file": "04A_X_Wheel_Carriage_Direct_2020_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
-    "num_faces": 108,
-    "bed_contact_area_mm2": 1533.6,
+    "num_faces": 98,
+    "bed_contact_area_mm2": 1206.0,
     "size_mm": [
       92.0,
-      25.8,
+      18.0,
       77.0
     ],
-    "volume_cm3": 75.63,
+    "volume_cm3": 64.63,
     "description": "Demo 500 - Xe trượt X gọn bắt thẳng hộp Luckfox (bỏ khớp 04D)"
   },
   {
     "file": "04E_Luckfox_Compact_Direct_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
-    "num_faces": 101,
-    "bed_contact_area_mm2": 3405.3,
+    "num_faces": 144,
+    "bed_contact_area_mm2": 4756.0,
     "size_mm": [
-      84.0,
-      106.8,
+      88.0,
+      88.0,
       33.0
     ],
-    "volume_cm3": 101.2,
-    "description": "Demo 500 - Hộp Luckfox RV1106 gọn 84x78x33mm (-47% thể tích)"
+    "volume_cm3": 79.61,
+    "description": "Demo 500 - Hộp Luckfox gọn + khoang Relay + 4 lỗ M3 giữ COB60mm"
+  },
+  {
+    "file": "04G_COB60_Retainer_Ring_4xM3_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 19,
+    "bed_contact_area_mm2": 1134.2,
+    "size_mm": [
+      76.2,
+      76.2,
+      2.0
+    ],
+    "volume_cm3": 2.27,
+    "description": "Demo 500 - Vòng kẹp COB 60mm bắt 4 ốc M3x8 (không keo, không gờ)"
+  },
+  {
+    "file": "04H_Z_Rail_Plate_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 41,
+    "bed_contact_area_mm2": 5191.3,
+    "size_mm": [
+      76.0,
+      70.0,
+      18.3
+    ],
+    "volume_cm3": 61.73,
+    "description": "Demo 500 - Ray trượt chỉnh cao tay ±20mm (40mm hành trình)"
+  },
+  {
+    "file": "04J_Thumb_Knob_M3_x2.stl",
+    "qty": 2,
+    "is_valid_solid": true,
+    "num_faces": 34,
+    "bed_contact_area_mm2": 226.6,
+    "size_mm": [
+      17.9,
+      17.9,
+      7.5
+    ],
+    "volume_cm3": 1.63,
+    "description": "Demo 500 - Núm vặn tay khía Ø18mm khóa M3 chỉnh cao"
   },
   {
     "file": "04F_Luckfox_Compact_Lid_3010_x1.stl",
@@ -302,38 +344,66 @@
     "size_mm": [
       84.0,
       78.0,
-      10.0
+      12.4
     ],
-    "volume_cm3": 55.05,
+    "volume_cm3": 67.5,
     "description": "Demo 500 - Nắp quạt 3010 mỏng 10mm cho hộp gọn"
   },
   {
-    "file": "05B_Step42_Outboard_X_Mount_2020_x1.stl",
+    "file": "05B_Step57_Outboard_X_Mount_2020_x1.stl",
     "qty": 1,
     "is_valid_solid": true,
-    "num_faces": 25,
-    "bed_contact_area_mm2": 4175.9,
+    "num_faces": 39,
+    "bed_contact_area_mm2": 3544.9,
     "size_mm": [
-      68.0,
-      72.0,
-      13.8
-    ],
-    "volume_cm3": 59.43,
-    "description": "Demo 500 - Gá motor X ngoài biên mở rộng tối đa hành trình X"
-  },
-  {
-    "file": "06B_GT2_Outboard_X_Idler_2020_x1.stl",
-    "qty": 1,
-    "is_valid_solid": true,
-    "num_faces": 18,
-    "bed_contact_area_mm2": 3268.3,
-    "size_mm": [
-      52.0,
-      64.0,
+      87.0,
+      60.0,
       36.0
     ],
-    "volume_cm3": 90.8,
-    "description": "Demo 500 - Gá con lăn X ngoài biên mở rộng hành trình X"
+    "volume_cm3": 38.44,
+    "description": "Demo 500 - Gá Step 57 trục X ôm 3 mặt chống lật"
+  },
+  {
+    "file": "05C_Step57_Y_Motor_Mount_Left_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 35,
+    "bed_contact_area_mm2": 4486.7,
+    "size_mm": [
+      77.5,
+      80.5,
+      34.0
+    ],
+    "volume_cm3": 81.71,
+    "description": "Demo 500 - Gá Step 57 trục Y1 Trái khối đặc"
+  },
+  {
+    "file": "05C_Step57_Y_Motor_Mount_Right_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 35,
+    "bed_contact_area_mm2": 4486.7,
+    "size_mm": [
+      77.5,
+      80.5,
+      34.0
+    ],
+    "volume_cm3": 81.71,
+    "description": "Demo 500 - Gá Step 57 trục Y2 Phải khối đặc"
+  },
+  {
+    "file": "06B_GT2_Flush_OpenTop_X_Idler_2020_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 14,
+    "bed_contact_area_mm2": 540.1,
+    "size_mm": [
+      32.0,
+      20.0,
+      23.6
+    ],
+    "volume_cm3": 12.59,
+    "description": "Demo 500 - Gá puly X đặt giữa trên đỉnh thanh X (hở đỉnh)"
   },
   {
     "file": "07_KW11_Compact_MaxTravel_2020_x5.stl",
@@ -348,5 +418,131 @@
     ],
     "volume_cm3": 3.98,
     "description": "Demo 500 - Gá công tắc KW11 sát biên tăng tối đa hành trình"
+  },
+  {
+    "file": "01B_Corner_Foot_TypeA_x2.stl",
+    "qty": 2,
+    "is_valid_solid": true,
+    "num_faces": 31,
+    "bed_contact_area_mm2": 3099.9,
+    "size_mm": [
+      72.0,
+      62.1,
+      62.0
+    ],
+    "volume_cm3": 154.22,
+    "description": "Demo 500 - Chân góc L gọn (2 ốc hông) dùng cho Trước-Trái & Sau-Phải (xoay 180°)"
+  },
+  {
+    "file": "01B_Corner_Foot_TypeB_x2.stl",
+    "qty": 2,
+    "is_valid_solid": true,
+    "num_faces": 31,
+    "bed_contact_area_mm2": 3099.9,
+    "size_mm": [
+      72.0,
+      62.1,
+      62.0
+    ],
+    "volume_cm3": 154.22,
+    "description": "Demo 500 - Chân góc L gọn (2 ốc hông) dùng cho Trước-Phải & Sau-Trái (xoay 180°)"
+  },
+  {
+    "file": "02B_Y_Gantry_Carriage_Unified_Left_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 178,
+    "bed_contact_area_mm2": 9606.4,
+    "size_mm": [
+      116.9,
+      100.0,
+      32.2
+    ],
+    "volume_cm3": 175.99,
+    "description": "Demo 500 - Má trượt Y Trái 1 khối thống nhất + đế KW11 X_Home đối xứng"
+  },
+  {
+    "file": "03_Y_Gantry_Carriage_Right_WithXMax_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 178,
+    "bed_contact_area_mm2": 9606.4,
+    "size_mm": [
+      116.9,
+      100.0,
+      32.2
+    ],
+    "volume_cm3": 175.99,
+    "description": "Demo 500 - Má trượt Y Phải 1 khối thống nhất + đế KW11 X_Max quay ngang"
+  },
+  {
+    "file": "06C_GT2_OnTop_Flush_Y_Idler_2020_x2.stl",
+    "qty": 2,
+    "is_valid_solid": true,
+    "num_faces": 13,
+    "bed_contact_area_mm2": 991.3,
+    "size_mm": [
+      53.0,
+      20.0,
+      14.0
+    ],
+    "volume_cm3": 13.34,
+    "description": "Demo 500 - Gá puly Y đặt sát trên thanh nhôm trước (hở đỉnh)"
+  },
+  {
+    "file": "10A_Modular_Control_Box_2Ears_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 213,
+    "bed_contact_area_mm2": 31562.4,
+    "size_mm": [
+      145.9,
+      228.0,
+      62.0
+    ],
+    "volume_cm3": 339.32,
+    "description": "Demo 500 - Tủ điện rời kèm 2 tai bắt rãnh nhôm 2020"
+  },
+  {
+    "file": "10B_Modular_Control_Box_Lid_136_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 64,
+    "bed_contact_area_mm2": 26589.4,
+    "size_mm": [
+      135.8,
+      228.0,
+      4.0
+    ],
+    "volume_cm3": 106.66,
+    "description": "Demo 500 - Nắp kín 136x228mm khít 100% thân tủ rời 10A"
+  },
+  {
+    "file": "10A_TB6600_PSU_Box_2Ears_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 234,
+    "bed_contact_area_mm2": 52074.4,
+    "size_mm": [
+      233.9,
+      230.0,
+      62.0
+    ],
+    "volume_cm3": 476.69,
+    "description": "Demo 500 - Tủ điện rời 3x TB6600 + Nguồn tổ ong 12V/24V 10A + 2 tai"
+  },
+  {
+    "file": "10B_TB6600_PSU_Lid_x1.stl",
+    "qty": 1,
+    "is_valid_solid": true,
+    "num_faces": 84,
+    "bed_contact_area_mm2": 45661.0,
+    "size_mm": [
+      223.8,
+      230.0,
+      4.0
+    ],
+    "volume_cm3": 182.95,
+    "description": "Demo 500 - Nắp kín 223.8x230mm cho tủ 3x TB6600 + Nguồn 10A"
   }
 ]

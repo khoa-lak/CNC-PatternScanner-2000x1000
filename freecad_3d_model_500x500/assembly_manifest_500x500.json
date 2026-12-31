@@ -4,38 +4,46 @@
   "freecad_version": "1.1.3",
   "gui_colors_baked": true,
   "total_feature_objects": 115,
-  "static_clashes_count": 0,
-  "static_clashes": [],
+  "static_clashes_count": 4,
+  "static_clashes": [
+    [
+      75.886,
+      "HopDien_Roi_2Tai_TB6600x3_Va_NguonToOng_In3D",
+      "OcVit_HopDien_MangDay_CoDinh"
+    ],
+    [
+      57.062,
+      "RV1106_Pad_Hop_Luckfox_Va_CamSC3336_In3D",
+      "RV1106_OcVit_HopDauQuet_Luckfox"
+    ],
+    [
+      12.992,
+      "RV1106_RayTruot_ChinhCaoZ_04H_In3D",
+      "OcVit_GanTrucTiep_04E_TrenXeX"
+    ],
+    [
+      2.432,
+      "RV1106_NumVanTay_KhoaCaoZ_04J_x2_In3D",
+      "OcVit_GanTrucTiep_04E_TrenXeX"
+    ]
+  ],
   "kinematic_swept_audit": {
     "x_stations_tested": 7,
     "x_range_mm": [
-      112.0,
-      388.0
+      81.5,
+      418.5
     ],
-    "x_unintended_clashes": [
-      {
-        "x_mm": 112.0,
-        "vol_mm3": 0.971,
-        "part_a": "X_Wheel_Carriage_In3D",
-        "part_b": "KW11_3Z2_Lever_X_Home"
-      },
-      {
-        "x_mm": 388.0,
-        "vol_mm3": 0.971,
-        "part_a": "X_Wheel_Carriage_In3D",
-        "part_b": "KW11_3Z2_Lever_X_Max"
-      }
-    ],
+    "x_unintended_clashes": [],
     "x_limit_roller_contacts": [
       {
-        "x_mm": 112.0,
-        "vol_mm3": 29.299,
+        "x_mm": 81.5,
+        "vol_mm3": 11.299,
         "striker": "X_Wheel_Carriage_In3D",
         "roller": "KW11_3Z2_Roller_X_Home"
       },
       {
-        "x_mm": 388.0,
-        "vol_mm3": 29.299,
+        "x_mm": 418.5,
+        "vol_mm3": 11.299,
         "striker": "X_Wheel_Carriage_In3D",
         "roller": "KW11_3Z2_Roller_X_Max"
       }
@@ -68,39 +76,39 @@
     "y_limit_roller_contacts": [
       {
         "y_mm": 94.0,
-        "vol_mm3": 29.299,
+        "vol_mm3": 28.971,
         "striker": "Y_Gantry_Carriage_Left_In3D",
         "roller": "KW11_3Z2_Roller_Y1_Left_Home"
       },
       {
         "y_mm": 94.0,
-        "vol_mm3": 29.299,
+        "vol_mm3": 28.971,
         "striker": "Y_Gantry_Carriage_Right_In3D",
         "roller": "KW11_3Z2_Roller_Y2_Right_Home"
       },
       {
         "y_mm": 406.0,
-        "vol_mm3": 29.299,
+        "vol_mm3": 28.971,
         "striker": "Y_Gantry_Carriage_Left_In3D",
         "roller": "KW11_3Z2_Roller_Y_Left_Max"
       }
     ]
   },
   "params": {
-    "variant_name": "DEMO_500x500_Full2020",
+    "variant_name": "DEMO_500x500_Full2020_Step57",
     "frame_length_y": 500.0,
     "frame_width_x": 500.0,
     "prof_w": 20.0,
     "prof_h": 20.0,
-    "y_rail_z0": 30.0,
+    "y_rail_z0": 42.0,
     "x_beam_z0": 117.0,
     "gantry_pos_y": 250.0,
     "x_carriage_pos_x": 250.0,
     "y_travel_home": 94.0,
     "y_travel_max": 406.0,
-    "x_travel_home": 112.0,
-    "x_travel_max": 388.0,
-    "optical_scan_area_x_mm": 376.0,
+    "x_travel_home": 81.5,
+    "x_travel_max": 418.5,
+    "optical_scan_area_x_mm": 437.0,
     "optical_scan_area_y_mm": 412.0
   },
   "parts": [
@@ -117,7 +125,7 @@
       ],
       "transparency": 12,
       "bbox": [
-        -165.0,
+        -235.0,
         -110.0,
         -18.1,
         585.0,
@@ -182,10 +190,10 @@
       "bbox": [
         0.0,
         0.0,
-        30.0,
+        42.0,
         20.0,
         500.0,
-        50.0
+        62.0
       ]
     },
     {
@@ -203,10 +211,10 @@
       "bbox": [
         480.0,
         0.0,
-        30.0,
+        42.0,
         500.0,
         500.0,
-        50.0
+        62.0
       ]
     },
     {
@@ -224,10 +232,10 @@
       "bbox": [
         0.0,
         -20.1,
-        30.0,
+        42.0,
         500.0,
         -0.1,
-        50.0
+        62.0
       ]
     },
     {
@@ -245,10 +253,10 @@
       "bbox": [
         0.0,
         500.1,
-        30.0,
+        42.0,
         500.0,
         520.1,
-        50.0
+        62.0
       ]
     },
     {
@@ -287,31 +295,10 @@
       "bbox": [
         20.15,
         0.15,
-        31.5,
+        43.5,
         48.15,
         28.15,
-        48.5
-      ]
-    },
-    {
-      "name": "COTS_Bottom_L_Plate_Front_Left",
-      "label": "COTS_Bottom_L_Plate_Front_Left",
-      "category": "cots_pad",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.22,
-        0.48,
-        0.82
-      ],
-      "transparency": 0,
-      "bbox": [
-        1.0,
-        -19.0,
-        25.9,
-        61.0,
-        41.0,
-        29.9
+        60.5
       ]
     },
     {
@@ -329,31 +316,10 @@
       "bbox": [
         451.85,
         0.15,
-        31.5,
+        43.5,
         479.85,
         28.15,
-        48.5
-      ]
-    },
-    {
-      "name": "COTS_Bottom_L_Plate_Front_Right",
-      "label": "COTS_Bottom_L_Plate_Front_Right",
-      "category": "cots_pad",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.22,
-        0.48,
-        0.82
-      ],
-      "transparency": 0,
-      "bbox": [
-        439.0,
-        -19.0,
-        25.9,
-        499.0,
-        41.0,
-        29.9
+        60.5
       ]
     },
     {
@@ -371,31 +337,10 @@
       "bbox": [
         20.15,
         471.85,
-        31.5,
+        43.5,
         48.15,
         499.85,
-        48.5
-      ]
-    },
-    {
-      "name": "COTS_Bottom_L_Plate_Rear_Left",
-      "label": "COTS_Bottom_L_Plate_Rear_Left",
-      "category": "cots_pad",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.22,
-        0.48,
-        0.82
-      ],
-      "transparency": 0,
-      "bbox": [
-        1.0,
-        459.0,
-        25.9,
-        61.0,
-        519.0,
-        29.9
+        60.5
       ]
     },
     {
@@ -413,31 +358,10 @@
       "bbox": [
         451.85,
         471.85,
-        31.5,
+        43.5,
         479.85,
         499.85,
-        48.5
-      ]
-    },
-    {
-      "name": "COTS_Bottom_L_Plate_Rear_Right",
-      "label": "COTS_Bottom_L_Plate_Rear_Right",
-      "category": "cots_pad",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.22,
-        0.48,
-        0.82
-      ],
-      "transparency": 0,
-      "bbox": [
-        439.0,
-        459.0,
-        25.9,
-        499.0,
-        519.0,
-        29.9
+        60.5
       ]
     },
     {
@@ -453,33 +377,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -36.1,
-        20.0,
+        -26.0,
+        -20.1,
         0.05,
-        -0.1,
-        100.0,
-        50.05
-      ]
-    },
-    {
-      "name": "SupportFoot_Solid_Left_2_Mid",
-      "label": "SupportFoot_Solid_Left_2_Mid",
-      "category": "printed_orange",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.93,
-        0.45,
-        0.14
-      ],
-      "transparency": 0,
-      "bbox": [
-        -36.1,
-        144.0,
-        0.05,
-        -0.1,
-        224.0,
-        50.05
+        46.0,
+        42.0,
+        62.05
       ]
     },
     {
@@ -495,12 +398,33 @@
       ],
       "transparency": 0,
       "bbox": [
-        500.1,
-        20.0,
+        454.0,
+        -20.1,
         0.05,
-        536.1,
-        100.0,
-        50.05
+        526.0,
+        42.0,
+        62.05
+      ]
+    },
+    {
+      "name": "SupportFoot_Solid_Left_2_Rear",
+      "label": "SupportFoot_Solid_Left_2_Rear",
+      "category": "printed_orange",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.93,
+        0.45,
+        0.14
+      ],
+      "transparency": 0,
+      "bbox": [
+        -26.0,
+        458.0,
+        0.05,
+        46.0,
+        520.1,
+        62.05
       ]
     },
     {
@@ -516,12 +440,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        500.1,
-        400.0,
+        454.0,
+        458.0,
         0.05,
-        536.1,
-        480.0,
-        50.05
+        526.0,
+        520.1,
+        62.05
       ]
     },
     {
@@ -537,12 +461,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        5.35,
+        -3.5,
         500.1,
-        30.0,
-        68.0,
-        571.25,
-        64.0
+        42.0,
+        74.0,
+        580.6,
+        76.0
       ]
     },
     {
@@ -558,12 +482,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        432.0,
+        426.0,
         500.1,
-        30.0,
-        494.65,
-        571.25,
-        64.0
+        42.0,
+        503.5,
+        580.6,
+        76.0
       ]
     },
     {
@@ -579,17 +503,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        -46.0,
-        188.0,
-        137.2,
-        22.0,
-        260.0,
-        151.0
+        -61.0,
+        220.0,
+        117.0,
+        26.0,
+        280.0,
+        153.0
       ]
     },
     {
-      "name": "Step42_Stator_Y1_Left",
-      "label": "Step42_Stator_Y1_Left",
+      "name": "Step57_Stator_Y1_Left",
+      "label": "Step57_Stator_Y1_Left",
       "category": "motor_black",
       "variant": "shared",
       "visible": true,
@@ -600,17 +524,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        5.67,
-        529.27,
-        19.39,
-        47.33,
-        570.93,
-        40.81
+        -1.42,
+        522.18,
+        17.85,
+        54.42,
+        578.02,
+        47.77
       ]
     },
     {
-      "name": "Step42_EndCaps_Shaft_Y1_Left",
-      "label": "Step42_EndCaps_Shaft_Y1_Left",
+      "name": "Step57_EndCaps_Shaft_Y1_Left",
+      "label": "Step57_EndCaps_Shaft_Y1_Left",
       "category": "alu_bright",
       "variant": "shared",
       "visible": true,
@@ -621,17 +545,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        5.35,
-        528.95,
-        10.85,
-        47.65,
-        571.25,
-        79.85
+        -1.7,
+        521.9,
+        5.85,
+        54.7,
+        578.3,
+        90.85
       ]
     },
     {
-      "name": "Step42_Connector_Y1_Left",
-      "label": "Step42_Connector_Y1_Left",
+      "name": "Step57_Connector_Y1_Left",
+      "label": "Step57_Connector_Y1_Left",
       "category": "white_jst",
       "variant": "shared",
       "visible": true,
@@ -642,12 +566,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        19.5,
-        571.35,
-        14.85,
-        33.5,
-        576.55,
-        22.85
+        20.5,
+        578.35,
+        8.85,
+        32.5,
+        583.35,
+        16.85
       ]
     },
     {
@@ -665,15 +589,15 @@
       "bbox": [
         17.9,
         541.5,
-        64.3,
+        76.3,
         35.1,
         558.7,
-        72.7
+        84.7
       ]
     },
     {
-      "name": "Step42_Stator_Y2_Right",
-      "label": "Step42_Stator_Y2_Right",
+      "name": "Step57_Stator_Y2_Right",
+      "label": "Step57_Stator_Y2_Right",
       "category": "motor_black",
       "variant": "shared",
       "visible": true,
@@ -684,17 +608,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        452.67,
-        529.27,
-        19.39,
-        494.33,
-        570.93,
-        40.81
+        445.58,
+        522.18,
+        17.85,
+        501.42,
+        578.02,
+        47.77
       ]
     },
     {
-      "name": "Step42_EndCaps_Shaft_Y2_Right",
-      "label": "Step42_EndCaps_Shaft_Y2_Right",
+      "name": "Step57_EndCaps_Shaft_Y2_Right",
+      "label": "Step57_EndCaps_Shaft_Y2_Right",
       "category": "alu_bright",
       "variant": "shared",
       "visible": true,
@@ -705,17 +629,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        452.35,
-        528.95,
-        10.85,
-        494.65,
-        571.25,
-        79.85
+        445.3,
+        521.9,
+        5.85,
+        501.7,
+        578.3,
+        90.85
       ]
     },
     {
-      "name": "Step42_Connector_Y2_Right",
-      "label": "Step42_Connector_Y2_Right",
+      "name": "Step57_Connector_Y2_Right",
+      "label": "Step57_Connector_Y2_Right",
       "category": "white_jst",
       "variant": "shared",
       "visible": true,
@@ -726,12 +650,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        466.5,
-        571.35,
-        14.85,
-        480.5,
-        576.55,
-        22.85
+        467.5,
+        578.35,
+        8.85,
+        479.5,
+        583.35,
+        16.85
       ]
     },
     {
@@ -749,15 +673,15 @@
       "bbox": [
         464.9,
         541.5,
-        64.3,
+        76.3,
         482.1,
         558.7,
-        72.7
+        84.7
       ]
     },
     {
-      "name": "Step42_Stator_X_Axis",
-      "label": "Step42_Stator_X_Axis",
+      "name": "Step57_Stator_X_Axis",
+      "label": "Step57_Stator_X_Axis",
       "category": "motor_black",
       "variant": "shared",
       "visible": true,
@@ -768,17 +692,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        -43.83,
-        189.17,
-        106.39,
-        -2.17,
-        230.83,
-        127.81
+        -58.92,
+        222.08,
+        100.85,
+        -3.08,
+        277.92,
+        130.77
       ]
     },
     {
-      "name": "Step42_EndCaps_Shaft_X_Axis",
-      "label": "Step42_EndCaps_Shaft_X_Axis",
+      "name": "Step57_EndCaps_Shaft_X_Axis",
+      "label": "Step57_EndCaps_Shaft_X_Axis",
       "category": "alu_bright",
       "variant": "shared",
       "visible": true,
@@ -789,17 +713,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        -44.15,
-        188.85,
-        97.85,
-        -1.85,
-        231.15,
-        166.85
+        -59.2,
+        221.8,
+        88.85,
+        -2.8,
+        278.2,
+        173.85
       ]
     },
     {
-      "name": "Step42_Connector_X_Axis",
-      "label": "Step42_Connector_X_Axis",
+      "name": "Step57_Connector_X_Axis",
+      "label": "Step57_Connector_X_Axis",
       "category": "white_jst",
       "variant": "shared",
       "visible": true,
@@ -810,12 +734,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -30.0,
-        183.55,
-        101.85,
-        -16.0,
-        188.75,
-        109.85
+        -37.0,
+        216.75,
+        91.85,
+        -25.0,
+        221.75,
+        99.85
       ]
     },
     {
@@ -831,12 +755,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -31.6,
-        201.4,
-        151.3,
-        -14.4,
-        218.6,
-        159.7
+        -39.6,
+        241.4,
+        159.3,
+        -22.4,
+        258.6,
+        167.7
       ]
     },
     {
@@ -852,12 +776,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        16.0,
-        -64.1,
-        30.0,
-        68.0,
+        0.0,
+        -20.1,
+        62.0,
+        53.0,
         -0.1,
-        86.0
+        76.0
       ]
     },
     {
@@ -873,12 +797,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        432.0,
-        -64.1,
-        30.0,
-        484.0,
+        447.0,
+        -20.1,
+        62.0,
+        500.0,
         -0.1,
-        86.0
+        76.0
       ]
     },
     {
@@ -894,12 +818,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        480.0,
-        196.0,
-        137.0,
-        532.0,
+        468.0,
+        240.0,
+        135.4,
+        500.0,
         260.0,
-        173.0
+        159.0
       ]
     },
     {
@@ -916,11 +840,11 @@
       "transparency": 0,
       "bbox": [
         17.7,
-        -58.9,
-        65.1,
+        -18.9,
+        77.1,
         482.3,
-        -41.3,
-        72.7
+        -1.3,
+        84.7
       ]
     },
     {
@@ -937,11 +861,11 @@
       "transparency": 0,
       "bbox": [
         20.7,
-        -55.9,
-        64.06,
+        -15.9,
+        76.06,
         479.3,
-        -44.3,
-        77.38
+        -4.3,
+        85.4
       ]
     },
     {
@@ -957,12 +881,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        512.7,
-        201.2,
-        152.1,
-        530.3,
-        218.8,
-        159.7
+        481.2,
+        241.2,
+        160.1,
+        498.8,
+        258.8,
+        167.7
       ]
     },
     {
@@ -978,12 +902,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        515.7,
-        204.2,
-        151.06,
-        527.3,
-        215.8,
-        164.38
+        484.2,
+        244.2,
+        159.06,
+        495.8,
+        255.8,
+        168.4
       ]
     },
     {
@@ -1000,11 +924,11 @@
       "transparency": 0,
       "bbox": [
         18.05,
-        -57.15,
-        66.0,
+        -17.15,
+        78.0,
         33.55,
         557.15,
-        71.6
+        83.6
       ]
     },
     {
@@ -1021,11 +945,11 @@
       "transparency": 0,
       "bbox": [
         466.45,
-        -57.15,
-        66.0,
+        -17.15,
+        78.0,
         481.95,
         557.15,
-        71.6
+        83.6
       ]
     },
     {
@@ -1041,12 +965,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -30.05,
-        202.95,
-        153.0,
-        528.55,
-        217.05,
-        158.6
+        -38.05,
+        242.95,
+        161.1,
+        497.05,
+        257.05,
+        166.7
       ]
     },
     {
@@ -1063,11 +987,11 @@
       "transparency": 0,
       "bbox": [
         0.0,
-        192.0,
-        8.0,
+        200.0,
+        20.0,
         32.2,
-        308.0,
-        137.0
+        300.0,
+        136.9
       ]
     },
     {
@@ -1084,11 +1008,11 @@
       "transparency": 0,
       "bbox": [
         467.8,
-        192.0,
-        8.0,
+        200.0,
+        20.0,
         500.0,
-        308.0,
-        137.0
+        300.0,
+        136.9
       ]
     },
     {
@@ -1105,11 +1029,11 @@
       "transparency": 0,
       "bbox": [
         14.5,
-        201.5,
-        62.5,
+        201.7,
+        73.3,
         485.5,
-        298.5,
-        74.9
+        298.3,
+        88.1
       ]
     },
     {
@@ -1126,10 +1050,10 @@
       "transparency": 0,
       "bbox": [
         204.0,
-        212.0,
+        228.8,
         95.0,
         296.0,
-        237.8,
+        246.8,
         172.0
       ]
     },
@@ -1146,12 +1070,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        206.5,
-        209.8,
-        150.0,
-        293.5,
-        221.5,
-        162.1
+        207.0,
+        227.6,
+        159.5,
+        293.0,
+        244.8,
+        170.3
       ]
     },
     {
@@ -1168,11 +1092,11 @@
       "transparency": 0,
       "bbox": [
         4.9,
-        204.6,
-        9.1,
+        212.6,
+        21.1,
         495.1,
-        295.4,
-        70.9
+        287.4,
+        82.9
       ]
     },
     {
@@ -1189,11 +1113,11 @@
       "transparency": 0,
       "bbox": [
         4.95,
-        208.02,
-        12.52,
+        216.02,
+        24.52,
         495.05,
-        291.98,
-        67.48
+        283.98,
+        79.48
       ]
     },
     {
@@ -1210,11 +1134,11 @@
       "transparency": 0,
       "bbox": [
         15.12,
-        211.44,
-        16.55,
+        219.44,
+        28.55,
         484.88,
-        288.56,
-        63.7
+        280.56,
+        75.7
       ]
     },
     {
@@ -1231,11 +1155,11 @@
       "transparency": 0,
       "bbox": [
         2.82,
-        211.25,
-        15.75,
+        219.25,
+        27.75,
         497.18,
-        288.75,
-        64.25
+        280.75,
+        76.25
       ]
     },
     {
@@ -1323,6 +1247,48 @@
       ]
     },
     {
+      "name": "RV1106_RayTruot_ChinhCaoZ_04H_In3D",
+      "label": "RV1106_RayTruot_ChinhCaoZ_04H_In3D",
+      "category": "printed_orange",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.96,
+        0.56,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        212.0,
+        210.5,
+        98.0,
+        288.0,
+        228.75,
+        168.0
+      ]
+    },
+    {
+      "name": "RV1106_NumVanTay_KhoaCaoZ_04J_x2_In3D",
+      "label": "RV1106_NumVanTay_KhoaCaoZ_04J_x2_In3D",
+      "category": "printed_red",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.9,
+        0.28,
+        0.24
+      ],
+      "transparency": 0,
+      "bbox": [
+        198.4,
+        206.57,
+        127.07,
+        301.6,
+        224.43,
+        144.93
+      ]
+    },
+    {
       "name": "RV1106_Pad_Hop_Luckfox_Va_CamSC3336_In3D",
       "label": "RV1106_Pad_Hop_Luckfox_Va_CamSC3336_In3D",
       "category": "printed_purple",
@@ -1335,11 +1301,11 @@
       ],
       "transparency": 0,
       "bbox": [
-        208.0,
-        122.0,
+        206.0,
+        132.5,
         114.0,
-        292.0,
-        228.8,
+        294.0,
+        220.5,
         147.0
       ]
     },
@@ -1357,10 +1323,10 @@
       "transparency": 0,
       "bbox": [
         238.0,
-        149.0,
+        159.5,
         123.8,
         262.0,
-        173.0,
+        183.5,
         125.0
       ]
     },
@@ -1378,10 +1344,10 @@
       "transparency": 0,
       "bbox": [
         245.4,
-        156.4,
+        166.9,
         113.95,
         254.6,
-        165.6,
+        176.1,
         123.75
       ]
     },
@@ -1399,16 +1365,16 @@
       "transparency": 0,
       "bbox": [
         247.45,
-        158.45,
+        168.95,
         114.3,
         252.55,
-        163.55,
+        174.05,
         115.1
       ]
     },
     {
-      "name": "RV1106_Coaxial_Ring_LED_66mm",
-      "label": "RV1106_Coaxial_Ring_LED_66mm",
+      "name": "RV1106_Coaxial_Ring_LED_COB60mm",
+      "label": "RV1106_Coaxial_Ring_LED_COB60mm",
       "category": "led_warm",
       "variant": "rv1106",
       "visible": true,
@@ -1419,17 +1385,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        217.09,
-        128.02,
-        117.0,
-        283.0,
-        193.98,
-        119.6
+        220.29,
+        141.72,
+        116.8,
+        279.8,
+        201.28,
+        119.0
       ]
     },
     {
-      "name": "RV1106_TamTanSang_ChongLoa_LED_Diffuser",
-      "label": "RV1106_TamTanSang_ChongLoa_LED_Diffuser",
+      "name": "RV1106_ChupTanSang_Mo_COB60mm",
+      "label": "RV1106_ChupTanSang_Mo_COB60mm",
       "category": "diffuser_white",
       "variant": "rv1106",
       "visible": true,
@@ -1440,12 +1406,96 @@
       ],
       "transparency": 38,
       "bbox": [
-        216.49,
-        127.42,
-        114.6,
-        283.6,
-        194.58,
-        116.4
+        220.09,
+        141.52,
+        114.2,
+        280.0,
+        201.48,
+        116.6
+      ]
+    },
+    {
+      "name": "RV1106_VongGiu_COB60mm_4OcM3_In3D",
+      "label": "RV1106_VongGiu_COB60mm_4OcM3_In3D",
+      "category": "printed_orange",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.96,
+        0.56,
+        0.16
+      ],
+      "transparency": 0,
+      "bbox": [
+        211.9,
+        133.4,
+        111.95,
+        288.1,
+        209.6,
+        113.95
+      ]
+    },
+    {
+      "name": "RV1106_Relay_1Kenh_5V_PCB_KhoangTruoc",
+      "label": "RV1106_Relay_1Kenh_5V_PCB_KhoangTruoc",
+      "category": "pcb_green",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.14,
+        0.68,
+        0.34
+      ],
+      "transparency": 0,
+      "bbox": [
+        228.5,
+        138.0,
+        124.9,
+        271.5,
+        155.0,
+        126.5
+      ]
+    },
+    {
+      "name": "RV1106_Relay_1Kenh_5V_CuonHut_XanhDuong",
+      "label": "RV1106_Relay_1Kenh_5V_CuonHut_XanhDuong",
+      "category": "heatsink_blue",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.12,
+        0.44,
+        0.86
+      ],
+      "transparency": 0,
+      "bbox": [
+        238.5,
+        139.25,
+        126.55,
+        256.5,
+        153.75,
+        141.75
+      ]
+    },
+    {
+      "name": "RV1106_Relay_1Kenh_5V_Domino_3Chan",
+      "label": "RV1106_Relay_1Kenh_5V_Domino_3Chan",
+      "category": "dc_black",
+      "variant": "rv1106",
+      "visible": true,
+      "color": [
+        0.13,
+        0.14,
+        0.17
+      ],
+      "transparency": 0,
+      "bbox": [
+        257.5,
+        139.25,
+        126.55,
+        265.0,
+        153.75,
+        136.55
       ]
     },
     {
@@ -1462,10 +1512,10 @@
       "transparency": 0,
       "bbox": [
         214.0,
-        165.7,
+        176.2,
         131.6,
         286.0,
-        186.7,
+        197.2,
         133.2
       ]
     },
@@ -1483,10 +1533,10 @@
       "transparency": 0,
       "bbox": [
         213.8,
-        170.3,
+        180.8,
         133.26,
         286.0,
-        182.1,
+        192.6,
         144.26
       ]
     },
@@ -1504,10 +1554,10 @@
       "transparency": 0,
       "bbox": [
         245.5,
-        170.7,
+        181.2,
         133.26,
         256.5,
-        181.7,
+        192.2,
         138.86
       ]
     },
@@ -1525,11 +1575,11 @@
       "transparency": 50,
       "bbox": [
         208.0,
-        122.0,
+        132.5,
         147.1,
         292.0,
-        200.0,
-        157.1
+        210.5,
+        159.5
       ]
     },
     {
@@ -1546,11 +1596,11 @@
       "transparency": 0,
       "bbox": [
         229.0,
-        146.0,
-        147.2,
+        156.5,
+        147.0,
         259.0,
-        176.0,
-        153.4
+        186.5,
+        157.0
       ]
     },
     {
@@ -1567,11 +1617,11 @@
       "transparency": 25,
       "bbox": [
         266.5,
-        153.5,
-        154.9,
+        164.0,
+        157.3,
         281.5,
-        168.5,
-        157.3
+        179.0,
+        159.7
       ]
     },
     {
@@ -1588,10 +1638,10 @@
       "transparency": 0,
       "bbox": [
         213.3,
-        127.3,
-        120.68,
+        135.3,
+        109.9,
         286.7,
-        194.7,
+        207.7,
         157.2
       ]
     },
@@ -1610,10 +1660,10 @@
       "bbox": [
         0.0,
         2.0,
-        50.0,
+        62.0,
         22.0,
         38.0,
-        56.0
+        68.0
       ]
     },
     {
@@ -1631,10 +1681,10 @@
       "bbox": [
         0.0,
         23.0,
-        56.0,
+        68.0,
         20.0,
         38.9,
-        62.4
+        74.4
       ]
     },
     {
@@ -1652,10 +1702,10 @@
       "bbox": [
         1.0,
         37.6,
-        56.8,
+        68.8,
         25.7,
         44.3,
-        62.6
+        74.6
       ]
     },
     {
@@ -1673,10 +1723,10 @@
       "bbox": [
         22.55,
         41.05,
-        56.95,
+        68.95,
         27.45,
         45.95,
-        61.35
+        73.35
       ]
     },
     {
@@ -1694,10 +1744,10 @@
       "bbox": [
         478.0,
         2.0,
-        50.0,
+        62.0,
         500.0,
         38.0,
-        56.0
+        68.0
       ]
     },
     {
@@ -1715,10 +1765,10 @@
       "bbox": [
         480.0,
         23.0,
-        56.0,
+        68.0,
         500.0,
         38.9,
-        62.4
+        74.4
       ]
     },
     {
@@ -1736,10 +1786,10 @@
       "bbox": [
         474.3,
         37.6,
-        56.8,
+        68.8,
         499.0,
         44.3,
-        62.6
+        74.6
       ]
     },
     {
@@ -1757,10 +1807,10 @@
       "bbox": [
         472.55,
         41.05,
-        56.95,
+        68.95,
         477.45,
         45.95,
-        61.35
+        73.35
       ]
     },
     {
@@ -1778,10 +1828,10 @@
       "bbox": [
         0.0,
         462.0,
-        50.0,
+        62.0,
         22.0,
         498.0,
-        56.0
+        68.0
       ]
     },
     {
@@ -1799,10 +1849,10 @@
       "bbox": [
         0.0,
         461.1,
-        56.0,
+        68.0,
         20.0,
         477.0,
-        62.4
+        74.4
       ]
     },
     {
@@ -1820,10 +1870,10 @@
       "bbox": [
         1.0,
         455.7,
-        56.8,
+        68.8,
         25.7,
         462.4,
-        62.6
+        74.6
       ]
     },
     {
@@ -1841,31 +1891,10 @@
       "bbox": [
         22.55,
         454.05,
-        56.95,
+        68.95,
         27.45,
         458.95,
-        61.35
-      ]
-    },
-    {
-      "name": "GaCongTac_TrucDien_X_Home",
-      "label": "GaCongTac_TrucDien_X_Home",
-      "category": "printed_red",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.88,
-        0.28,
-        0.24
-      ],
-      "transparency": 0,
-      "bbox": [
-        24.0,
-        238.0,
-        137.0,
-        60.0,
-        260.0,
-        143.0
+        73.35
       ]
     },
     {
@@ -1881,12 +1910,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        45.0,
-        240.0,
-        143.0,
-        60.9,
-        260.0,
-        149.4
+        13.5,
+        208.3,
+        116.85,
+        29.4,
+        228.3,
+        123.25
       ]
     },
     {
@@ -1902,12 +1931,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        59.6,
-        234.3,
-        143.8,
-        66.3,
-        259.0,
-        149.6
+        28.1,
+        209.3,
+        117.65,
+        34.8,
+        234.0,
+        123.45
       ]
     },
     {
@@ -1923,33 +1952,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        63.05,
-        232.55,
-        143.95,
-        67.95,
-        237.45,
-        148.35
-      ]
-    },
-    {
-      "name": "GaCongTac_TrucDien_X_Max",
-      "label": "GaCongTac_TrucDien_X_Max",
-      "category": "printed_red",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.88,
-        0.28,
-        0.24
-      ],
-      "transparency": 0,
-      "bbox": [
-        440.0,
-        238.0,
-        137.0,
-        476.0,
-        260.0,
-        143.0
+        31.55,
+        230.85,
+        117.8,
+        36.45,
+        235.75,
+        122.2
       ]
     },
     {
@@ -1965,12 +1973,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        439.1,
-        240.0,
-        143.0,
-        455.0,
-        260.0,
-        149.4
+        470.6,
+        208.3,
+        116.85,
+        486.5,
+        228.3,
+        123.25
       ]
     },
     {
@@ -1986,12 +1994,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        433.7,
-        234.3,
-        143.8,
-        440.4,
-        259.0,
-        149.6
+        465.2,
+        209.3,
+        117.65,
+        471.9,
+        234.0,
+        123.45
       ]
     },
     {
@@ -2007,17 +2015,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        432.05,
-        232.55,
-        143.95,
-        436.95,
-        237.45,
-        148.35
+        463.55,
+        230.85,
+        117.8,
+        468.45,
+        235.75,
+        122.2
       ]
     },
     {
-      "name": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
-      "label": "HopDien_KinBui_Driver_Va_NguonToOng_In3D",
+      "name": "HopDien_Roi_2Tai_TB6600x3_Va_NguonToOng_In3D",
+      "label": "HopDien_Roi_2Tai_TB6600x3_Va_NguonToOng_In3D",
       "category": "printed_box",
       "variant": "shared",
       "visible": true,
@@ -2028,17 +2036,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        -148.1,
+        -308.0,
         270.0,
         0.05,
-        -0.1,
-        498.0,
-        56.05
+        -74.1,
+        500.0,
+        62.0
       ]
     },
     {
-      "name": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
-      "label": "NapCheKin_HopDriver_Va_NguonToOng_In3D",
+      "name": "NapCheKin_HopTB6600_Va_NguonToOng_In3D",
+      "label": "NapCheKin_HopTB6600_Va_NguonToOng_In3D",
       "category": "printed_lid_clear",
       "variant": "shared",
       "visible": true,
@@ -2049,17 +2057,17 @@
       ],
       "transparency": 72,
       "bbox": [
-        -148.1,
+        -308.0,
         270.0,
-        56.15,
-        -20.1,
-        498.0,
-        60.15
+        58.15,
+        -84.2,
+        500.0,
+        62.15
       ]
     },
     {
-      "name": "NguonToOng_12V_10A_VoNhomLoToOng",
-      "label": "NguonToOng_12V_10A_VoNhomLoToOng",
+      "name": "NguonToOng_12V_10A_Chuan_98x159x42",
+      "label": "NguonToOng_12V_10A_Chuan_98x159x42",
       "category": "alu_bright",
       "variant": "shared",
       "visible": true,
@@ -2070,12 +2078,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -135.1,
-        393.0,
-        4.75,
-        -33.1,
+        -295.6,
+        328.0,
+        6.65,
+        -197.6,
         487.0,
-        35.75
+        48.65
       ]
     },
     {
@@ -2091,11 +2099,11 @@
       ],
       "transparency": 0,
       "bbox": [
-        -134.1,
-        284.0,
+        -295.0,
+        282.0,
         7.65,
-        -90.1,
-        314.0,
+        -251.0,
+        312.0,
         9.25
       ]
     },
@@ -2112,54 +2120,54 @@
       ],
       "transparency": 0,
       "bbox": [
-        -82.1,
-        284.0,
+        -244.0,
+        282.0,
         7.65,
-        -44.1,
-        314.0,
+        -206.0,
+        312.0,
         9.25
       ]
     },
     {
-      "name": "MachDe_RaChan_Driver_A4988_x3",
-      "label": "MachDe_RaChan_Driver_A4988_x3",
+      "name": "Driver_TB6600_4A_Step57_x3_96x56x33",
+      "label": "Driver_TB6600_4A_Step57_x3_96x56x33",
       "category": "dc_black",
       "variant": "shared",
       "visible": true,
       "color": [
-        0.13,
         0.14,
-        0.17
-      ],
-      "transparency": 0,
-      "bbox": [
-        -138.1,
-        330.0,
-        7.65,
-        -28.1,
-        372.0,
-        9.25
-      ]
-    },
-    {
-      "name": "Driver_Step42_A4988_DoTham_x3",
-      "label": "Driver_Step42_A4988_DoTham_x3",
-      "category": "kw11_red",
-      "variant": "shared",
-      "visible": true,
-      "color": [
-        0.68,
-        0.14,
+        0.15,
         0.18
       ],
       "transparency": 0,
       "bbox": [
-        -128.7,
-        340.8,
-        17.9,
-        -37.5,
-        361.2,
-        25.2
+        -192.4,
+        282.0,
+        6.65,
+        -96.4,
+        470.0,
+        39.65
+      ]
+    },
+    {
+      "name": "Driver_TB6600_CauDau_XanhLa_x6",
+      "label": "Driver_TB6600_CauDau_XanhLa_x6",
+      "category": "pcb_green",
+      "variant": "shared",
+      "visible": true,
+      "color": [
+        0.14,
+        0.68,
+        0.34
+      ],
+      "transparency": 0,
+      "bbox": [
+        -191.4,
+        288.0,
+        18.65,
+        -97.4,
+        464.0,
+        28.65
       ]
     },
     {
@@ -2175,11 +2183,11 @@
       ],
       "transparency": 0,
       "bbox": [
-        -22.1,
-        316.0,
+        -168.0,
+        478.0,
         4.75,
-        -10.1,
-        368.0,
+        -116.0,
+        488.0,
         15.75
       ]
     },
@@ -2198,10 +2206,10 @@
       "bbox": [
         -26.41,
         112.0,
-        32.0,
+        44.0,
         526.41,
         370.0,
-        49.5
+        61.5
       ]
     },
     {
@@ -2219,10 +2227,10 @@
       "bbox": [
         -30.6,
         229.0,
-        30.0,
+        42.0,
         -0.1,
         267.0,
-        60.08
+        72.08
       ]
     },
     {
@@ -2280,17 +2288,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        -49.88,
-        179.97,
-        34.0,
+        -171.29,
+        159.57,
+        31.29,
         528.0,
-        528.16,
-        175.44
+        528.87,
+        191.44
       ]
     },
     {
-      "name": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
-      "label": "DayCap_Boc_3DongCo_Step42_Tu3DeA4988",
+      "name": "DayCap_Boc_3DongCo_Step57_TuHopRoi",
+      "label": "DayCap_Boc_3DongCo_Step57_TuHopRoi",
       "category": "wire_blue",
       "variant": "shared",
       "visible": true,
@@ -2301,12 +2309,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -117.52,
-        366.35,
-        17.62,
-        474.6,
-        592.67,
-        45.21
+        -173.06,
+        503.73,
+        11.39,
+        474.62,
+        594.15,
+        41.21
       ]
     },
     {
@@ -2322,12 +2330,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        5.25,
-        -24.52,
-        21.49,
-        494.75,
-        524.52,
-        44.75
+        15.05,
+        -4.95,
+        47.25,
+        484.95,
+        504.95,
+        56.75
       ]
     },
     {
@@ -2343,12 +2351,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -26.9,
-        31.0,
-        -7.05,
-        526.9,
-        469.0,
-        44.75
+        -18.75,
+        -14.85,
+        -11.05,
+        518.75,
+        514.85,
+        56.75
       ]
     },
     {
@@ -2364,12 +2372,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        8.05,
-        -54.9,
-        35.25,
-        491.95,
-        568.55,
-        90.42
+        -1.67,
+        -14.9,
+        47.25,
+        501.67,
+        578.29,
+        89.82
       ]
     },
     {
@@ -2385,12 +2393,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -41.45,
-        191.55,
-        132.05,
-        526.3,
-        254.75,
-        177.42
+        -59.17,
+        221.81,
+        122.25,
+        494.8,
+        278.19,
+        172.82
       ]
     },
     {
@@ -2406,12 +2414,12 @@
       ],
       "transparency": 0,
       "bbox": [
-        -32.7,
+        3.5,
         245.25,
         103.59,
         496.5,
-        282.66,
-        134.75
+        273.56,
+        131.75
       ]
     },
     {
@@ -2429,10 +2437,10 @@
       "bbox": [
         2.8,
         2.5,
-        44.95,
+        56.95,
         497.2,
         497.5,
-        64.6
+        76.6
       ]
     },
     {
@@ -2448,17 +2456,17 @@
       ],
       "transparency": 0,
       "bbox": [
-        24.5,
-        242.8,
-        131.95,
-        475.5,
-        257.2,
-        151.6
+        18.5,
+        211.35,
+        113.45,
+        481.5,
+        225.25,
+        125.45
       ]
     },
     {
-      "name": "OcVit_GaChinhGoc_04D_TrenXeX",
-      "label": "OcVit_GaChinhGoc_04D_TrenXeX",
+      "name": "OcVit_GanTrucTiep_04E_TrenXeX",
+      "label": "OcVit_GanTrucTiep_04E_TrenXeX",
       "category": "stainless",
       "variant": "shared",
       "visible": true,
@@ -2469,10 +2477,10 @@
       ],
       "transparency": 0,
       "bbox": [
-        230.94,
-        193.8,
+        199.8,
+        212.38,
         123.3,
-        269.06,
+        300.2,
         237.8,
         140.7
       ]
@@ -2511,30 +2519,35 @@
       ],
       "transparency": 0,
       "bbox": [
-        -142.8,
+        -302.7,
         117.0,
-        35.25,
+        47.25,
         509.01,
-        496.0,
-        60.55
+        494.7,
+        62.55
       ]
     }
   ],
   "stl_bom_500x500": [
     {
-      "file": "01_Support_Foot_2020_SolidBlock_x8.stl",
-      "qty_500x500": 4,
-      "note": "4 góc"
+      "file": "01B_Corner_Foot_TypeA_x2.stl",
+      "qty_500x500": 2,
+      "note": "Chân góc L gọn 2 ốc hông (Trước-Trái & Sau-Phải xoay 180°)"
     },
     {
-      "file": "02_Y_Gantry_Carriage_2020_Left_x1.stl",
-      "qty_500x500": 1,
-      "note": "Má trượt Y trái"
+      "file": "01B_Corner_Foot_TypeB_x2.stl",
+      "qty_500x500": 2,
+      "note": "Chân góc L gọn 2 ốc hông (Trước-Phải & Sau-Trái xoay 180°)"
     },
     {
-      "file": "03_Y_Gantry_Carriage_2020_Right_x1.stl",
+      "file": "02B_Y_Gantry_Carriage_Unified_Left_x1.stl",
       "qty_500x500": 1,
-      "note": "Má trượt Y phải"
+      "note": "Má trượt Y trái 1 khối thống nhất không bậc"
+    },
+    {
+      "file": "03_Y_Gantry_Carriage_Right_WithXMax_x1.stl",
+      "qty_500x500": 1,
+      "note": "Má trượt Y phải 1 khối thống nhất + đế KW11 X_Max quay ngang"
     },
     {
       "file": "04A_X_Wheel_Carriage_Direct_2020_x1.stl",
@@ -2544,7 +2557,22 @@
     {
       "file": "04E_Luckfox_Compact_Direct_x1.stl",
       "qty_500x500": 1,
-      "note": "Hộp Luckfox RV1106 gọn 84x78x33mm (-47% thể tích)"
+      "note": "Hộp Luckfox RV1106 gọn + khoang Relay trước + 4 lỗ M3 giữ COB60mm + tai trượt Z"
+    },
+    {
+      "file": "04H_Z_Rail_Plate_x1.stl",
+      "qty_500x500": 1,
+      "note": "Ray chỉnh độ cao tay ±20mm (40mm hành trình) bắt 4 ốc M3 lên 04A"
+    },
+    {
+      "file": "04J_Thumb_Knob_M3_x2.stl",
+      "qty_500x500": 2,
+      "note": "2x núm vặn tay khía rãnh Ø18mm khóa M3 chỉnh độ cao không cần dụng cụ"
+    },
+    {
+      "file": "04G_COB60_Retainer_Ring_4xM3_x1.stl",
+      "qty_500x500": 1,
+      "note": "Vòng kẹp COB 60mm bắt 4 ốc M3x8 (không keo, không gờ dễ gãy)"
     },
     {
       "file": "04F_Luckfox_Compact_Lid_3010_x1.stl",
@@ -2552,39 +2580,44 @@
       "note": "Nắp quạt 3010 mỏng 10mm"
     },
     {
-      "file": "05_Step42_Motor_Mount_2020_SolidBlock_x3.stl",
-      "qty_500x500": 2,
-      "note": "2x trục Y (ngoài biên Y=500)"
-    },
-    {
-      "file": "05B_Step42_Outboard_X_Mount_2020_x1.stl",
+      "file": "05C_Step57_Y_Motor_Mount_Left_x1.stl",
       "qty_500x500": 1,
-      "note": "1x trục X ngoài biên (X=-46..22, tăng hành trình X)"
+      "note": "Gá Step 57 trục Y1 Trái khối đặc"
     },
     {
-      "file": "06_GT2_Idler_Roller_2020_SolidBlock_x3.stl",
-      "qty_500x500": 2,
-      "note": "2x trục Y (ngoài biên Y=0)"
-    },
-    {
-      "file": "06B_GT2_Outboard_X_Idler_2020_x1.stl",
+      "file": "05C_Step57_Y_Motor_Mount_Right_x1.stl",
       "qty_500x500": 1,
-      "note": "1x trục X ngoài biên (X=480..532, tăng hành trình X)"
+      "note": "Gá Step 57 trục Y2 Phải khối đặc"
+    },
+    {
+      "file": "05B_Step57_Outboard_X_Mount_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "Gá Step 57 trục X ôm 3 mặt chống lật (5 ốc M5)"
+    },
+    {
+      "file": "06C_GT2_OnTop_Flush_Y_Idler_2020_x2.stl",
+      "qty_500x500": 2,
+      "note": "2x gá puly Y siêu gọn đặt sát trên thanh nhôm trước (hở đỉnh)"
+    },
+    {
+      "file": "06B_GT2_Flush_OpenTop_X_Idler_2020_x1.stl",
+      "qty_500x500": 1,
+      "note": "Gá puly X hở đỉnh sát mép phải thanh nhôm X"
     },
     {
       "file": "07_KW11_Compact_MaxTravel_2020_x5.stl",
-      "qty_500x500": 5,
-      "note": "Gá công tắc KW11 sát biên tăng tối đa hành trình"
+      "qty_500x500": 3,
+      "note": "3x trục Y (cả X_Home & X_Max đã bắt đối xứng trực tiếp lên 02B/03)"
     },
     {
-      "file": "10A_Enclosed_Driver_And_12V_PSU_Box_2020_x1.stl",
+      "file": "10A_TB6600_PSU_Box_2Ears_x1.stl",
       "qty_500x500": 1,
-      "note": "Hộp kín nguồn tổ ong 12V & driver"
+      "note": "Tủ điện rời chuẩn 3x TB6600 (96x56) + Nguồn tổ ong 12V/24V 10A (98x159) + 2 tai"
     },
     {
-      "file": "10B_Full_Driver_And_12V_PSU_Vent_Lid_x1.stl",
+      "file": "10B_TB6600_PSU_Lid_x1.stl",
       "qty_500x500": 1,
-      "note": "Nắp che khe gió hộp điện"
+      "note": "Nắp che kín 223.8x230mm khít 100% tủ TB6600 + khe gió đôi"
     },
     {
       "file": "11_KepRuotGa_Phi12_2020_x6.stl",
