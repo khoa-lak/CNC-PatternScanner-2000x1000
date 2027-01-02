@@ -103,6 +103,7 @@ def build_all_3dprint_parts(enable_gui=True):
         ("10B_Modular_Control_Box_Lid_136_x1",              1,  orient_for_flat_printing(lib.make_part_10b_modular_lid_136(), (1, 0, 0), 180),        [0.66, 0.80, 0.94], "Demo 500 - Nắp kín 136x228mm khít 100% thân tủ rời 10A"),
         ("10A_TB6600_PSU_Box_2Ears_x1",                     1,  orient_for_flat_printing(lib.make_part_10a_tb6600_box(51.95)),                      [0.32, 0.44, 0.60], "Demo 500 - Tủ điện rời 3x TB6600 + Nguồn tổ ong 12V/24V 10A + 2 tai"),
         ("10B_TB6600_PSU_Lid_x1",                           1,  orient_for_flat_printing(lib.make_part_10b_tb6600_lid(), (1, 0, 0), 180),           [0.66, 0.80, 0.94], "Demo 500 - Nắp kín 223.8x230mm cho tủ 3x TB6600 + Nguồn 10A"),
+        ("13_TruCan_ConLanTren_Y_In3D_x4",                  4,  orient_for_flat_printing(lib.make_part_13_y_top_wheel_spacer()),                 [0.96, 0.56, 0.16], "Demo 500 - Trụ căn bậc 2 bánh trên trục Y (thay shim 1mm + spacer 6mm, in 100% đặc)"),
     ]
 
     summary = []

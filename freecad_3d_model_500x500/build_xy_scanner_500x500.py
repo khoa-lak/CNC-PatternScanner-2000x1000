@@ -236,7 +236,8 @@ def run_kinematic_swept_audit_500(clash_check_objs, gy0, cx0):
         "DayRutNhua_KhoaDai_GT2_TrucY_x8",
         "ConLan_VWheel_TrucY_x8",
         "BacDan_625ZZ_TrucY_x16",
-        "TruCan_OcLechTam_TrucY_x8",
+        "TruCan_LechTam_KimLoai_2BanhDuoi_Y_x4",
+        "TruCan_ConLanTren_Y_In3D_x4",
         "BuLong_TrucConLan_TrucY_x8",
         "OcVit_KepDamX_6OcM5_TNut",
         "OcVit_Step42_Va_Idler_TrucX",
@@ -637,15 +638,26 @@ def build_demo_500x500(enable_gui=True):
     zt_x_list = [make_zt_x_centered(cx_pos + x_zt_off) for x_zt_off in (-41.5, -34.0, 34.0, 41.5)]
     add_obj("DayRutNhua_KhoaDai_GT2_TrucX_x4", Part.makeCompound(zt_x_list), grp_gantry, "ziptie_lime", [0.78, 0.96, 0.22])
 
-    tires_y, b625_y, sp_y, vb_y = [], [], [], []
+    tires_y, b625_y, sp_y_ecc, sp_y_top_3d, vb_y = [], [], [], [], []
+    top_sp_proto = lib.make_part_13_y_top_wheel_spacer()
     for wx, p_side in [(10.0, 1), (W - 10.0, -1)]:
         for dy_w in (-26.0, 26.0):
             for wz, is_ecc in [(z0 + ph + 9.5, False), (z0 - 9.5, True)]:
                 tr, br, sp, fn = base.make_vwheel_roller_zero_clash((wx, gy + dy_w, wz), "X", p_side, plate_t=10.0, is_eccentric=is_ecc)
-                tires_y.append(tr); b625_y.append(br); sp_y.append(sp); vb_y.append(fn)
+                tires_y.append(tr); b625_y.append(br); vb_y.append(fn)
+                if is_ecc:
+                    # 2 bottom wheels per carriage -> KEEP real metal eccentric spacer + shim!
+                    sp_y_ecc.append(sp)
+                else:
+                    # 2 top wheels per carriage -> 3D-printed stepped concentric spacer (`13_TruCan_ConLanTren_Y_In3D_x4`)!
+                    sp_t = top_sp_proto.copy()
+                    sp_t.rotate(App.Vector(0, 0, 0), App.Vector(0, 1, 0), -90.0 if p_side > 0 else 90.0)
+                    sp_t.translate(App.Vector(wx + p_side * 12.12, gy + dy_w, wz))
+                    sp_y_top_3d.append(sp_t)
     add_obj("ConLan_VWheel_TrucY_x8", Part.makeCompound(tires_y), grp_drive, "pom_black", [0.16, 0.17, 0.19])
     add_obj("BacDan_625ZZ_TrucY_x16", Part.makeCompound(b625_y), grp_drive, "chrome", [0.78, 0.84, 0.90])
-    add_obj("TruCan_OcLechTam_TrucY_x8", Part.makeCompound(sp_y), grp_drive, "brass", [0.82, 0.72, 0.34])
+    add_obj("TruCan_LechTam_KimLoai_2BanhDuoi_Y_x4", Part.makeCompound(sp_y_ecc), grp_drive, "brass", [0.82, 0.72, 0.34])
+    add_obj("TruCan_ConLanTren_Y_In3D_x4", Part.makeCompound(sp_y_top_3d), grp_solid3d, "printed_orange", [0.96, 0.56, 0.16])
     add_obj("BuLong_TrucConLan_TrucY_x8", Part.makeCompound(vb_y), grp_bolts, "stainless", [0.78, 0.81, 0.85])
 
     tires_x, b625_x, sp_x, vb_x = [], [], [], []
@@ -1087,6 +1099,7 @@ def build_demo_500x500(enable_gui=True):
             {"file": "10B_TB6600_PSU_Lid_x1.stl",                           "qty_500x500": 1, "note": "Nắp che kín 223.8x230mm khít 100% tủ TB6600 + khe gió đôi"},
             {"file": "11_KepRuotGa_Phi12_2020_x6.stl",                       "qty_500x500": 6, "note": "Kẹp chữ C ruột gà Ø12mm"},
             {"file": "12_TayDanHuong_RuotGa_Cong_2020_x2.stl",               "qty_500x500": 2, "note": "Tay đỡ cong ruột gà Ø12mm"},
+            {"file": "13_TruCan_ConLanTren_Y_In3D_x4.stl",                   "qty_500x500": 4, "note": "4x trụ căn bậc Ø11/Ø7.8x7mm in 3D cho 2 bánh V-Wheel TRÊN mỗi bên trục Y (in 100% đặc!)"},
         ],
     }
     with open(manifest_path, "w", encoding="utf-8") as f:

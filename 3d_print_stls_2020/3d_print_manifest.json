@@ -530,5 +530,19 @@
     ],
     "volume_cm3": 182.95,
     "description": "Demo 500 - Nắp kín 223.8x230mm cho tủ 3x TB6600 + Nguồn 10A"
+  },
+  {
+    "file": "13_TruCan_ConLanTren_Y_In3D_x4.stl",
+    "qty": 4,
+    "is_valid_solid": true,
+    "num_faces": 6,
+    "bed_contact_area_mm2": 73.0,
+    "size_mm": [
+      11.0,
+      11.0,
+      7.0
+    ],
+    "volume_cm3": 0.46,
+    "description": "Demo 500 - Trụ căn bậc 2 bánh trên trục Y (thay shim 1mm + spacer 6mm, in 100% đặc)"
   }
 ]

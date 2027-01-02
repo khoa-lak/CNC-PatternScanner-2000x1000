@@ -1437,6 +1437,23 @@ def make_part_10b_tb6600_lid():
     return lid.removeSplitter()
 
 
+def make_part_13_y_top_wheel_spacer():
+    """
+    13_TruCan_ConLanTren_Y_In3D_x4.stl
+    3D-Printed Stepped Concentric Spacer for the **2 TOP Y-axis V-Wheels per carriage** (4 pcs total across Y1+Y2):
+      - Replaces BOTH the `1.0 mm` precision shim AND the `6.0 mm` fixed spacer in 1 solid printed part (`7.0 mm` tall!).
+      - `Ø7.8 mm x 1.0 mm` tip contacts ONLY the inner rotating race of the `625ZZ` bearing (never rubs the dust shield!).
+      - `Ø11.0 mm x 6.0 mm` rigid barrel spreads M5 clamping load over 2x area against `02B`/`03` (fits cleanly inside
+        the `Ø12.0 mm` top V-wheel clearance arch with `0.5 mm` radial gap!).
+      - `Ø5.30 mm` bore slips cleanly over the M5 V-wheel axle bolt.
+      - Prints flat on its wide `Ø11.0 mm` base (`Z_print = 0`), ZERO supports (use 100% infill / 4 walls PETG!).
+    """
+    barrel = Part.makeCylinder(5.50, 6.00, App.Vector(0.0, 0.0, 0.0))
+    tip = Part.makeCylinder(3.90, 1.00, App.Vector(0.0, 0.0, 6.00))
+    spacer = barrel.fuse(tip).cut(Part.makeCylinder(2.65, 8.00, App.Vector(0.0, 0.0, -0.50)))
+    return spacer.removeSplitter()
+
+
 def make_part_10b_modular_lid_136():
     """
     10B_Modular_Control_Box_Lid_136_x1.stl
